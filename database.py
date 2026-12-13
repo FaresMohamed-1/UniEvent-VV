@@ -870,6 +870,13 @@ def verify_ticket_code(code):
     conn.close()
     return ticket
 
+def check_in_ticket(code, organizer_id):
+    conn = get_db_connection()
+    conn.execute("UPDATE TICKET SET Status = 'Used' WHERE Ticket_Code = ?", (code,))
+    conn.commit()
+    conn.close()
+    return "accepted"
+
 def get_tickets_by_booking(booking_id):
     conn = get_db_connection()
     # Left join Seat in case it's a general admission ticket without a specific assigned seat row
