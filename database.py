@@ -768,7 +768,7 @@ def create_booking_with_details(user_id, event_id, seat_types, promo_code=None, 
             raise Exception("This event is not open for booking")
         
         if promo_code:
-            promo = conn.execute("SELECT Discount_Percent FROM PROMO_CODE WHERE Code=?", (promo_code,)).fetchone()
+            promo = validate_promo_code(promo_code)  # None when unknown or expired
             if promo:
                 discount = promo['Discount_Percent']
         

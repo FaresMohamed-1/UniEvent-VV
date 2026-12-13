@@ -513,7 +513,7 @@ def view_cart():
                                 item_total += seat['Price']
                     
                     if item.get('promo_code'):
-                        promo = conn.execute("SELECT Discount_Percent FROM PROMO_CODE WHERE Code=?", (item['promo_code'],)).fetchone()
+                        promo = validate_promo_code(item['promo_code'])
                         if promo:
                             item_total = item_total * (1 - promo['Discount_Percent']/100)
                     
