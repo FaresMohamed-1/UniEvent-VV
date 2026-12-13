@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="system-ui, sans-serif" font-size="13">
+<rect width="640" height="380" fill="#fcfcfb"/>
+<text x="20" y="28" font-size="15" font-weight="600" fill="#0b0b0b">95th percentile response time (median of 3 runs)</text>
+<line x1="70" x2="610" y1="320.0" y2="320.0" stroke="#e4e3df"/><text x="62" y="324.0" text-anchor="end" fill="#52514e">0 ms</text>
+<line x1="70" x2="610" y1="275.0" y2="275.0" stroke="#e4e3df"/><text x="62" y="279.0" text-anchor="end" fill="#52514e">100 ms</text>
+<line x1="70" x2="610" y1="230.0" y2="230.0" stroke="#e4e3df"/><text x="62" y="234.0" text-anchor="end" fill="#52514e">200 ms</text>
+<line x1="70" x2="610" y1="185.0" y2="185.0" stroke="#e4e3df"/><text x="62" y="189.0" text-anchor="end" fill="#52514e">300 ms</text>
+<line x1="70" x2="610" y1="140.0" y2="140.0" stroke="#e4e3df"/><text x="62" y="144.0" text-anchor="end" fill="#52514e">400 ms</text>
+<line x1="70" x2="610" y1="95.0" y2="95.0" stroke="#e4e3df"/><text x="62" y="99.0" text-anchor="end" fill="#52514e">500 ms</text>
+<line x1="70" x2="610" y1="50.0" y2="50.0" stroke="#e4e3df"/><text x="62" y="54.0" text-anchor="end" fill="#52514e">600 ms</text>
+<path d="M130,320 V266.4 q0,-4 4,-4 h72 q4,0 4,4 V320 Z" fill="#2a78d6"/><text x="170" y="254.39999999999998" text-anchor="middle" fill="#0b0b0b">128 ms</text><text x="170" y="342" text-anchor="middle" fill="#52514e">1 user</text>
+<path d="M300,320 V274.5 q0,-4 4,-4 h72 q4,0 4,4 V320 Z" fill="#2a78d6"/><text x="340" y="262.5" text-anchor="middle" fill="#0b0b0b">110 ms</text><text x="340" y="342" text-anchor="middle" fill="#52514e">10 users</text>
+<path d="M470,320 V256.5 q0,-4 4,-4 h72 q4,0 4,4 V320 Z" fill="#2a78d6"/><text x="510" y="244.5" text-anchor="middle" fill="#0b0b0b">150 ms</text><text x="510" y="342" text-anchor="middle" fill="#52514e">30 users</text>
+<line x1="70" x2="610" y1="95.0" y2="95.0" stroke="#0b0b0b" stroke-dasharray="6 4"/><text x="610" y="89.0" text-anchor="end" fill="#0b0b0b">Limit at 30 users: 500 ms</text></svg>

@@ -152,11 +152,11 @@ Set up a basic version of 9.1 right after 5.5 so every later push is checked.
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 10.1 | Define criteria **before** running. Proposed: p95 under 500 ms and error rate under 1% at 30 users. | All | Committed before the first run |
-| 10.2 | Write a Locust script: home and search, event details, login, booking. | FM | Script committed |
-| 10.3 | Run 1, 10 and 30 users against your own machine, 3 runs each, same conditions, reset data between runs. | FM | 9 raw result files |
-| 10.4 | Report p95, throughput, error rate, request count, a comparison chart, and whether criteria were met. | FM | Report committed |
-| 10.5 | Check concurrent booking of the same seat. | MA | Result recorded, defect logged if both succeed |
+| ✅ 10.1 | Define criteria **before** running. Proposed: p95 under 500 ms and error rate under 1% at 30 users. | All | Committed before the first run |
+| ✅ 10.2 | Write a Locust script: home and search, event details, login, booking. | FM | Script committed |
+| ✅ 10.3 | Run 1, 10 and 30 users against your own machine, 3 runs each, same conditions, reset data between runs. | FM | 9 raw result files |
+| ✅ 10.4 | Report p95, throughput, error rate, request count, a comparison chart, and whether criteria were met. | FM | Report committed |
+| ✅ 10.5 | Check concurrent booking of the same seat. | MA | Result recorded, defect logged if both succeed |
 
 ## Phase 11: Completion and submission
 

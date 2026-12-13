@@ -73,4 +73,6 @@ Tests are grouped by level in `tests/`. Tests for the open Medium and Low defect
 | Defect summary and root causes | [docs/defect-analysis.md](docs/defect-analysis.md) |
 | TDD cycles | [docs/tdd.md](docs/tdd.md) |
 | Continuous integration and run evidence | [docs/ci.md](docs/ci.md) |
+| Performance criteria | [docs/performance-plan.md](docs/performance-plan.md) |
+| Performance report | [docs/performance-report.md](docs/performance-report.md) |
 | Task plan | [TASKS.md](Verfication%20and%20Validation%20Project/TASKS.md) |
