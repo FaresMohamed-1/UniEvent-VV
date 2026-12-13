@@ -871,9 +871,17 @@ def verify_ticket_code(code):
     return ticket
 
 def check_in_ticket(code, organizer_id):
-    """Use a Valid ticket once. Returns accepted, used, cancelled or invalid."""
+    """Use a Valid ticket once. Returns accepted, used, cancelled, invalid or denied."""
     conn = get_db_connection()
     try:
+        owner = conn.execute("""
+            SELECT E.Organizer_ID FROM TICKET T
+            JOIN BOOKING B ON T.Booking_ID = B.Booking_ID
+            JOIN EVENT E ON B.Event_ID = E.Event_ID
+            WHERE T.Ticket_Code = ?
+        """, (code,)).fetchone()
+        if owner and owner['Organizer_ID'] != organizer_id:
+            return "denied"
         # One statement, so two doors scanning the same ticket cannot both accept it.
         accepted = conn.execute(
             "UPDATE TICKET SET Status = 'Used' WHERE Ticket_Code = ? AND Status = 'Valid'",
