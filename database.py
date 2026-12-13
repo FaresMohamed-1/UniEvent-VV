@@ -2701,7 +2701,11 @@ def process_refund(request_id, status):
         req = conn.execute("SELECT Booking_ID FROM REFUND_REQUEST WHERE Request_ID=?", (request_id,)).fetchone()
         if not req: return False
         
-        conn.execute("UPDATE REFUND_REQUEST SET Status = ? WHERE Request_ID = ?", (status, request_id))
+        decided = conn.execute(
+            "UPDATE REFUND_REQUEST SET Status = ? WHERE Request_ID = ? AND Status = 'Pending'",
+            (status, request_id)).rowcount
+        if not decided:
+            return False  # A decided request cannot change
         
         if status == 'Approved':
             cancelled = conn.execute(
