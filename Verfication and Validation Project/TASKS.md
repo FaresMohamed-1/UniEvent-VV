@@ -83,9 +83,9 @@ Requirement numbers are the ones in your *UniEvent System Description*.
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 3.1 | Pick the TDD feature. Proposed: **ticket check-in** (mark a ticket Used and refuse it the second time). | All | Feature agreed |
-| 3.2 | Write at least 3 ATDD acceptance cases: valid ticket accepted; used ticket rejected; cancelled or unknown ticket rejected. | JZ | Committed before implementation |
-| 3.3 | Write 3 Given–When–Then scenarios as `.feature` files. | JZ | Committed before implementation |
+| ✅ 3.1 | Pick the TDD feature. Proposed: **ticket check-in** (mark a ticket Used and refuse it the second time). | All | Feature agreed |
+| ✅ 3.2 | Write at least 3 ATDD acceptance cases: valid ticket accepted; used ticket rejected; cancelled or unknown ticket rejected. | JZ | Committed before implementation |
+| ✅ 3.3 | Write 3 Given–When–Then scenarios as `.feature` files. | JZ | Committed before implementation |
 
 ## Phase 4: Black-box test design
 

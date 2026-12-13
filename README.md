@@ -59,4 +59,5 @@ At present the suite holds only checks of the test setup.
 | Test plan | [docs/test-plan.md](docs/test-plan.md) |
 | Risk register | [docs/risk-register.md](docs/risk-register.md) |
 | Static testing findings | [docs/static-review.md](docs/static-review.md) |
+| Ticket check-in acceptance criteria | [docs/acceptance-ticket-checkin.md](docs/acceptance-ticket-checkin.md) |
 | Task plan | [TASKS.md](Verfication%20and%20Validation%20Project/TASKS.md) |
