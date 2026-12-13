@@ -742,8 +742,8 @@ def validate_promo_code(code):
         # Check Expiry
         if promo['Valid_Until']:
             valid_until = datetime.strptime(promo['Valid_Until'], '%Y-%m-%d')
-            if datetime.now() > valid_until:
-                return None # Expired
+            if datetime.now().date() > valid_until.date():
+                return None # Expired the day before or earlier
     return promo
 
 def apply_promo_to_total(total_amount, promo_code_obj):
