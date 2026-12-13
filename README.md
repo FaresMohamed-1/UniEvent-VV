@@ -2,7 +2,9 @@
 
 CSC 411 term project. We test UniEvent, a university event and ticketing web application (Flask + SQLite), as an independent testing team.
 
-**Version under test:** Git tag `baseline-v1.0`.
+**Versions tested:** the application as received (Git tag `baseline-v1.0`), then the fixed version on `main`.
+
+**Result:** No-go for release. See the [completion report](docs/completion-report.md).
 
 ## Team and contributions
 
@@ -75,4 +77,5 @@ Tests are grouped by level in `tests/`. Tests for the open Medium and Low defect
 | Continuous integration and run evidence | [docs/ci.md](docs/ci.md) |
 | Performance criteria | [docs/performance-plan.md](docs/performance-plan.md) |
 | Performance report | [docs/performance-report.md](docs/performance-report.md) |
+| Completion report | [docs/completion-report.md](docs/completion-report.md) |
 | Task plan | [TASKS.md](Verfication%20and%20Validation%20Project/TASKS.md) |

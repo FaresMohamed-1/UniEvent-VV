@@ -2,6 +2,8 @@
 
 Requirement to test to result to defect. See [defects.csv](defects.csv).
 
+An empty Defects cell means no defect was logged for that requirement. "Not run" in the baseline marks tests added after it.
+
 | Requirement | Test cases | Baseline | After fixes | Defects |
 |---|---|---|---|---|
 | FR1.1 | TC-EM-01, TC-SY-02 | 2 pass | 2 pass |  |

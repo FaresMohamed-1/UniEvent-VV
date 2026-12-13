@@ -86,7 +86,9 @@ with open("docs/defects.csv", newline="", encoding="utf-8") as f:
             defects.setdefault(requirement, []).append(defect["Bug Report ID"])
 
 lines = ["# Traceability matrix", "",
-         "Requirement to test to result to defect. See [defects.csv](defects.csv).",
+         "Requirement to test to result to defect. See [defects.csv](defects.csv).", "",
+         "An empty Defects cell means no defect was logged for that requirement. "
+         "\"Not run\" in the baseline marks tests added after it.",
          "", "| Requirement | Test cases | Baseline | After fixes | Defects |", "|---|---|---|---|---|"]
 lines += [f"| {r} | {', '.join(by_requirement[r])} | {summary(by_requirement[r], status)} | {summary(by_requirement[r], fixed)} | {', '.join(defects.get(r, []))} |"
           for r in sorted(by_requirement, key=key)]

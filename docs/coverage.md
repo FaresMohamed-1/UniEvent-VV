@@ -16,6 +16,20 @@
 | `create_refund_request` | Initial | 17/20 (85%) | 6/6 (100%) |
 | `create_refund_request` | Final | 20/20 (100%) | 6/6 (100%) |
 
+### After the defect fixes
+
+The fixes changed both functions' surroundings, so they were measured again with the same direct tests.
+
+| Function | Statements | Branches |
+|---|---|---|
+| `create_booking_with_details` | 61/62 (98%) | 36/38 (95%) |
+| `create_refund_request` | 20/20 (100%) | 6/6 (100%) |
+
+| Uncovered in the booking function | Why |
+|---|---|
+| Refusing an event that is not open | Added by a fix. It is tested through the routes (TC-BK-10 to 12), not by a direct test |
+| The case where a seat is not found when updating the sold count | Cannot happen now: an unknown seat is refused a few lines earlier |
+
 **Initial** means only the component tests designed from the requirements. Integration tests also call these functions through the routes; they are left out on purpose, so the figures show what the direct tests reach.
 
 Reports are in [evidence/coverage](../evidence/coverage).

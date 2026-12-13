@@ -1,0 +1,4 @@
+Statements: 20/20 (100%)
+Branches: 6/6 (100%)
+Missing lines: []
+Missing branches: []

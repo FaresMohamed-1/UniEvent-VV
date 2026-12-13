@@ -162,24 +162,24 @@ Set up a basic version of 9.1 right after 5.5 so every later push is checked.
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 11.1 | Finish traceability: requirement → test → result → defect. | JZ | No empty cells without an explanation |
-| 11.2 | Completion report: execution summary, coverage, open risks, limitations, go/no-go with reasons, retrospective. | All | Recommendation agreed |
+| ✅ 11.1 | Finish traceability: requirement → test → result → defect. | JZ | No empty cells without an explanation |
+| ✅ 11.2 | Completion report: execution summary, coverage, open risks, limitations, go/no-go with reasons, retrospective. | All | Recommendation agreed |
 | 11.3 | Each student writes a one-page reflection with links to their own work. | Each | 3 reflections |
-| 11.4 | Check the submission list below. Test the README on a clean machine. | All | Every item present |
+| ✅ 11.4 | Check the submission list below. Test the README on a clean machine. | All | Every item present |
 
 ### Submission checklist
 
-- [ ] README and source: version, setup, dependencies, test command, members, contributions
-- [ ] Test plan, risk register, numbered requirements, architecture
-- [ ] Review findings and static analysis output
-- [ ] EP/BVA tables, decision table, state model, test cases, traceability matrix
-- [ ] Test source by level, execution logs, initial and final coverage reports
-- [ ] TDD Git history, ATDD cases, BDD scenarios
-- [ ] Workload script, raw measurements, chart, interpretation
-- [ ] Defect register, reproduction evidence, root causes, confirmation and regression results
-- [ ] CI configuration, successful run, controlled failing run
-- [ ] Completion report with recommendation and retrospective
-- [ ] Three individual reflections
+- [x] README and source: version, setup, dependencies, test command, members, contributions
+- [x] Test plan, risk register, numbered requirements, architecture
+- [x] Review findings and static analysis output
+- [x] EP/BVA tables, decision table, state model, test cases, traceability matrix
+- [x] Test source by level, execution logs, initial and final coverage reports
+- [x] TDD Git history, ATDD cases, BDD scenarios
+- [x] Workload script, raw measurements, chart, interpretation
+- [x] Defect register, reproduction evidence, root causes, confirmation and regression results
+- [x] CI configuration, successful run, controlled failing run
+- [x] Completion report with recommendation and retrospective
+- [ ] Three individual reflections (each student writes their own)
 
 ---
 
