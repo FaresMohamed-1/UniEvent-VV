@@ -2705,7 +2705,8 @@ def process_refund(request_id, status):
         
         if status == 'Approved':
             cancelled = conn.execute(
-                "UPDATE BOOKING SET Booking_Status='Cancelled', Payment_Status='Refunded' "
+                "UPDATE BOOKING SET Booking_Status='Cancelled', Payment_Status="
+                "CASE WHEN Payment_Status='Successful' THEN 'Refunded' ELSE Payment_Status END "
                 "WHERE Booking_ID=? AND Booking_Status!='Cancelled'", (req['Booking_ID'],)).rowcount
             # Release only once: the seats may have been sold again since.
             if cancelled:
