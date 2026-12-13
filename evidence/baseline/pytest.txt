@@ -1,0 +1,1325 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base
+configfile: pytest.ini
+testpaths: tests
+plugins: locust-2.48.0, bdd-9.0.1, cov-7.1.0
+collected 138 items
+
+tests\acceptance\test_checkin.py FFF.F                                   [  3%]
+tests\acceptance\test_journeys.py .F                                     [  5%]
+tests\component\test_booking_rollback.py .                               [  5%]
+tests\component\test_promo.py ....F...                                   [ 11%]
+tests\component\test_refund_request.py .F....F.                          [ 17%]
+tests\integration\test_authentication.py ......F...F....F                [ 28%]
+tests\integration\test_booking.py .....F.FFFFF.FFF....F                  [ 44%]
+tests\integration\test_cart_payment.py .FF..F.FFFFFFF                    [ 54%]
+tests\integration\test_events.py F.F....F.F                              [ 61%]
+tests\integration\test_refund_states.py .F....F..FF.F.                   [ 71%]
+tests\integration\test_registration.py ..........F.FFF.FFFF              [ 86%]
+tests\integration\test_ticket_access.py F.                               [ 87%]
+tests\system\test_journeys.py ........F..                                [ 95%]
+tests\test_environment.py ......                                         [100%]
+
+================================== FAILURES ===================================
+___________________ test_organizer_checks_in_a_valid_ticket ___________________
+
+client = <FlaskClient <Flask 'app'>>, code = 'KE5XGXZ4LT'
+
+    @pytest.mark.case("AT-01")
+    def test_organizer_checks_in_a_valid_ticket(client, code):
+        login(client, seed.ORGANIZER)
+>       check(client, code, "Ticket accepted", "Used")
+
+tests\acceptance\test_checkin.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <FlaskClient <Flask 'app'>>, code = 'KE5XGXZ4LT'
+expected_message = 'Ticket accepted', expected_status = 'Used'
+
+    def check(client, code, expected_message, expected_status):
+        text, _ = check_ticket(client, code)
+        observed = status(code)
+>       assert expected_message in text and observed == expected_status, (
+            f"Message '{expected_message}' {'shown' if expected_message in text else 'not shown'}; "
+            f"ticket status {observed}")
+E       AssertionError: Message 'Ticket accepted' not shown; ticket status Valid
+E       assert ('Ticket accepted' in '<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=dev...s() {\n            window.location.href = "/notifications";\n        }\n    </script>\n</body>\n\n</html>Ticket Valid!')
+
+tests\acceptance\test_checkin.py:20: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________ test_ticket_cannot_be_used_twice _______________________
+
+client = <FlaskClient <Flask 'app'>>, code = 'U444DL9V37'
+
+    @pytest.mark.case("AT-02")
+    def test_ticket_cannot_be_used_twice(client, code):
+        login(client, seed.ORGANIZER)
+        check_ticket(client, code)
+>       check(client, code, "Ticket already used", "Used")
+
+tests\acceptance\test_checkin.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <FlaskClient <Flask 'app'>>, code = 'U444DL9V37'
+expected_message = 'Ticket already used', expected_status = 'Used'
+
+    def check(client, code, expected_message, expected_status):
+        text, _ = check_ticket(client, code)
+        observed = status(code)
+>       assert expected_message in text and observed == expected_status, (
+            f"Message '{expected_message}' {'shown' if expected_message in text else 'not shown'}; "
+            f"ticket status {observed}")
+E       AssertionError: Message 'Ticket already used' not shown; ticket status Valid
+E       assert ('Ticket already used' in '<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=dev...s() {\n            window.location.href = "/notifications";\n        }\n    </script>\n</body>\n\n</html>Ticket Valid!')
+
+tests\acceptance\test_checkin.py:20: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________ test_cancelled_ticket_is_rejected ______________________
+
+client = <FlaskClient <Flask 'app'>>, code = 'MYSIV60FGP'
+
+    @pytest.mark.case("AT-03")
+    def test_cancelled_ticket_is_rejected(client, code):
+        execute("UPDATE TICKET SET Status = 'Cancelled' WHERE Ticket_Code = ?", code)
+        login(client, seed.ORGANIZER)
+>       check(client, code, "Ticket cancelled", "Cancelled")
+
+tests\acceptance\test_checkin.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <FlaskClient <Flask 'app'>>, code = 'MYSIV60FGP'
+expected_message = 'Ticket cancelled', expected_status = 'Cancelled'
+
+    def check(client, code, expected_message, expected_status):
+        text, _ = check_ticket(client, code)
+        observed = status(code)
+>       assert expected_message in text and observed == expected_status, (
+            f"Message '{expected_message}' {'shown' if expected_message in text else 'not shown'}; "
+            f"ticket status {observed}")
+E       AssertionError: Message 'Ticket cancelled' not shown; ticket status Cancelled
+E       assert ('Ticket cancelled' in '<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=dev...s() {\n            window.location.href = "/notifications";\n        }\n    </script>\n</body>\n\n</html>Ticket Valid!')
+
+tests\acceptance\test_checkin.py:20: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+__________________ test_only_the_events_organizer_can_check ___________________
+
+client = <FlaskClient <Flask 'app'>>, code = 'AQRZZAA40E'
+
+    @pytest.mark.case("AT-05")
+    def test_only_the_events_organizer_can_check(client, code):
+        wrong = []
+        for user in [seed.STUDENT_2, seed.ADMIN, seed.ORGANIZER_2]:
+            login(client, user)
+            text, _ = check_ticket(client, code)
+            if "Access denied" not in text or "Sara Tester" in text:
+                wrong.append(seed.EMAILS[user].split("@")[0])
+>       assert not wrong, f"Not refused, holder shown to: {', '.join(wrong)}"
+E       AssertionError: Not refused, holder shown to: student2, admin, organizer2
+E       assert not ['student2', 'admin', 'organizer2']
+
+tests\acceptance\test_checkin.py:60: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+___________________ test_admin_processes_a_students_refund ____________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("AT-07")
+    def test_admin_processes_a_students_refund(client):
+        booking, seat = book_one_seat(client)
+        request_refund(client, booking)
+        login(client, seed.ADMIN)
+        decide(client, value("SELECT Request_ID FROM REFUND_REQUEST"), "Approved")
+        observed = (value("SELECT Booking_Status FROM BOOKING WHERE Booking_ID = ?", booking),
+                    value("SELECT Status FROM SEAT WHERE Seat_ID = ?", seat))
+>       assert observed == ("Cancelled", "Available"), (
+            f"Booking {observed[0]}, seat {observed[1]} after approval")
+E       AssertionError: Booking Cancelled, seat Booked after approval
+E       assert ('Cancelled', 'Booked') == ('Cancelled', 'Available')
+E         
+E         At index 1 diff: 'Booked' != 'Available'
+E         Use -v to get more diff
+
+tests\acceptance\test_journeys.py:35: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________ test_promo_total[TODAY15-100-85] _______________________
+
+code = 'TODAY15', amount = 100, expected = 85
+
+    @pytest.mark.parametrize("code, amount, expected", [
+        pytest.param("SAVE10", 250, 225, marks=pytest.mark.case("TC-PR-01")),
+        pytest.param("OLD20", 250, 250, marks=pytest.mark.case("TC-PR-02")),
+        pytest.param("NOPE", 250, 250, marks=pytest.mark.case("TC-PR-03")),
+        pytest.param("", 250, 250, marks=pytest.mark.case("TC-PR-04")),
+        pytest.param("TODAY15", 100, 85, marks=pytest.mark.case("TC-PR-06")),
+    ])
+    def test_promo_total(code, amount, expected):
+        total = total_with(code, amount)
+>       assert total == pytest.approx(expected), f"Total was {total:g}"
+E       AssertionError: Total was 100
+E       assert 100 == 85 ± 8.5e-05
+E         
+E         comparison failed
+E         Obtained: 100
+E         Expected: 85 ± 8.5e-05
+
+tests\component\test_promo.py:21: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_______________________ test_days_before_event[3-True] ________________________
+
+days = 3, expected = True
+
+    @pytest.mark.parametrize("days, expected", [
+        pytest.param(2, False, marks=pytest.mark.case("TC-RF-01")),
+        pytest.param(3, True, marks=pytest.mark.case("TC-RF-02")),
+        pytest.param(4, True, marks=pytest.mark.case("TC-RF-03")),
+    ])
+    def test_days_before_event(days, expected):
+        booking, _, _ = make_booking(days=days)
+        accepted, message = request(booking)
+>       assert accepted is expected, f"{'Accepted' if accepted else 'Refused'}: {message}"
+E       AssertionError: Refused: Refunds only allowed 3 days before event.
+E       assert False is True
+
+tests\component\test_refund_request.py:21: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________ test_request_already_pending _________________________
+
+    @pytest.mark.case("TC-DT-04")
+    def test_request_already_pending():
+        booking, _, _ = make_booking()
+        assert request(booking)[0]
+        accepted, message = request(booking)
+>       assert not accepted and count("REFUND_REQUEST") == 1, (
+            f"{count('REFUND_REQUEST')} pending requests for one booking")
+E       AssertionError: 2 pending requests for one booking
+E       assert (not True)
+
+tests\component\test_refund_request.py:51: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+____________________________ test_change_password _____________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-AU-10")
+    def test_change_password(client):
+        login(client, seed.STUDENT)
+        messages = change_password(client)
+>       assert stored_password() != seed.PASSWORD, f"Not changed: {messages}"
+E       AssertionError: Not changed: ['Incorrect current password.']
+E       assert 'Passw0rd!' != 'Passw0rd!'
+E        +  where 'Passw0rd!' = stored_password()
+E        +  and   'Passw0rd!' = seed.PASSWORD
+
+tests\integration\test_authentication.py:88: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________ test_reset_rejects_weak_password _______________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-AU-15")
+    def test_reset_rejects_weak_password(client):
+>       assert reset(client, reset_token(client), "password") == seed.PASSWORD, "Weak password accepted"
+E       AssertionError: Weak password accepted
+E       assert 'password' == 'Passw0rd!'
+E         
+E         - Passw0rd!
+E         + password
+
+tests\integration\test_authentication.py:120: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+__________________ test_reset_link_is_not_shown_to_requester __________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-AU-20")
+    def test_reset_link_is_not_shown_to_requester(client):
+        client.get("/logout")
+        response = client.post("/forgot-password", data={"email": STUDENT}, follow_redirects=True)
+>       assert "/reset-password/" not in response.get_data(as_text=True), (
+            "The reset link is shown to whoever typed the email")
+E       AssertionError: The reset link is shown to whoever typed the email
+E       assert '/reset-password/' not in '<!DOCTYPE h...>\n\n</html>'
+E         
+E         '/reset-password/' is contained here:
+E           /localhost/reset-password/6bb73aac-9c69-4c01-976c-5868f0a40a08' style='font-weight:bold; text-decoration:underline;'>Click here to reset</a></div>
+E         ?           ++++++++++++++++
+E                       </div>
+E           
+E                       <!-- Time -->...
+E         
+E         ...Full output truncated (161 lines hidden), use '-vv' to show
+
+tests\integration\test_authentication.py:151: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+__________________________ test_quantity[two-False] ___________________________
+
+client = <FlaskClient <Flask 'app'>>, quantity = 'two', accepted = False
+
+    @pytest.mark.parametrize("quantity, accepted", [
+        pytest.param(0, False, marks=pytest.mark.case("TC-BK-01")),
+        pytest.param(1, True, marks=pytest.mark.case("TC-BK-02")),
+        pytest.param(5, True, marks=pytest.mark.case("TC-BK-03")),
+        pytest.param(6, False, marks=pytest.mark.case("TC-BK-04")),
+        pytest.param(-1, False, marks=pytest.mark.case("TC-BK-05")),
+        pytest.param("two", False, marks=pytest.mark.case("TC-BK-06")),
+    ])
+    def test_quantity(client, quantity, accepted):
+        login(client, seed.STUDENT)
+        added, status = try_booking(client, quantities={GENERAL: quantity})
+>       assert status < 500, "The application crashed"
+E       AssertionError: The application crashed
+E       assert 500 < 500
+
+tests\integration\test_booking.py:29: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+------------------------------ Captured log call ------------------------------
+ERROR    app:app.py:875 Exception on /cart/add_event/1 [POST]
+Traceback (most recent call last):
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\app.py", line 415, in add_to_cart
+    quantity = int(value) if value else 0
+               ~~~^^^^^^^
+ValueError: invalid literal for int() with base 10: 'two'
+_________________________ test_only_students_book[2] __________________________
+
+client = <FlaskClient <Flask 'app'>>, user = 2
+
+    @pytest.mark.parametrize("user", [None, seed.ORGANIZER, seed.ADMIN])
+    @pytest.mark.case("TC-BK-09")
+    def test_only_students_book(client, user):
+        if user:
+            login(client, user)
+        added, _ = try_booking(client, quantities={GENERAL: 1})
+>       assert added == 0, f"User {user} made a booking"
+E       AssertionError: User 2 made a booking
+E       assert 1 == 0
+
+tests\integration\test_booking.py:39: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_________________________ test_only_students_book[1] __________________________
+
+client = <FlaskClient <Flask 'app'>>, user = 1
+
+    @pytest.mark.parametrize("user", [None, seed.ORGANIZER, seed.ADMIN])
+    @pytest.mark.case("TC-BK-09")
+    def test_only_students_book(client, user):
+        if user:
+            login(client, user)
+        added, _ = try_booking(client, quantities={GENERAL: 1})
+>       assert added == 0, f"User {user} made a booking"
+E       AssertionError: User 1 made a booking
+E       assert 1 == 0
+
+tests\integration\test_booking.py:39: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+____________________ test_event_must_be_open[-5-Completed] ____________________
+
+client = <FlaskClient <Flask 'app'>>, days = -5, status = 'Completed'
+
+    @pytest.mark.parametrize("days, status", [
+        pytest.param(-5, "Completed", marks=pytest.mark.case("TC-BK-10")),
+        pytest.param(30, "Pending", marks=pytest.mark.case("TC-BK-11")),
+        pytest.param(30, "Cancelled", marks=pytest.mark.case("TC-BK-12")),
+    ])
+    def test_event_must_be_open(client, days, status):
+        event = make_event(days, status=status)
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, event, seats=seat_ids(event)[:1])
+>       assert added == 0, f"Booked a {status} event ({days} days from today)"
+E       AssertionError: Booked a Completed event (-5 days from today)
+E       assert 1 == 0
+
+tests\integration\test_booking.py:51: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_event_must_be_open[30-Pending] _____________________
+
+client = <FlaskClient <Flask 'app'>>, days = 30, status = 'Pending'
+
+    @pytest.mark.parametrize("days, status", [
+        pytest.param(-5, "Completed", marks=pytest.mark.case("TC-BK-10")),
+        pytest.param(30, "Pending", marks=pytest.mark.case("TC-BK-11")),
+        pytest.param(30, "Cancelled", marks=pytest.mark.case("TC-BK-12")),
+    ])
+    def test_event_must_be_open(client, days, status):
+        event = make_event(days, status=status)
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, event, seats=seat_ids(event)[:1])
+>       assert added == 0, f"Booked a {status} event ({days} days from today)"
+E       AssertionError: Booked a Pending event (30 days from today)
+E       assert 1 == 0
+
+tests\integration\test_booking.py:51: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+____________________ test_event_must_be_open[30-Cancelled] ____________________
+
+client = <FlaskClient <Flask 'app'>>, days = 30, status = 'Cancelled'
+
+    @pytest.mark.parametrize("days, status", [
+        pytest.param(-5, "Completed", marks=pytest.mark.case("TC-BK-10")),
+        pytest.param(30, "Pending", marks=pytest.mark.case("TC-BK-11")),
+        pytest.param(30, "Cancelled", marks=pytest.mark.case("TC-BK-12")),
+    ])
+    def test_event_must_be_open(client, days, status):
+        event = make_event(days, status=status)
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, event, seats=seat_ids(event)[:1])
+>       assert added == 0, f"Booked a {status} event ({days} days from today)"
+E       AssertionError: Booked a Cancelled event (30 days from today)
+E       assert 1 == 0
+
+tests\integration\test_booking.py:51: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+___________________ test_booked_seat_cannot_be_booked_again ___________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-BK-14")
+    def test_booked_seat_cannot_be_booked_again(client):
+        seat = seat_ids(seed.EVENT_FAR)[0]
+        login(client, seed.STUDENT)
+        try_booking(client, seats=[seat])
+        login(client, seed.STUDENT_2)
+        added, _ = try_booking(client, seats=[seat])
+        tickets = value("SELECT COUNT(*) FROM TICKET WHERE Seat_ID = ?", seat)
+>       assert added == 0, f"{tickets} tickets now exist for one seat"
+E       AssertionError: 2 tickets now exist for one seat
+E       assert 1 == 0
+
+tests\integration\test_booking.py:70: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________ test_seat_from_another_event _________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-BK-15")
+    def test_seat_from_another_event(client):
+        other = seat_ids(seed.EVENT_TOMORROW)[0]
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, seats=[other])
+>       assert added == 0, "Booked a seat that belongs to another event"
+E       AssertionError: Booked a seat that belongs to another event
+E       assert 1 == 0
+
+tests\integration\test_booking.py:78: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_same_seat_twice_in_one_request _____________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-BK-16")
+    def test_same_seat_twice_in_one_request(client):
+        seat = seat_ids(seed.EVENT_FAR)[0]
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, seats=[seat, seat])
+        tickets = value("SELECT COUNT(*) FROM TICKET WHERE Seat_ID = ?", seat)
+>       assert added == 0, f"Accepted; {tickets} tickets for one seat"
+E       AssertionError: Accepted; 2 tickets for one seat
+E       assert 1 == 0
+
+tests\integration\test_booking.py:87: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+___________________________ test_double_submission ____________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-BK-23")
+    def test_double_submission(client):
+        login(client, seed.STUDENT)
+        add_to_cart(client, quantities={GENERAL: 1})
+        with client.session_transaction() as session:
+            cart = session["cart"]
+        pay_at_event(client)
+        # The second click is sent before the first answer arrives, so it still carries the cart.
+        with client.session_transaction() as session:
+            session["cart"] = cart
+        pay_at_event(client)
+>       assert count("BOOKING") == 1, f"{count('BOOKING')} bookings created"
+E       AssertionError: 2 bookings created
+E       assert 2 == 1
+E        +  where 2 = count('BOOKING')
+
+tests\integration\test_booking.py:134: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________ test_expired_code_from_event_page ______________________
+
+student = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-PR-08")
+    def test_expired_code_from_event_page(student):
+        add_to_cart(student, quantities={GENERAL: 1}, promo="OLD20")
+        pay_at_event(student)
+        charged = value("SELECT Total_Amount FROM BOOKING")
+>       assert charged == 50, f"Charged {charged} instead of 50"
+E       AssertionError: Charged 40.0 instead of 50
+E       assert 40.0 == 50
+
+tests\integration\test_cart_payment.py:34: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________ test_two_codes_give_one_discount _______________________
+
+student = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-PR-09")
+    def test_two_codes_give_one_discount(student):
+        execute("INSERT INTO PROMO_CODE (Code, Discount_Percent, Valid_Until) VALUES ('HALF50', 50, ?)",
+                seed.day(30))
+        add_to_cart(student, quantities={GENERAL: 1}, promo="SAVE10")
+        student.post("/cart/apply_promo", data={"promo_code": "HALF50"})
+        shown = cart_total(student)
+        pay_at_event(student)
+        charged = value("SELECT Total_Amount FROM BOOKING")
+>       assert shown == charged, f"Cart showed {shown:g}, booking charged {charged:g}"
+E       AssertionError: Cart showed 22.5, booking charged 25
+E       assert 22.5 == 25.0
+
+tests\integration\test_cart_payment.py:46: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_payment_fields[change0-False] ______________________
+
+student = <FlaskClient <Flask 'app'>>
+change = {'card_number': '444444444444444'}, accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code >= 500 else ""
+>       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_payment_fields[change2-False] ______________________
+
+student = <FlaskClient <Flask 'app'>>
+change = {'card_number': '44444444444444444'}, accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code >= 500 else ""
+>       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_payment_fields[change3-False] ______________________
+
+student = <FlaskClient <Flask 'app'>>, change = {'csv': '12'}, accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code >= 500 else ""
+>       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_payment_fields[change4-False] ______________________
+
+student = <FlaskClient <Flask 'app'>>, change = {'csv': '1234'}
+accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code >= 500 else ""
+>       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_payment_fields[change5-False] ______________________
+
+student = <FlaskClient <Flask 'app'>>, change = {'pin': '123'}, accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code >= 500 else ""
+>       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_payment_fields[change6-False] ______________________
+
+student = <FlaskClient <Flask 'app'>>, change = {'pin': '12345'}
+accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code >= 500 else ""
+>       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_payment_fields[change7-False] ______________________
+
+student = <FlaskClient <Flask 'app'>>, change = {'card_name': None}
+accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code >= 500 else ""
+>       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved; the application crashed
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+------------------------------ Captured log call ------------------------------
+ERROR    app:app.py:875 Exception on /payment/process_online [POST]
+Traceback (most recent call last):
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\app.py", line 606, in process_online_payment
+    return process_checkout(payment_method='Online', payment_data=payment_data)
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\app.py", line 658, in process_checkout
+    conn.execute("""
+    ~~~~~~~~~~~~^^^^
+        INSERT INTO ONLINE_PAYMENT_LOG (Booking_ID, User_ID, Card_Number, CSV, Pin_Code, Card_Name)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        VALUES (?, ?, ?, ?, ?, ?)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, (booking_id, session['user_id'], payment_data['card_number'], payment_data['csv'], payment_data['pin'], payment_data['card_name']))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: NOT NULL constraint failed: ONLINE_PAYMENT_LOG.Card_Name
+______________________ test_card_secrets_are_not_stored _______________________
+
+student = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-PY-11")
+    def test_card_secrets_are_not_stored(student):
+        one_seat(student)
+        pay_online(student)
+        saved = rows("SELECT Card_Number, CSV, Pin_Code FROM ONLINE_PAYMENT_LOG")
+        leaked = [s for s in saved
+                  if len(s["Card_Number"] or "") > 4 or s["CSV"] or s["Pin_Code"]]
+>       assert not leaked, "Full card number, security code and PIN are stored"
+E       AssertionError: Full card number, security code and PIN are stored
+E       assert not [{'Card_Number': '4111111111111111', 'CSV': '123', 'Pin_Code': '1234'}]
+
+tests\integration\test_cart_payment.py:98: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_______________ test_landing_shows_only_future_upcoming_events ________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-EV-01")
+    def test_landing_shows_only_future_upcoming_events(client):
+        make_event(10, status="Pending", name="Hidden Pending")
+        make_event(10, status="Cancelled", name="Hidden Cancelled")
+        make_event(-10, status="Upcoming", name="Hidden Past")
+        page = client.get("/").get_data(as_text=True)
+        shown = [n for n in ["Hidden Pending", "Hidden Cancelled", "Hidden Past"] if n in page]
+        in_list = [n for n in shown if n in listed(client)]
+        where = "main list" if in_list else "Trending Now panel"
+>       assert "Future Tech Summit" in page and not shown, f"Landing page shows {shown} in the {where}"
+E       AssertionError: Landing page shows ['Hidden Past'] in the Trending Now panel
+E       assert ('Future Tech Summit' in '<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=dev...oNotifications() {\n            window.location.href = "/notifications";\n        }\n    </script>\n</body>\n\n</html>' and not ['Hidden Past'])
+
+tests\integration\test_events.py:25: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_________________________ test_search_by_description __________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-EV-03")
+    def test_search_by_description(client):
+        make_event(10, name="Plain Name", description="All about quokkas")
+>       assert listed(client, q="quokkas") == ["Plain Name"], f"Found {listed(client, q='quokkas')}"
+E       AssertionError: Found []
+E       assert [] == ['Plain Name']
+E         
+E         Right contains one more item: 'Plain Name'
+E         Use -v to get more diff
+
+tests\integration\test_events.py:36: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+___________________________ test_pagination[16-3-0] ___________________________
+
+client = <FlaskClient <Flask 'app'>>, total = 16, page = 3, expected = 0
+
+    @pytest.mark.parametrize("total, page, expected", [
+        pytest.param(15, 1, 15, marks=pytest.mark.case("TC-EV-06")),
+        pytest.param(16, 2, 1, marks=pytest.mark.case("TC-EV-07")),
+        pytest.param(16, 3, 0, marks=pytest.mark.case("TC-EV-08")),
+    ])
+    def test_pagination(client, total, page, expected):
+        fill_to(total)
+        names = listed(client, page=page)
+>       assert len(names) == expected, f"Page {page} showed {len(names)} events"
+E       AssertionError: Page 3 showed 1 events
+E       assert 1 == 0
+E        +  where 1 = len(['Future Tech Summit'])
+
+tests\integration\test_events.py:63: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________________ test_missing_event ______________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-EV-11")
+    def test_missing_event(client):
+        status = client.get("/event/9999").status_code
+>       assert status == 404, f"Status {status} instead of 404"
+E       AssertionError: Status 302 instead of 404
+E       assert 302 == 404
+
+tests\integration\test_events.py:81: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________________ test_approve _________________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-ST-02")
+    def test_approve(client):
+        booking, event = in_state(client, "Pending")
+        admin_decides(client, 1, "Approved")
+        observed = {
+            "request": request_status(),
+            "booking": value("SELECT Booking_Status FROM BOOKING WHERE Booking_ID = ?", booking),
+            "payment": value("SELECT Payment_Status FROM BOOKING WHERE Booking_ID = ?", booking),
+            "ticket": value("SELECT Status FROM TICKET WHERE Booking_ID = ?", booking),
+            "booked seats": value("SELECT COUNT(*) FROM SEAT WHERE Event_ID = ? AND Status = 'Booked'",
+                                  event),
+            "sold": value("SELECT SUM(Quantity_Sold) FROM SEAT_TYPE WHERE Event_ID = ?", event),
+        }
+>       assert observed == {"request": "Approved", "booking": "Cancelled", "payment": "Refunded",
+                            "ticket": "Cancelled", "booked seats": 0, "sold": 0}, observed
+E       AssertionError: {'request': 'Approved', 'booking': 'Cancelled', 'payment': 'Refunded', 'ticket': 'Valid', ...}
+E       assert {'request': '... 'Valid', ...} == {'request': '...ncelled', ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'sold': 1} != {'sold': 0}
+E         {'booked seats': 1} != {'booked seats': 0}
+E         {'ticket': 'Valid'} != {'ticket': 'Cancelled'}
+E         Use -v to get more diff
+
+tests\integration\test_refund_states.py:50: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________ test_submit_refused[Pending] _________________________
+
+client = <FlaskClient <Flask 'app'>>, state = 'Pending'
+
+    @pytest.mark.parametrize("state", [
+        pytest.param("Pending", marks=pytest.mark.case("TC-ST-07")),
+        pytest.param("Approved", marks=pytest.mark.case("TC-ST-08")),
+    ])
+    def test_submit_refused(client, state):
+        booking, _ = in_state(client, state)
+        submit(client, booking)
+>       assert count("REFUND_REQUEST") == 1, f"{count('REFUND_REQUEST')} requests exist"
+E       AssertionError: 2 requests exist
+E       assert 2 == 1
+E        +  where 2 = count('REFUND_REQUEST')
+
+tests\integration\test_refund_states.py:88: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________ test_decided_request_is_final[Approved-Rejected] _______________
+
+client = <FlaskClient <Flask 'app'>>, state = 'Approved', decision = 'Rejected'
+
+    @pytest.mark.parametrize("state, decision", [
+        pytest.param("Approved", "Approved", marks=pytest.mark.case("TC-ST-09")),
+        pytest.param("Approved", "Rejected", marks=pytest.mark.case("TC-ST-10")),
+        pytest.param("Rejected", "Approved", marks=pytest.mark.case("TC-ST-11")),
+        pytest.param("Rejected", "Rejected", marks=pytest.mark.case("TC-ST-12")),
+    ])
+    def test_decided_request_is_final(client, state, decision):
+        in_state(client, state)
+        before = (request_status(), snapshot())
+        admin_decides(client, 1, decision)
+>       assert (request_status(), snapshot()) == before, (
+            f"{state} request after '{decision}': now {request_status()}")
+E       AssertionError: Approved request after 'Rejected': now Rejected
+E       assert ('Rejected', ...y_Sold': 1}]}) == ('Approved', ...y_Sold': 1}]})
+E         
+E         At index 0 diff: 'Rejected' != 'Approved'
+E         Use -v to get more diff
+
+tests\integration\test_refund_states.py:101: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________ test_decided_request_is_final[Rejected-Approved] _______________
+
+client = <FlaskClient <Flask 'app'>>, state = 'Rejected', decision = 'Approved'
+
+    @pytest.mark.parametrize("state, decision", [
+        pytest.param("Approved", "Approved", marks=pytest.mark.case("TC-ST-09")),
+        pytest.param("Approved", "Rejected", marks=pytest.mark.case("TC-ST-10")),
+        pytest.param("Rejected", "Approved", marks=pytest.mark.case("TC-ST-11")),
+        pytest.param("Rejected", "Rejected", marks=pytest.mark.case("TC-ST-12")),
+    ])
+    def test_decided_request_is_final(client, state, decision):
+        in_state(client, state)
+        before = (request_status(), snapshot())
+        admin_decides(client, 1, decision)
+>       assert (request_status(), snapshot()) == before, (
+            f"{state} request after '{decision}': now {request_status()}")
+E       AssertionError: Rejected request after 'Approved': now Approved
+E       assert ('Approved', ...y_Sold': 1}]}) == ('Rejected', ...y_Sold': 1}]})
+E         
+E         At index 0 diff: 'Approved' != 'Rejected'
+E         Use -v to get more diff
+
+tests\integration\test_refund_states.py:101: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_________________ test_unpaid_booking_is_not_marked_refunded __________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-RF-04")
+    def test_unpaid_booking_is_not_marked_refunded(client):
+        booking, _ = in_state(client, "Pending", payment="Pending")
+        admin_decides(client, 1, "Approved")
+        payment = value("SELECT Payment_Status FROM BOOKING WHERE Booking_ID = ?", booking)
+>       assert payment == "Pending", f"Unpaid booking marked {payment}"
+E       AssertionError: Unpaid booking marked Refunded
+E       assert 'Refunded' == 'Pending'
+E         
+E         - Pending
+E         + Refunded
+
+tests\integration\test_refund_states.py:110: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________ test_weak_password_shows_only_its_own_reason _________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-PW-11")
+    def test_weak_password_shows_only_its_own_reason(client):
+        register(client, password="Aa1!xyz")
+        messages = flashes()
+>       assert len(messages) == 1 and "8 characters" in messages[0], f"Messages: {messages}"
+E       AssertionError: Messages: ['Password must be at least 8 characters long.', 'Email already registered.']
+E       assert (2 == 1)
+E        +  where 2 = len(['Password must be at least 8 characters long.', 'Email already registered.'])
+
+tests\integration\test_registration.py:31: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________ test_email_format[new.user.test.local-False] _________________
+
+client = <FlaskClient <Flask 'app'>>, email = 'new.user.test.local'
+accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+>       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for 'new.user.test.local'
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_email_format[new.user@-False] ______________________
+
+client = <FlaskClient <Flask 'app'>>, email = 'new.user@', accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+>       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for 'new.user@'
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+__________________________ test_email_format[-False] __________________________
+
+client = <FlaskClient <Flask 'app'>>, email = '', accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+>       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for ''
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+__________________ test_duplicate_email[STUDENT@TEST.LOCAL] ___________________
+
+client = <FlaskClient <Flask 'app'>>, email = 'STUDENT@TEST.LOCAL'
+
+    @pytest.mark.parametrize("email", [
+        pytest.param(seed.EMAILS[seed.STUDENT], marks=pytest.mark.case("TC-EM-05")),
+        pytest.param(seed.EMAILS[seed.STUDENT].upper(), marks=pytest.mark.case("TC-EM-06")),
+    ])
+    def test_duplicate_email(client, email):
+        register(client, email=email)
+        total = accounts(seed.EMAILS[seed.STUDENT])
+>       assert total == 1, f"{total} accounts now use this address"
+E       AssertionError: 2 accounts now use this address
+E       assert 2 == 1
+
+tests\integration\test_registration.py:53: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________________ test_empty_names _______________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-AU-01")
+    def test_empty_names(client):
+        register(client, first="", last="")
+>       assert accounts(NEW) == 0, "Account created with empty names"
+E       AssertionError: Account created with empty names
+E       assert 1 == 0
+E        +  where 1 = accounts('new.user@test.local')
+
+tests\integration\test_registration.py:59: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________ test_cannot_register_as_admin ________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-AU-02")
+    def test_cannot_register_as_admin(client):
+        register(client, role="3")
+        role = value("SELECT Role_ID FROM USER WHERE Email = ?", NEW)
+>       assert role != 3, "An Admin account was created from public registration"
+E       AssertionError: An Admin account was created from public registration
+E       assert 3 != 3
+
+tests\integration\test_registration.py:66: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+____________________ test_password_is_not_stored_readable _____________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-AU-21")
+    def test_password_is_not_stored_readable(client):
+        register(client)
+        stored = value("SELECT Password FROM USER WHERE Email = ?", NEW)
+>       assert stored != "Passw0rd!", "Password is stored as plain text"
+E       AssertionError: Password is stored as plain text
+E       assert 'Passw0rd!' != 'Passw0rd!'
+
+tests\integration\test_registration.py:73: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________ test_other_student_is_refused ________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-TK-02")
+    def test_other_student_is_refused(client):
+        booking, _, code = make_booking()
+        login(client, seed.STUDENT_2)
+        shown = [r.request.path for r in pages(client, booking) if code in r.get_data(as_text=True)]
+>       assert not shown, f"Another student can see the ticket code on {shown}"
+E       AssertionError: Another student can see the ticket code on ['/tickets/booking/1']
+E       assert not ['/tickets/booking/1']
+
+tests\integration\test_ticket_access.py:16: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+___________________ test_new_password_replaces_the_old_one ____________________
+
+page = <Page url='http://127.0.0.1:54336/login'>
+sign_in = <function sign_in.<locals>._sign_in at 0x000002CD3E0356F0>
+
+    @pytest.mark.case("TC-AU-13")
+    def test_new_password_replaces_the_old_one(page, sign_in):
+        sign_in(seed.STUDENT)
+        page.goto("/profile")
+        page.fill("input[name=current_password]", seed.PASSWORD)
+        page.fill("input[name=new_password]", "Newpass1!")
+        page.fill("input[name=confirm_password]", "Newpass1!")
+        page.locator('form[action="/profile/change-password"] button[type=submit]').click()
+    
+        def can_log_in(password):
+            page.goto("/logout")
+            page.goto("/login")
+            page.fill("input[name=email]", seed.EMAILS[seed.STUDENT])
+            page.fill("input[name=password]", password)
+            page.locator("form button[type=submit]").last.click()
+            page.wait_for_load_state()
+            return "/dashboard" in page.url
+    
+        old, new = can_log_in(seed.PASSWORD), can_log_in("Newpass1!")
+>       assert not old and new, f"Old password works: {old}; new password works: {new}"
+E       AssertionError: Old password works: True; new password works: False
+E       assert (not True)
+
+tests\system\test_journeys.py:137: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+- generated xml file: C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\evidence\baseline\results.xml -
+=========================== short test summary info ===========================
+FAILED tests/acceptance/test_checkin.py::test_organizer_checks_in_a_valid_ticket
+FAILED tests/acceptance/test_checkin.py::test_ticket_cannot_be_used_twice - A...
+FAILED tests/acceptance/test_checkin.py::test_cancelled_ticket_is_rejected - ...
+FAILED tests/acceptance/test_checkin.py::test_only_the_events_organizer_can_check
+FAILED tests/acceptance/test_journeys.py::test_admin_processes_a_students_refund
+FAILED tests/component/test_promo.py::test_promo_total[TODAY15-100-85] - Asse...
+FAILED tests/component/test_refund_request.py::test_days_before_event[3-True]
+FAILED tests/component/test_refund_request.py::test_request_already_pending
+FAILED tests/integration/test_authentication.py::test_change_password - Asser...
+FAILED tests/integration/test_authentication.py::test_reset_rejects_weak_password
+FAILED tests/integration/test_authentication.py::test_reset_link_is_not_shown_to_requester
+FAILED tests/integration/test_booking.py::test_quantity[two-False] - Assertio...
+FAILED tests/integration/test_booking.py::test_only_students_book[2] - Assert...
+FAILED tests/integration/test_booking.py::test_only_students_book[1] - Assert...
+FAILED tests/integration/test_booking.py::test_event_must_be_open[-5-Completed]
+FAILED tests/integration/test_booking.py::test_event_must_be_open[30-Pending]
+FAILED tests/integration/test_booking.py::test_event_must_be_open[30-Cancelled]
+FAILED tests/integration/test_booking.py::test_booked_seat_cannot_be_booked_again
+FAILED tests/integration/test_booking.py::test_seat_from_another_event - Asse...
+FAILED tests/integration/test_booking.py::test_same_seat_twice_in_one_request
+FAILED tests/integration/test_booking.py::test_double_submission - AssertionE...
+FAILED tests/integration/test_cart_payment.py::test_expired_code_from_event_page
+FAILED tests/integration/test_cart_payment.py::test_two_codes_give_one_discount
+FAILED tests/integration/test_cart_payment.py::test_payment_fields[change0-False]
+FAILED tests/integration/test_cart_payment.py::test_payment_fields[change2-False]
+FAILED tests/integration/test_cart_payment.py::test_payment_fields[change3-False]
+FAILED tests/integration/test_cart_payment.py::test_payment_fields[change4-False]
+FAILED tests/integration/test_cart_payment.py::test_payment_fields[change5-False]
+FAILED tests/integration/test_cart_payment.py::test_payment_fields[change6-False]
+FAILED tests/integration/test_cart_payment.py::test_payment_fields[change7-False]
+FAILED tests/integration/test_cart_payment.py::test_card_secrets_are_not_stored
+FAILED tests/integration/test_events.py::test_landing_shows_only_future_upcoming_events
+FAILED tests/integration/test_events.py::test_search_by_description - Asserti...
+FAILED tests/integration/test_events.py::test_pagination[16-3-0] - AssertionE...
+FAILED tests/integration/test_events.py::test_missing_event - AssertionError:...
+FAILED tests/integration/test_refund_states.py::test_approve - AssertionError...
+FAILED tests/integration/test_refund_states.py::test_submit_refused[Pending]
+FAILED tests/integration/test_refund_states.py::test_decided_request_is_final[Approved-Rejected]
+FAILED tests/integration/test_refund_states.py::test_decided_request_is_final[Rejected-Approved]
+FAILED tests/integration/test_refund_states.py::test_unpaid_booking_is_not_marked_refunded
+FAILED tests/integration/test_registration.py::test_weak_password_shows_only_its_own_reason
+FAILED tests/integration/test_registration.py::test_email_format[new.user.test.local-False]
+FAILED tests/integration/test_registration.py::test_email_format[new.user@-False]
+FAILED tests/integration/test_registration.py::test_email_format[-False] - As...
+FAILED tests/integration/test_registration.py::test_duplicate_email[STUDENT@TEST.LOCAL]
+FAILED tests/integration/test_registration.py::test_empty_names - AssertionEr...
+FAILED tests/integration/test_registration.py::test_cannot_register_as_admin
+FAILED tests/integration/test_registration.py::test_password_is_not_stored_readable
+FAILED tests/integration/test_ticket_access.py::test_other_student_is_refused
+FAILED tests/system/test_journeys.py::test_new_password_replaces_the_old_one
+======================= 50 failed, 88 passed in 39.69s ========================

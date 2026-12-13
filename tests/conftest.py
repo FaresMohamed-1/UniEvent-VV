@@ -16,5 +16,13 @@ def db_path(tmp_path, monkeypatch):
 
 @pytest.fixture
 def client():
-    flask_app.config.update(TESTING=True)
+    # A crash is reported as HTTP 500, as a real user would see it.
+    flask_app.config.update(TESTING=True, PROPAGATE_EXCEPTIONS=False)
     return flask_app.test_client()
+
+
+def pytest_collection_modifyitems(items):
+    for item in items:
+        marker = item.get_closest_marker("case")
+        if marker:
+            item.user_properties.append(("case", marker.args[0]))

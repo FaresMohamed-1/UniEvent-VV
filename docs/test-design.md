@@ -4,6 +4,8 @@ Every case here is derived from [requirements.md](requirements.md). The cases ar
 
 **Honesty note:** the person who prepared this design had already read the source code (during setup and static testing). Inputs and expected results come from the requirements, but that knowledge may have influenced which cases were chosen, for example the extra cases about how booking requests are sent.
 
+**Test levels:** password, ticket quantity and cart total rules live inside the web routes, with no separate function to isolate. Their cases run as integration tests, not component tests.
+
 ## 1. Equivalence partitioning
 
 ### Password (FR2.1, FR2.2)

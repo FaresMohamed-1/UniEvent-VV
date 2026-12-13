@@ -1,0 +1,809 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="50" skipped="0" tests="138" time="39.525" timestamp="2026-12-13T15:05:25.763372+02:00" hostname="FaresPC"><testcase classname="tests.acceptance.test_checkin" name="test_organizer_checks_in_a_valid_ticket" time="0.414"><properties><property name="case" value="AT-01" /></properties><failure message="AssertionError: Message 'Ticket accepted' not shown; ticket status Valid&#10;assert ('Ticket accepted' in '&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n\n&lt;head&gt;\n    &lt;meta charset=&quot;UTF-8&quot;&gt;\n    &lt;meta name=&quot;viewport&quot; content=&quot;width=dev...s() {\n            window.location.href = &quot;/notifications&quot;;\n        }\n    &lt;/script&gt;\n&lt;/body&gt;\n\n&lt;/html&gt;Ticket Valid!')">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, code = 'KE5XGXZ4LT'
+
+    @pytest.mark.case("AT-01")
+    def test_organizer_checks_in_a_valid_ticket(client, code):
+        login(client, seed.ORGANIZER)
+&gt;       check(client, code, "Ticket accepted", "Used")
+
+tests\acceptance\test_checkin.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, code = 'KE5XGXZ4LT'
+expected_message = 'Ticket accepted', expected_status = 'Used'
+
+    def check(client, code, expected_message, expected_status):
+        text, _ = check_ticket(client, code)
+        observed = status(code)
+&gt;       assert expected_message in text and observed == expected_status, (
+            f"Message '{expected_message}' {'shown' if expected_message in text else 'not shown'}; "
+            f"ticket status {observed}")
+E       AssertionError: Message 'Ticket accepted' not shown; ticket status Valid
+E       assert ('Ticket accepted' in '&lt;!DOCTYPE html&gt;\n&lt;html lang="en"&gt;\n\n&lt;head&gt;\n    &lt;meta charset="UTF-8"&gt;\n    &lt;meta name="viewport" content="width=dev...s() {\n            window.location.href = "/notifications";\n        }\n    &lt;/script&gt;\n&lt;/body&gt;\n\n&lt;/html&gt;Ticket Valid!')
+
+tests\acceptance\test_checkin.py:20: AssertionError</failure></testcase><testcase classname="tests.acceptance.test_checkin" name="test_ticket_cannot_be_used_twice" time="0.174"><properties><property name="case" value="AT-02" /></properties><failure message="AssertionError: Message 'Ticket already used' not shown; ticket status Valid&#10;assert ('Ticket already used' in '&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n\n&lt;head&gt;\n    &lt;meta charset=&quot;UTF-8&quot;&gt;\n    &lt;meta name=&quot;viewport&quot; content=&quot;width=dev...s() {\n            window.location.href = &quot;/notifications&quot;;\n        }\n    &lt;/script&gt;\n&lt;/body&gt;\n\n&lt;/html&gt;Ticket Valid!')">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, code = 'U444DL9V37'
+
+    @pytest.mark.case("AT-02")
+    def test_ticket_cannot_be_used_twice(client, code):
+        login(client, seed.ORGANIZER)
+        check_ticket(client, code)
+&gt;       check(client, code, "Ticket already used", "Used")
+
+tests\acceptance\test_checkin.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, code = 'U444DL9V37'
+expected_message = 'Ticket already used', expected_status = 'Used'
+
+    def check(client, code, expected_message, expected_status):
+        text, _ = check_ticket(client, code)
+        observed = status(code)
+&gt;       assert expected_message in text and observed == expected_status, (
+            f"Message '{expected_message}' {'shown' if expected_message in text else 'not shown'}; "
+            f"ticket status {observed}")
+E       AssertionError: Message 'Ticket already used' not shown; ticket status Valid
+E       assert ('Ticket already used' in '&lt;!DOCTYPE html&gt;\n&lt;html lang="en"&gt;\n\n&lt;head&gt;\n    &lt;meta charset="UTF-8"&gt;\n    &lt;meta name="viewport" content="width=dev...s() {\n            window.location.href = "/notifications";\n        }\n    &lt;/script&gt;\n&lt;/body&gt;\n\n&lt;/html&gt;Ticket Valid!')
+
+tests\acceptance\test_checkin.py:20: AssertionError</failure></testcase><testcase classname="tests.acceptance.test_checkin" name="test_cancelled_ticket_is_rejected" time="0.165"><properties><property name="case" value="AT-03" /></properties><failure message="AssertionError: Message 'Ticket cancelled' not shown; ticket status Cancelled&#10;assert ('Ticket cancelled' in '&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n\n&lt;head&gt;\n    &lt;meta charset=&quot;UTF-8&quot;&gt;\n    &lt;meta name=&quot;viewport&quot; content=&quot;width=dev...s() {\n            window.location.href = &quot;/notifications&quot;;\n        }\n    &lt;/script&gt;\n&lt;/body&gt;\n\n&lt;/html&gt;Ticket Valid!')">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, code = 'MYSIV60FGP'
+
+    @pytest.mark.case("AT-03")
+    def test_cancelled_ticket_is_rejected(client, code):
+        execute("UPDATE TICKET SET Status = 'Cancelled' WHERE Ticket_Code = ?", code)
+        login(client, seed.ORGANIZER)
+&gt;       check(client, code, "Ticket cancelled", "Cancelled")
+
+tests\acceptance\test_checkin.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, code = 'MYSIV60FGP'
+expected_message = 'Ticket cancelled', expected_status = 'Cancelled'
+
+    def check(client, code, expected_message, expected_status):
+        text, _ = check_ticket(client, code)
+        observed = status(code)
+&gt;       assert expected_message in text and observed == expected_status, (
+            f"Message '{expected_message}' {'shown' if expected_message in text else 'not shown'}; "
+            f"ticket status {observed}")
+E       AssertionError: Message 'Ticket cancelled' not shown; ticket status Cancelled
+E       assert ('Ticket cancelled' in '&lt;!DOCTYPE html&gt;\n&lt;html lang="en"&gt;\n\n&lt;head&gt;\n    &lt;meta charset="UTF-8"&gt;\n    &lt;meta name="viewport" content="width=dev...s() {\n            window.location.href = "/notifications";\n        }\n    &lt;/script&gt;\n&lt;/body&gt;\n\n&lt;/html&gt;Ticket Valid!')
+
+tests\acceptance\test_checkin.py:20: AssertionError</failure></testcase><testcase classname="tests.acceptance.test_checkin" name="test_unknown_code_is_rejected" time="0.169"><properties><property name="case" value="AT-04" /></properties></testcase><testcase classname="tests.acceptance.test_checkin" name="test_only_the_events_organizer_can_check" time="0.242"><properties><property name="case" value="AT-05" /></properties><failure message="AssertionError: Not refused, holder shown to: student2, admin, organizer2&#10;assert not ['student2', 'admin', 'organizer2']">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, code = 'AQRZZAA40E'
+
+    @pytest.mark.case("AT-05")
+    def test_only_the_events_organizer_can_check(client, code):
+        wrong = []
+        for user in [seed.STUDENT_2, seed.ADMIN, seed.ORGANIZER_2]:
+            login(client, user)
+            text, _ = check_ticket(client, code)
+            if "Access denied" not in text or "Sara Tester" in text:
+                wrong.append(seed.EMAILS[user].split("@")[0])
+&gt;       assert not wrong, f"Not refused, holder shown to: {', '.join(wrong)}"
+E       AssertionError: Not refused, holder shown to: student2, admin, organizer2
+E       assert not ['student2', 'admin', 'organizer2']
+
+tests\acceptance\test_checkin.py:60: AssertionError</failure></testcase><testcase classname="tests.acceptance.test_journeys" name="test_student_books_a_physical_event_and_gets_a_ticket" time="0.566"><properties><property name="case" value="AT-06" /></properties></testcase><testcase classname="tests.acceptance.test_journeys" name="test_admin_processes_a_students_refund" time="0.181"><properties><property name="case" value="AT-07" /></properties><failure message="AssertionError: Booking Cancelled, seat Booked after approval&#10;assert ('Cancelled', 'Booked') == ('Cancelled', 'Available')&#10;  &#10;  At index 1 diff: 'Booked' != 'Available'&#10;  Use -v to get more diff">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("AT-07")
+    def test_admin_processes_a_students_refund(client):
+        booking, seat = book_one_seat(client)
+        request_refund(client, booking)
+        login(client, seed.ADMIN)
+        decide(client, value("SELECT Request_ID FROM REFUND_REQUEST"), "Approved")
+        observed = (value("SELECT Booking_Status FROM BOOKING WHERE Booking_ID = ?", booking),
+                    value("SELECT Status FROM SEAT WHERE Seat_ID = ?", seat))
+&gt;       assert observed == ("Cancelled", "Available"), (
+            f"Booking {observed[0]}, seat {observed[1]} after approval")
+E       AssertionError: Booking Cancelled, seat Booked after approval
+E       assert ('Cancelled', 'Booked') == ('Cancelled', 'Available')
+E         
+E         At index 1 diff: 'Booked' != 'Available'
+E         Use -v to get more diff
+
+tests\acceptance\test_journeys.py:35: AssertionError</failure></testcase><testcase classname="tests.component.test_booking_rollback" name="test_failure_after_booking_row_saves_nothing" time="0.293"><properties><property name="case" value="TC-BK-22" /></properties></testcase><testcase classname="tests.component.test_promo" name="test_promo_total[SAVE10-250-225]" time="0.315"><properties><property name="case" value="TC-PR-01" /></properties></testcase><testcase classname="tests.component.test_promo" name="test_promo_total[OLD20-250-250]" time="0.113"><properties><property name="case" value="TC-PR-02" /></properties></testcase><testcase classname="tests.component.test_promo" name="test_promo_total[NOPE-250-250]" time="0.420"><properties><property name="case" value="TC-PR-03" /></properties></testcase><testcase classname="tests.component.test_promo" name="test_promo_total[-250-250]" time="0.108"><properties><property name="case" value="TC-PR-04" /></properties></testcase><testcase classname="tests.component.test_promo" name="test_promo_total[TODAY15-100-85]" time="0.111"><properties><property name="case" value="TC-PR-06" /></properties><failure message="AssertionError: Total was 100&#10;assert 100 == 85 ± 8.5e-05&#10;  &#10;  comparison failed&#10;  Obtained: 100&#10;  Expected: 85 ± 8.5e-05">code = 'TODAY15', amount = 100, expected = 85
+
+    @pytest.mark.parametrize("code, amount, expected", [
+        pytest.param("SAVE10", 250, 225, marks=pytest.mark.case("TC-PR-01")),
+        pytest.param("OLD20", 250, 250, marks=pytest.mark.case("TC-PR-02")),
+        pytest.param("NOPE", 250, 250, marks=pytest.mark.case("TC-PR-03")),
+        pytest.param("", 250, 250, marks=pytest.mark.case("TC-PR-04")),
+        pytest.param("TODAY15", 100, 85, marks=pytest.mark.case("TC-PR-06")),
+    ])
+    def test_promo_total(code, amount, expected):
+        total = total_with(code, amount)
+&gt;       assert total == pytest.approx(expected), f"Total was {total:g}"
+E       AssertionError: Total was 100
+E       assert 100 == 85 ± 8.5e-05
+E         
+E         comparison failed
+E         Obtained: 100
+E         Expected: 85 ± 8.5e-05
+
+tests\component\test_promo.py:21: AssertionError</failure></testcase><testcase classname="tests.component.test_promo" name="test_promo_dates_and_limits[10--1-100]" time="0.115"><properties><property name="case" value="TC-PR-05" /></properties></testcase><testcase classname="tests.component.test_promo" name="test_promo_dates_and_limits[10-1-90]" time="0.118"><properties><property name="case" value="TC-PR-07" /></properties></testcase><testcase classname="tests.component.test_promo" name="test_promo_dates_and_limits[100-30-0]" time="0.121"><properties><property name="case" value="TC-PR-10" /></properties></testcase><testcase classname="tests.component.test_refund_request" name="test_days_before_event[2-False]" time="0.141"><properties><property name="case" value="TC-RF-01" /></properties></testcase><testcase classname="tests.component.test_refund_request" name="test_days_before_event[3-True]" time="0.144"><properties><property name="case" value="TC-RF-02" /></properties><failure message="AssertionError: Refused: Refunds only allowed 3 days before event.&#10;assert False is True">days = 3, expected = True
+
+    @pytest.mark.parametrize("days, expected", [
+        pytest.param(2, False, marks=pytest.mark.case("TC-RF-01")),
+        pytest.param(3, True, marks=pytest.mark.case("TC-RF-02")),
+        pytest.param(4, True, marks=pytest.mark.case("TC-RF-03")),
+    ])
+    def test_days_before_event(days, expected):
+        booking, _, _ = make_booking(days=days)
+        accepted, message = request(booking)
+&gt;       assert accepted is expected, f"{'Accepted' if accepted else 'Refused'}: {message}"
+E       AssertionError: Refused: Refunds only allowed 3 days before event.
+E       assert False is True
+
+tests\component\test_refund_request.py:21: AssertionError</failure></testcase><testcase classname="tests.component.test_refund_request" name="test_days_before_event[4-True]" time="0.145"><properties><property name="case" value="TC-RF-03" /></properties></testcase><testcase classname="tests.component.test_refund_request" name="test_not_the_owner" time="0.139"><properties><property name="case" value="TC-DT-01" /></properties></testcase><testcase classname="tests.component.test_refund_request" name="test_cancelled_booking" time="0.144"><properties><property name="case" value="TC-DT-02" /></properties></testcase><testcase classname="tests.component.test_refund_request" name="test_too_close_to_the_event" time="0.142"><properties><property name="case" value="TC-DT-03" /></properties></testcase><testcase classname="tests.component.test_refund_request" name="test_request_already_pending" time="0.150"><properties><property name="case" value="TC-DT-04" /></properties><failure message="AssertionError: 2 pending requests for one booking&#10;assert (not True)">@pytest.mark.case("TC-DT-04")
+    def test_request_already_pending():
+        booking, _, _ = make_booking()
+        assert request(booking)[0]
+        accepted, message = request(booking)
+&gt;       assert not accepted and count("REFUND_REQUEST") == 1, (
+            f"{count('REFUND_REQUEST')} pending requests for one booking")
+E       AssertionError: 2 pending requests for one booking
+E       assert (not True)
+
+tests\component\test_refund_request.py:51: AssertionError</failure></testcase><testcase classname="tests.component.test_refund_request" name="test_all_conditions_met" time="0.164"><properties><property name="case" value="TC-DT-05" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_login_creates_session" time="0.112"><properties><property name="case" value="TC-AU-03" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_wrong_password" time="0.167"><properties><property name="case" value="TC-AU-04" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_unknown_email_gives_the_same_error" time="0.117"><properties><property name="case" value="TC-AU-05" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_role_pages_are_restricted" time="0.247"><properties><property name="case" value="TC-AU-07" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_visitor_is_sent_to_login" time="0.109"><properties><property name="case" value="TC-AU-08" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_profile_update_persists" time="0.124"><properties><property name="case" value="TC-AU-09" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_change_password" time="0.115"><properties><property name="case" value="TC-AU-10" /></properties><failure message="AssertionError: Not changed: ['Incorrect current password.']&#10;assert 'Passw0rd!' != 'Passw0rd!'&#10; +  where 'Passw0rd!' = stored_password()&#10; +  and   'Passw0rd!' = seed.PASSWORD">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-AU-10")
+    def test_change_password(client):
+        login(client, seed.STUDENT)
+        messages = change_password(client)
+&gt;       assert stored_password() != seed.PASSWORD, f"Not changed: {messages}"
+E       AssertionError: Not changed: ['Incorrect current password.']
+E       assert 'Passw0rd!' != 'Passw0rd!'
+E        +  where 'Passw0rd!' = stored_password()
+E        +  and   'Passw0rd!' = seed.PASSWORD
+
+tests\integration\test_authentication.py:88: AssertionError</failure></testcase><testcase classname="tests.integration.test_authentication" name="test_change_password_refused[change0]" time="0.117"><properties><property name="case" value="TC-AU-11" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_change_password_refused[change1]" time="0.122"><properties><property name="case" value="TC-AU-12" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_reset_with_valid_token" time="0.139"><properties><property name="case" value="TC-AU-14" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_reset_rejects_weak_password" time="0.139"><properties><property name="case" value="TC-AU-15" /></properties><failure message="AssertionError: Weak password accepted&#10;assert 'password' == 'Passw0rd!'&#10;  &#10;  - Passw0rd!&#10;  + password">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-AU-15")
+    def test_reset_rejects_weak_password(client):
+&gt;       assert reset(client, reset_token(client), "password") == seed.PASSWORD, "Weak password accepted"
+E       AssertionError: Weak password accepted
+E       assert 'password' == 'Passw0rd!'
+E         
+E         - Passw0rd!
+E         + password
+
+tests\integration\test_authentication.py:120: AssertionError</failure></testcase><testcase classname="tests.integration.test_authentication" name="test_unknown_token" time="0.156"><properties><property name="case" value="TC-AU-16" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_token_works_once" time="0.145"><properties><property name="case" value="TC-AU-17" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_token_lifetime[59-True]" time="0.136"><properties><property name="case" value="TC-AU-18" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_token_lifetime[61-False]" time="0.135"><properties><property name="case" value="TC-AU-19" /></properties></testcase><testcase classname="tests.integration.test_authentication" name="test_reset_link_is_not_shown_to_requester" time="0.127"><properties><property name="case" value="TC-AU-20" /></properties><failure message="AssertionError: The reset link is shown to whoever typed the email&#10;assert '/reset-password/' not in '&lt;!DOCTYPE h...&gt;\n\n&lt;/html&gt;'&#10;  &#10;  '/reset-password/' is contained here:&#10;    /localhost/reset-password/6bb73aac-9c69-4c01-976c-5868f0a40a08' style='font-weight:bold; text-decoration:underline;'&gt;Click here to reset&lt;/a&gt;&lt;/div&gt;&#10;  ?           ++++++++++++++++&#10;                &lt;/div&gt;&#10;    &#10;                &lt;!-- Time --&gt;...&#10;  &#10;  ...Full output truncated (161 lines hidden), use '-vv' to show">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-AU-20")
+    def test_reset_link_is_not_shown_to_requester(client):
+        client.get("/logout")
+        response = client.post("/forgot-password", data={"email": STUDENT}, follow_redirects=True)
+&gt;       assert "/reset-password/" not in response.get_data(as_text=True), (
+            "The reset link is shown to whoever typed the email")
+E       AssertionError: The reset link is shown to whoever typed the email
+E       assert '/reset-password/' not in '&lt;!DOCTYPE h...&gt;\n\n&lt;/html&gt;'
+E         
+E         '/reset-password/' is contained here:
+E           /localhost/reset-password/6bb73aac-9c69-4c01-976c-5868f0a40a08' style='font-weight:bold; text-decoration:underline;'&gt;Click here to reset&lt;/a&gt;&lt;/div&gt;
+E         ?           ++++++++++++++++
+E                       &lt;/div&gt;
+E           
+E                       &lt;!-- Time --&gt;...
+E         
+E         ...Full output truncated (161 lines hidden), use '-vv' to show
+
+tests\integration\test_authentication.py:151: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_quantity[0-False]" time="0.120"><properties><property name="case" value="TC-BK-01" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_quantity[1-True]" time="0.130"><properties><property name="case" value="TC-BK-02" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_quantity[5-True]" time="0.136"><properties><property name="case" value="TC-BK-03" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_quantity[6-False]" time="0.117"><properties><property name="case" value="TC-BK-04" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_quantity[-1-False]" time="0.119"><properties><property name="case" value="TC-BK-05" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_quantity[two-False]" time="0.122"><properties><property name="case" value="TC-BK-06" /></properties><failure message="AssertionError: The application crashed&#10;assert 500 &lt; 500">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, quantity = 'two', accepted = False
+
+    @pytest.mark.parametrize("quantity, accepted", [
+        pytest.param(0, False, marks=pytest.mark.case("TC-BK-01")),
+        pytest.param(1, True, marks=pytest.mark.case("TC-BK-02")),
+        pytest.param(5, True, marks=pytest.mark.case("TC-BK-03")),
+        pytest.param(6, False, marks=pytest.mark.case("TC-BK-04")),
+        pytest.param(-1, False, marks=pytest.mark.case("TC-BK-05")),
+        pytest.param("two", False, marks=pytest.mark.case("TC-BK-06")),
+    ])
+    def test_quantity(client, quantity, accepted):
+        login(client, seed.STUDENT)
+        added, status = try_booking(client, quantities={GENERAL: quantity})
+&gt;       assert status &lt; 500, "The application crashed"
+E       AssertionError: The application crashed
+E       assert 500 &lt; 500
+
+tests\integration\test_booking.py:29: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_only_students_book[None]" time="0.118"><properties><property name="case" value="TC-BK-09" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_only_students_book[2]" time="0.130"><properties><property name="case" value="TC-BK-09" /></properties><failure message="AssertionError: User 2 made a booking&#10;assert 1 == 0">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, user = 2
+
+    @pytest.mark.parametrize("user", [None, seed.ORGANIZER, seed.ADMIN])
+    @pytest.mark.case("TC-BK-09")
+    def test_only_students_book(client, user):
+        if user:
+            login(client, user)
+        added, _ = try_booking(client, quantities={GENERAL: 1})
+&gt;       assert added == 0, f"User {user} made a booking"
+E       AssertionError: User 2 made a booking
+E       assert 1 == 0
+
+tests\integration\test_booking.py:39: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_only_students_book[1]" time="0.126"><properties><property name="case" value="TC-BK-09" /></properties><failure message="AssertionError: User 1 made a booking&#10;assert 1 == 0">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, user = 1
+
+    @pytest.mark.parametrize("user", [None, seed.ORGANIZER, seed.ADMIN])
+    @pytest.mark.case("TC-BK-09")
+    def test_only_students_book(client, user):
+        if user:
+            login(client, user)
+        added, _ = try_booking(client, quantities={GENERAL: 1})
+&gt;       assert added == 0, f"User {user} made a booking"
+E       AssertionError: User 1 made a booking
+E       assert 1 == 0
+
+tests\integration\test_booking.py:39: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_event_must_be_open[-5-Completed]" time="0.150"><properties><property name="case" value="TC-BK-10" /></properties><failure message="AssertionError: Booked a Completed event (-5 days from today)&#10;assert 1 == 0">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, days = -5, status = 'Completed'
+
+    @pytest.mark.parametrize("days, status", [
+        pytest.param(-5, "Completed", marks=pytest.mark.case("TC-BK-10")),
+        pytest.param(30, "Pending", marks=pytest.mark.case("TC-BK-11")),
+        pytest.param(30, "Cancelled", marks=pytest.mark.case("TC-BK-12")),
+    ])
+    def test_event_must_be_open(client, days, status):
+        event = make_event(days, status=status)
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, event, seats=seat_ids(event)[:1])
+&gt;       assert added == 0, f"Booked a {status} event ({days} days from today)"
+E       AssertionError: Booked a Completed event (-5 days from today)
+E       assert 1 == 0
+
+tests\integration\test_booking.py:51: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_event_must_be_open[30-Pending]" time="0.144"><properties><property name="case" value="TC-BK-11" /></properties><failure message="AssertionError: Booked a Pending event (30 days from today)&#10;assert 1 == 0">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, days = 30, status = 'Pending'
+
+    @pytest.mark.parametrize("days, status", [
+        pytest.param(-5, "Completed", marks=pytest.mark.case("TC-BK-10")),
+        pytest.param(30, "Pending", marks=pytest.mark.case("TC-BK-11")),
+        pytest.param(30, "Cancelled", marks=pytest.mark.case("TC-BK-12")),
+    ])
+    def test_event_must_be_open(client, days, status):
+        event = make_event(days, status=status)
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, event, seats=seat_ids(event)[:1])
+&gt;       assert added == 0, f"Booked a {status} event ({days} days from today)"
+E       AssertionError: Booked a Pending event (30 days from today)
+E       assert 1 == 0
+
+tests\integration\test_booking.py:51: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_event_must_be_open[30-Cancelled]" time="0.142"><properties><property name="case" value="TC-BK-12" /></properties><failure message="AssertionError: Booked a Cancelled event (30 days from today)&#10;assert 1 == 0">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, days = 30, status = 'Cancelled'
+
+    @pytest.mark.parametrize("days, status", [
+        pytest.param(-5, "Completed", marks=pytest.mark.case("TC-BK-10")),
+        pytest.param(30, "Pending", marks=pytest.mark.case("TC-BK-11")),
+        pytest.param(30, "Cancelled", marks=pytest.mark.case("TC-BK-12")),
+    ])
+    def test_event_must_be_open(client, days, status):
+        event = make_event(days, status=status)
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, event, seats=seat_ids(event)[:1])
+&gt;       assert added == 0, f"Booked a {status} event ({days} days from today)"
+E       AssertionError: Booked a Cancelled event (30 days from today)
+E       assert 1 == 0
+
+tests\integration\test_booking.py:51: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_event_today_can_be_booked" time="0.158"><properties><property name="case" value="TC-BK-13" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_booked_seat_cannot_be_booked_again" time="0.159"><properties><property name="case" value="TC-BK-14" /></properties><failure message="AssertionError: 2 tickets now exist for one seat&#10;assert 1 == 0">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-BK-14")
+    def test_booked_seat_cannot_be_booked_again(client):
+        seat = seat_ids(seed.EVENT_FAR)[0]
+        login(client, seed.STUDENT)
+        try_booking(client, seats=[seat])
+        login(client, seed.STUDENT_2)
+        added, _ = try_booking(client, seats=[seat])
+        tickets = value("SELECT COUNT(*) FROM TICKET WHERE Seat_ID = ?", seat)
+&gt;       assert added == 0, f"{tickets} tickets now exist for one seat"
+E       AssertionError: 2 tickets now exist for one seat
+E       assert 1 == 0
+
+tests\integration\test_booking.py:70: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_seat_from_another_event" time="0.129"><properties><property name="case" value="TC-BK-15" /></properties><failure message="AssertionError: Booked a seat that belongs to another event&#10;assert 1 == 0">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-BK-15")
+    def test_seat_from_another_event(client):
+        other = seat_ids(seed.EVENT_TOMORROW)[0]
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, seats=[other])
+&gt;       assert added == 0, "Booked a seat that belongs to another event"
+E       AssertionError: Booked a seat that belongs to another event
+E       assert 1 == 0
+
+tests\integration\test_booking.py:78: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_same_seat_twice_in_one_request" time="0.124"><properties><property name="case" value="TC-BK-16" /></properties><failure message="AssertionError: Accepted; 2 tickets for one seat&#10;assert 1 == 0">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-BK-16")
+    def test_same_seat_twice_in_one_request(client):
+        seat = seat_ids(seed.EVENT_FAR)[0]
+        login(client, seed.STUDENT)
+        added, _ = try_booking(client, seats=[seat, seat])
+        tickets = value("SELECT COUNT(*) FROM TICKET WHERE Seat_ID = ?", seat)
+&gt;       assert added == 0, f"Accepted; {tickets} tickets for one seat"
+E       AssertionError: Accepted; 2 tickets for one seat
+E       assert 1 == 0
+
+tests\integration\test_booking.py:87: AssertionError</failure></testcase><testcase classname="tests.integration.test_booking" name="test_refused_booking_changes_nothing" time="0.119"><properties><property name="case" value="TC-BK-18" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_one_booking_and_a_ticket_per_seat" time="0.127"><properties><property name="case" value="TC-BK-19" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_ticket_codes_are_unique" time="0.177"><properties><property name="case" value="TC-BK-20" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_seats_and_sold_count_follow_the_booking" time="0.123"><properties><property name="case" value="TC-BK-21" /></properties></testcase><testcase classname="tests.integration.test_booking" name="test_double_submission" time="0.137"><properties><property name="case" value="TC-BK-23" /></properties><failure message="AssertionError: 2 bookings created&#10;assert 2 == 1&#10; +  where 2 = count('BOOKING')">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-BK-23")
+    def test_double_submission(client):
+        login(client, seed.STUDENT)
+        add_to_cart(client, quantities={GENERAL: 1})
+        with client.session_transaction() as session:
+            cart = session["cart"]
+        pay_at_event(client)
+        # The second click is sent before the first answer arrives, so it still carries the cart.
+        with client.session_transaction() as session:
+            session["cart"] = cart
+        pay_at_event(client)
+&gt;       assert count("BOOKING") == 1, f"{count('BOOKING')} bookings created"
+E       AssertionError: 2 bookings created
+E       assert 2 == 1
+E        +  where 2 = count('BOOKING')
+
+tests\integration\test_booking.py:134: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_cart_total" time="0.126"><properties><property name="case" value="TC-CT-02" /></properties></testcase><testcase classname="tests.integration.test_cart_payment" name="test_expired_code_from_event_page" time="0.161"><properties><property name="case" value="TC-PR-08" /></properties><failure message="AssertionError: Charged 40.0 instead of 50&#10;assert 40.0 == 50">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-PR-08")
+    def test_expired_code_from_event_page(student):
+        add_to_cart(student, quantities={GENERAL: 1}, promo="OLD20")
+        pay_at_event(student)
+        charged = value("SELECT Total_Amount FROM BOOKING")
+&gt;       assert charged == 50, f"Charged {charged} instead of 50"
+E       AssertionError: Charged 40.0 instead of 50
+E       assert 40.0 == 50
+
+tests\integration\test_cart_payment.py:34: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_two_codes_give_one_discount" time="0.157"><properties><property name="case" value="TC-PR-09" /></properties><failure message="AssertionError: Cart showed 22.5, booking charged 25&#10;assert 22.5 == 25.0">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-PR-09")
+    def test_two_codes_give_one_discount(student):
+        execute("INSERT INTO PROMO_CODE (Code, Discount_Percent, Valid_Until) VALUES ('HALF50', 50, ?)",
+                seed.day(30))
+        add_to_cart(student, quantities={GENERAL: 1}, promo="SAVE10")
+        student.post("/cart/apply_promo", data={"promo_code": "HALF50"})
+        shown = cart_total(student)
+        pay_at_event(student)
+        charged = value("SELECT Total_Amount FROM BOOKING")
+&gt;       assert shown == charged, f"Cart showed {shown:g}, booking charged {charged:g}"
+E       AssertionError: Cart showed 22.5, booking charged 25
+E       assert 22.5 == 25.0
+
+tests\integration\test_cart_payment.py:46: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_pay_at_event" time="0.124"><properties><property name="case" value="TC-PY-01" /></properties></testcase><testcase classname="tests.integration.test_cart_payment" name="test_pay_online" time="0.126"><properties><property name="case" value="TC-PY-02" /></properties></testcase><testcase classname="tests.integration.test_cart_payment" name="test_payment_fields[change0-False]" time="0.124"><properties><property name="case" value="TC-PY-03" /></properties><failure message="AssertionError: 1 booking(s) saved&#10;assert 1 == 0&#10; +  where 0 = int(False)">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+change = {'card_number': '444444444444444'}, accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code &gt;= 500 else ""
+&gt;       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_payment_fields[change1-True]" time="0.126"><properties><property name="case" value="TC-PY-04" /></properties></testcase><testcase classname="tests.integration.test_cart_payment" name="test_payment_fields[change2-False]" time="0.539"><properties><property name="case" value="TC-PY-05" /></properties><failure message="AssertionError: 1 booking(s) saved&#10;assert 1 == 0&#10; +  where 0 = int(False)">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+change = {'card_number': '44444444444444444'}, accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code &gt;= 500 else ""
+&gt;       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_payment_fields[change3-False]" time="0.131"><properties><property name="case" value="TC-PY-06" /></properties><failure message="AssertionError: 1 booking(s) saved&#10;assert 1 == 0&#10; +  where 0 = int(False)">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, change = {'csv': '12'}, accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code &gt;= 500 else ""
+&gt;       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_payment_fields[change4-False]" time="0.148"><properties><property name="case" value="TC-PY-07" /></properties><failure message="AssertionError: 1 booking(s) saved&#10;assert 1 == 0&#10; +  where 0 = int(False)">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, change = {'csv': '1234'}
+accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code &gt;= 500 else ""
+&gt;       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_payment_fields[change5-False]" time="0.155"><properties><property name="case" value="TC-PY-08" /></properties><failure message="AssertionError: 1 booking(s) saved&#10;assert 1 == 0&#10; +  where 0 = int(False)">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, change = {'pin': '123'}, accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code &gt;= 500 else ""
+&gt;       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_payment_fields[change6-False]" time="0.151"><properties><property name="case" value="TC-PY-09" /></properties><failure message="AssertionError: 1 booking(s) saved&#10;assert 1 == 0&#10; +  where 0 = int(False)">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, change = {'pin': '12345'}
+accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code &gt;= 500 else ""
+&gt;       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_payment_fields[change7-False]" time="0.241"><properties><property name="case" value="TC-PY-10" /></properties><failure message="AssertionError: 1 booking(s) saved; the application crashed&#10;assert 1 == 0&#10; +  where 0 = int(False)">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, change = {'card_name': None}
+accepted = False
+
+    @pytest.mark.parametrize("change, accepted", [
+        pytest.param({"card_number": "4" * 15}, False, marks=pytest.mark.case("TC-PY-03")),
+        pytest.param({"card_number": "4" * 16}, True, marks=pytest.mark.case("TC-PY-04")),
+        pytest.param({"card_number": "4" * 17}, False, marks=pytest.mark.case("TC-PY-05")),
+        pytest.param({"csv": "12"}, False, marks=pytest.mark.case("TC-PY-06")),
+        pytest.param({"csv": "1234"}, False, marks=pytest.mark.case("TC-PY-07")),
+        pytest.param({"pin": "123"}, False, marks=pytest.mark.case("TC-PY-08")),
+        pytest.param({"pin": "12345"}, False, marks=pytest.mark.case("TC-PY-09")),
+        pytest.param({"card_name": None}, False, marks=pytest.mark.case("TC-PY-10")),
+    ])
+    def test_payment_fields(student, change, accepted):
+        one_seat(student)
+        response = pay_online(student, **change)
+        booked = count("BOOKING")
+        crashed = "; the application crashed" if response.status_code &gt;= 500 else ""
+&gt;       assert booked == int(accepted), f"{booked} booking(s) saved{crashed}"
+E       AssertionError: 1 booking(s) saved; the application crashed
+E       assert 1 == 0
+E        +  where 0 = int(False)
+
+tests\integration\test_cart_payment.py:87: AssertionError</failure></testcase><testcase classname="tests.integration.test_cart_payment" name="test_card_secrets_are_not_stored" time="0.164"><properties><property name="case" value="TC-PY-11" /></properties><failure message="AssertionError: Full card number, security code and PIN are stored&#10;assert not [{'Card_Number': '4111111111111111', 'CSV': '123', 'Pin_Code': '1234'}]">student = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-PY-11")
+    def test_card_secrets_are_not_stored(student):
+        one_seat(student)
+        pay_online(student)
+        saved = rows("SELECT Card_Number, CSV, Pin_Code FROM ONLINE_PAYMENT_LOG")
+        leaked = [s for s in saved
+                  if len(s["Card_Number"] or "") &gt; 4 or s["CSV"] or s["Pin_Code"]]
+&gt;       assert not leaked, "Full card number, security code and PIN are stored"
+E       AssertionError: Full card number, security code and PIN are stored
+E       assert not [{'Card_Number': '4111111111111111', 'CSV': '123', 'Pin_Code': '1234'}]
+
+tests\integration\test_cart_payment.py:98: AssertionError</failure></testcase><testcase classname="tests.integration.test_events" name="test_landing_shows_only_future_upcoming_events" time="0.211"><properties><property name="case" value="TC-EV-01" /></properties><failure message="AssertionError: Landing page shows ['Hidden Past'] in the Trending Now panel&#10;assert ('Future Tech Summit' in '&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n\n&lt;head&gt;\n    &lt;meta charset=&quot;UTF-8&quot;&gt;\n    &lt;meta name=&quot;viewport&quot; content=&quot;width=dev...oNotifications() {\n            window.location.href = &quot;/notifications&quot;;\n        }\n    &lt;/script&gt;\n&lt;/body&gt;\n\n&lt;/html&gt;' and not ['Hidden Past'])">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-EV-01")
+    def test_landing_shows_only_future_upcoming_events(client):
+        make_event(10, status="Pending", name="Hidden Pending")
+        make_event(10, status="Cancelled", name="Hidden Cancelled")
+        make_event(-10, status="Upcoming", name="Hidden Past")
+        page = client.get("/").get_data(as_text=True)
+        shown = [n for n in ["Hidden Pending", "Hidden Cancelled", "Hidden Past"] if n in page]
+        in_list = [n for n in shown if n in listed(client)]
+        where = "main list" if in_list else "Trending Now panel"
+&gt;       assert "Future Tech Summit" in page and not shown, f"Landing page shows {shown} in the {where}"
+E       AssertionError: Landing page shows ['Hidden Past'] in the Trending Now panel
+E       assert ('Future Tech Summit' in '&lt;!DOCTYPE html&gt;\n&lt;html lang="en"&gt;\n\n&lt;head&gt;\n    &lt;meta charset="UTF-8"&gt;\n    &lt;meta name="viewport" content="width=dev...oNotifications() {\n            window.location.href = "/notifications";\n        }\n    &lt;/script&gt;\n&lt;/body&gt;\n\n&lt;/html&gt;' and not ['Hidden Past'])
+
+tests\integration\test_events.py:25: AssertionError</failure></testcase><testcase classname="tests.integration.test_events" name="test_search_by_name_ignores_case" time="0.116"><properties><property name="case" value="TC-EV-02" /></properties></testcase><testcase classname="tests.integration.test_events" name="test_search_by_description" time="0.140"><properties><property name="case" value="TC-EV-03" /></properties><failure message="AssertionError: Found []&#10;assert [] == ['Plain Name']&#10;  &#10;  Right contains one more item: 'Plain Name'&#10;  Use -v to get more diff">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-EV-03")
+    def test_search_by_description(client):
+        make_event(10, name="Plain Name", description="All about quokkas")
+&gt;       assert listed(client, q="quokkas") == ["Plain Name"], f"Found {listed(client, q='quokkas')}"
+E       AssertionError: Found []
+E       assert [] == ['Plain Name']
+E         
+E         Right contains one more item: 'Plain Name'
+E         Use -v to get more diff
+
+tests\integration\test_events.py:36: AssertionError</failure></testcase><testcase classname="tests.integration.test_events" name="test_search_with_no_match" time="0.114"><properties><property name="case" value="TC-EV-04" /></properties></testcase><testcase classname="tests.integration.test_events" name="test_category_filter" time="0.133"><properties><property name="case" value="TC-EV-05" /></properties></testcase><testcase classname="tests.integration.test_events" name="test_pagination[15-1-15]" time="0.373"><properties><property name="case" value="TC-EV-06" /></properties></testcase><testcase classname="tests.integration.test_events" name="test_pagination[16-2-1]" time="0.390"><properties><property name="case" value="TC-EV-07" /></properties></testcase><testcase classname="tests.integration.test_events" name="test_pagination[16-3-0]" time="0.391"><properties><property name="case" value="TC-EV-08" /></properties><failure message="AssertionError: Page 3 showed 1 events&#10;assert 1 == 0&#10; +  where 1 = len(['Future Tech Summit'])">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, total = 16, page = 3, expected = 0
+
+    @pytest.mark.parametrize("total, page, expected", [
+        pytest.param(15, 1, 15, marks=pytest.mark.case("TC-EV-06")),
+        pytest.param(16, 2, 1, marks=pytest.mark.case("TC-EV-07")),
+        pytest.param(16, 3, 0, marks=pytest.mark.case("TC-EV-08")),
+    ])
+    def test_pagination(client, total, page, expected):
+        fill_to(total)
+        names = listed(client, page=page)
+&gt;       assert len(names) == expected, f"Page {page} showed {len(names)} events"
+E       AssertionError: Page 3 showed 1 events
+E       assert 1 == 0
+E        +  where 1 = len(['Future Tech Summit'])
+
+tests\integration\test_events.py:63: AssertionError</failure></testcase><testcase classname="tests.integration.test_events" name="test_available_seats_are_correct" time="0.123"><properties><property name="case" value="TC-EV-10" /></properties></testcase><testcase classname="tests.integration.test_events" name="test_missing_event" time="0.105"><properties><property name="case" value="TC-EV-11" /></properties><failure message="AssertionError: Status 302 instead of 404&#10;assert 302 == 404">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-EV-11")
+    def test_missing_event(client):
+        status = client.get("/event/9999").status_code
+&gt;       assert status == 404, f"Status {status} instead of 404"
+E       AssertionError: Status 302 instead of 404
+E       assert 302 == 404
+
+tests\integration\test_events.py:81: AssertionError</failure></testcase><testcase classname="tests.integration.test_refund_states" name="test_submit" time="0.144"><properties><property name="case" value="TC-ST-01" /></properties></testcase><testcase classname="tests.integration.test_refund_states" name="test_approve" time="0.160"><properties><property name="case" value="TC-ST-02" /></properties><failure message="AssertionError: {'request': 'Approved', 'booking': 'Cancelled', 'payment': 'Refunded', 'ticket': 'Valid', ...}&#10;assert {'request': '... 'Valid', ...} == {'request': '...ncelled', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'sold': 1} != {'sold': 0}&#10;  {'booked seats': 1} != {'booked seats': 0}&#10;  {'ticket': 'Valid'} != {'ticket': 'Cancelled'}&#10;  Use -v to get more diff">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-ST-02")
+    def test_approve(client):
+        booking, event = in_state(client, "Pending")
+        admin_decides(client, 1, "Approved")
+        observed = {
+            "request": request_status(),
+            "booking": value("SELECT Booking_Status FROM BOOKING WHERE Booking_ID = ?", booking),
+            "payment": value("SELECT Payment_Status FROM BOOKING WHERE Booking_ID = ?", booking),
+            "ticket": value("SELECT Status FROM TICKET WHERE Booking_ID = ?", booking),
+            "booked seats": value("SELECT COUNT(*) FROM SEAT WHERE Event_ID = ? AND Status = 'Booked'",
+                                  event),
+            "sold": value("SELECT SUM(Quantity_Sold) FROM SEAT_TYPE WHERE Event_ID = ?", event),
+        }
+&gt;       assert observed == {"request": "Approved", "booking": "Cancelled", "payment": "Refunded",
+                            "ticket": "Cancelled", "booked seats": 0, "sold": 0}, observed
+E       AssertionError: {'request': 'Approved', 'booking': 'Cancelled', 'payment': 'Refunded', 'ticket': 'Valid', ...}
+E       assert {'request': '... 'Valid', ...} == {'request': '...ncelled', ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'sold': 1} != {'sold': 0}
+E         {'booked seats': 1} != {'booked seats': 0}
+E         {'ticket': 'Valid'} != {'ticket': 'Cancelled'}
+E         Use -v to get more diff
+
+tests\integration\test_refund_states.py:50: AssertionError</failure></testcase><testcase classname="tests.integration.test_refund_states" name="test_reject" time="0.160"><properties><property name="case" value="TC-ST-03" /></properties></testcase><testcase classname="tests.integration.test_refund_states" name="test_submit_again_after_rejection" time="0.172"><properties><property name="case" value="TC-ST-04" /></properties></testcase><testcase classname="tests.integration.test_refund_states" name="test_decide_without_a_request[Approved]" time="0.159"><properties><property name="case" value="TC-ST-05" /></properties></testcase><testcase classname="tests.integration.test_refund_states" name="test_decide_without_a_request[Rejected]" time="0.155"><properties><property name="case" value="TC-ST-06" /></properties></testcase><testcase classname="tests.integration.test_refund_states" name="test_submit_refused[Pending]" time="0.166"><properties><property name="case" value="TC-ST-07" /></properties><failure message="AssertionError: 2 requests exist&#10;assert 2 == 1&#10; +  where 2 = count('REFUND_REQUEST')">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, state = 'Pending'
+
+    @pytest.mark.parametrize("state", [
+        pytest.param("Pending", marks=pytest.mark.case("TC-ST-07")),
+        pytest.param("Approved", marks=pytest.mark.case("TC-ST-08")),
+    ])
+    def test_submit_refused(client, state):
+        booking, _ = in_state(client, state)
+        submit(client, booking)
+&gt;       assert count("REFUND_REQUEST") == 1, f"{count('REFUND_REQUEST')} requests exist"
+E       AssertionError: 2 requests exist
+E       assert 2 == 1
+E        +  where 2 = count('REFUND_REQUEST')
+
+tests\integration\test_refund_states.py:88: AssertionError</failure></testcase><testcase classname="tests.integration.test_refund_states" name="test_submit_refused[Approved]" time="0.174"><properties><property name="case" value="TC-ST-08" /></properties></testcase><testcase classname="tests.integration.test_refund_states" name="test_decided_request_is_final[Approved-Approved]" time="0.170"><properties><property name="case" value="TC-ST-09" /></properties></testcase><testcase classname="tests.integration.test_refund_states" name="test_decided_request_is_final[Approved-Rejected]" time="0.179"><properties><property name="case" value="TC-ST-10" /></properties><failure message="AssertionError: Approved request after 'Rejected': now Rejected&#10;assert ('Rejected', ...y_Sold': 1}]}) == ('Approved', ...y_Sold': 1}]})&#10;  &#10;  At index 0 diff: 'Rejected' != 'Approved'&#10;  Use -v to get more diff">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, state = 'Approved', decision = 'Rejected'
+
+    @pytest.mark.parametrize("state, decision", [
+        pytest.param("Approved", "Approved", marks=pytest.mark.case("TC-ST-09")),
+        pytest.param("Approved", "Rejected", marks=pytest.mark.case("TC-ST-10")),
+        pytest.param("Rejected", "Approved", marks=pytest.mark.case("TC-ST-11")),
+        pytest.param("Rejected", "Rejected", marks=pytest.mark.case("TC-ST-12")),
+    ])
+    def test_decided_request_is_final(client, state, decision):
+        in_state(client, state)
+        before = (request_status(), snapshot())
+        admin_decides(client, 1, decision)
+&gt;       assert (request_status(), snapshot()) == before, (
+            f"{state} request after '{decision}': now {request_status()}")
+E       AssertionError: Approved request after 'Rejected': now Rejected
+E       assert ('Rejected', ...y_Sold': 1}]}) == ('Approved', ...y_Sold': 1}]})
+E         
+E         At index 0 diff: 'Rejected' != 'Approved'
+E         Use -v to get more diff
+
+tests\integration\test_refund_states.py:101: AssertionError</failure></testcase><testcase classname="tests.integration.test_refund_states" name="test_decided_request_is_final[Rejected-Approved]" time="0.183"><properties><property name="case" value="TC-ST-11" /></properties><failure message="AssertionError: Rejected request after 'Approved': now Approved&#10;assert ('Approved', ...y_Sold': 1}]}) == ('Rejected', ...y_Sold': 1}]})&#10;  &#10;  At index 0 diff: 'Approved' != 'Rejected'&#10;  Use -v to get more diff">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, state = 'Rejected', decision = 'Approved'
+
+    @pytest.mark.parametrize("state, decision", [
+        pytest.param("Approved", "Approved", marks=pytest.mark.case("TC-ST-09")),
+        pytest.param("Approved", "Rejected", marks=pytest.mark.case("TC-ST-10")),
+        pytest.param("Rejected", "Approved", marks=pytest.mark.case("TC-ST-11")),
+        pytest.param("Rejected", "Rejected", marks=pytest.mark.case("TC-ST-12")),
+    ])
+    def test_decided_request_is_final(client, state, decision):
+        in_state(client, state)
+        before = (request_status(), snapshot())
+        admin_decides(client, 1, decision)
+&gt;       assert (request_status(), snapshot()) == before, (
+            f"{state} request after '{decision}': now {request_status()}")
+E       AssertionError: Rejected request after 'Approved': now Approved
+E       assert ('Approved', ...y_Sold': 1}]}) == ('Rejected', ...y_Sold': 1}]})
+E         
+E         At index 0 diff: 'Approved' != 'Rejected'
+E         Use -v to get more diff
+
+tests\integration\test_refund_states.py:101: AssertionError</failure></testcase><testcase classname="tests.integration.test_refund_states" name="test_decided_request_is_final[Rejected-Rejected]" time="0.170"><properties><property name="case" value="TC-ST-12" /></properties></testcase><testcase classname="tests.integration.test_refund_states" name="test_unpaid_booking_is_not_marked_refunded" time="0.165"><properties><property name="case" value="TC-RF-04" /></properties><failure message="AssertionError: Unpaid booking marked Refunded&#10;assert 'Refunded' == 'Pending'&#10;  &#10;  - Pending&#10;  + Refunded">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-RF-04")
+    def test_unpaid_booking_is_not_marked_refunded(client):
+        booking, _ = in_state(client, "Pending", payment="Pending")
+        admin_decides(client, 1, "Approved")
+        payment = value("SELECT Payment_Status FROM BOOKING WHERE Booking_ID = ?", booking)
+&gt;       assert payment == "Pending", f"Unpaid booking marked {payment}"
+E       AssertionError: Unpaid booking marked Refunded
+E       assert 'Refunded' == 'Pending'
+E         
+E         - Pending
+E         + Refunded
+
+tests\integration\test_refund_states.py:110: AssertionError</failure></testcase><testcase classname="tests.integration.test_refund_states" name="test_student_cannot_approve" time="0.152"><properties><property name="case" value="TC-RF-05" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[Passw0rd!-True]" time="0.115"><properties><property name="case" value="TC-PW-01" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[Pa1!-False]" time="0.109"><properties><property name="case" value="TC-PW-02" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[passw0rd!-False]" time="0.108"><properties><property name="case" value="TC-PW-03" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[PASSW0RD!-False]" time="0.121"><properties><property name="case" value="TC-PW-04" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[Password!-False]" time="0.110"><properties><property name="case" value="TC-PW-05" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[Passw0rdd-False]" time="0.107"><properties><property name="case" value="TC-PW-06" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[-False]" time="0.115"><properties><property name="case" value="TC-PW-07" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[Aa1!xyz-False]" time="0.121"><properties><property name="case" value="TC-PW-08" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[Aa1!wxyz-True]" time="0.121"><properties><property name="case" value="TC-PW-09" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_password_rules[Aa1!vwxyz-True]" time="0.113"><properties><property name="case" value="TC-PW-10" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_weak_password_shows_only_its_own_reason" time="0.109"><properties><property name="case" value="TC-PW-11" /></properties><failure message="AssertionError: Messages: ['Password must be at least 8 characters long.', 'Email already registered.']&#10;assert (2 == 1)&#10; +  where 2 = len(['Password must be at least 8 characters long.', 'Email already registered.'])">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-PW-11")
+    def test_weak_password_shows_only_its_own_reason(client):
+        register(client, password="Aa1!xyz")
+        messages = flashes()
+&gt;       assert len(messages) == 1 and "8 characters" in messages[0], f"Messages: {messages}"
+E       AssertionError: Messages: ['Password must be at least 8 characters long.', 'Email already registered.']
+E       assert (2 == 1)
+E        +  where 2 = len(['Password must be at least 8 characters long.', 'Email already registered.'])
+
+tests\integration\test_registration.py:31: AssertionError</failure></testcase><testcase classname="tests.integration.test_registration" name="test_email_format[new.user@test.local-True]" time="0.388"><properties><property name="case" value="TC-EM-01" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_email_format[new.user.test.local-False]" time="0.165"><properties><property name="case" value="TC-EM-02" /></properties><failure message="AssertionError: Account created for 'new.user.test.local'&#10;assert True is False">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, email = 'new.user.test.local'
+accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+&gt;       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for 'new.user.test.local'
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError</failure></testcase><testcase classname="tests.integration.test_registration" name="test_email_format[new.user@-False]" time="0.124"><properties><property name="case" value="TC-EM-03" /></properties><failure message="AssertionError: Account created for 'new.user@'&#10;assert True is False">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, email = 'new.user@', accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+&gt;       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for 'new.user@'
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError</failure></testcase><testcase classname="tests.integration.test_registration" name="test_email_format[-False]" time="0.120"><properties><property name="case" value="TC-EM-04" /></properties><failure message="AssertionError: Account created for ''&#10;assert True is False">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, email = '', accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+&gt;       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for ''
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError</failure></testcase><testcase classname="tests.integration.test_registration" name="test_duplicate_email[student@test.local]" time="0.123"><properties><property name="case" value="TC-EM-05" /></properties></testcase><testcase classname="tests.integration.test_registration" name="test_duplicate_email[STUDENT@TEST.LOCAL]" time="0.138"><properties><property name="case" value="TC-EM-06" /></properties><failure message="AssertionError: 2 accounts now use this address&#10;assert 2 == 1">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;, email = 'STUDENT@TEST.LOCAL'
+
+    @pytest.mark.parametrize("email", [
+        pytest.param(seed.EMAILS[seed.STUDENT], marks=pytest.mark.case("TC-EM-05")),
+        pytest.param(seed.EMAILS[seed.STUDENT].upper(), marks=pytest.mark.case("TC-EM-06")),
+    ])
+    def test_duplicate_email(client, email):
+        register(client, email=email)
+        total = accounts(seed.EMAILS[seed.STUDENT])
+&gt;       assert total == 1, f"{total} accounts now use this address"
+E       AssertionError: 2 accounts now use this address
+E       assert 2 == 1
+
+tests\integration\test_registration.py:53: AssertionError</failure></testcase><testcase classname="tests.integration.test_registration" name="test_empty_names" time="0.137"><properties><property name="case" value="TC-AU-01" /></properties><failure message="AssertionError: Account created with empty names&#10;assert 1 == 0&#10; +  where 1 = accounts('new.user@test.local')">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-AU-01")
+    def test_empty_names(client):
+        register(client, first="", last="")
+&gt;       assert accounts(NEW) == 0, "Account created with empty names"
+E       AssertionError: Account created with empty names
+E       assert 1 == 0
+E        +  where 1 = accounts('new.user@test.local')
+
+tests\integration\test_registration.py:59: AssertionError</failure></testcase><testcase classname="tests.integration.test_registration" name="test_cannot_register_as_admin" time="0.124"><properties><property name="case" value="TC-AU-02" /></properties><failure message="AssertionError: An Admin account was created from public registration&#10;assert 3 != 3">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-AU-02")
+    def test_cannot_register_as_admin(client):
+        register(client, role="3")
+        role = value("SELECT Role_ID FROM USER WHERE Email = ?", NEW)
+&gt;       assert role != 3, "An Admin account was created from public registration"
+E       AssertionError: An Admin account was created from public registration
+E       assert 3 != 3
+
+tests\integration\test_registration.py:66: AssertionError</failure></testcase><testcase classname="tests.integration.test_registration" name="test_password_is_not_stored_readable" time="0.127"><properties><property name="case" value="TC-AU-21" /></properties><failure message="AssertionError: Password is stored as plain text&#10;assert 'Passw0rd!' != 'Passw0rd!'">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-AU-21")
+    def test_password_is_not_stored_readable(client):
+        register(client)
+        stored = value("SELECT Password FROM USER WHERE Email = ?", NEW)
+&gt;       assert stored != "Passw0rd!", "Password is stored as plain text"
+E       AssertionError: Password is stored as plain text
+E       assert 'Passw0rd!' != 'Passw0rd!'
+
+tests\integration\test_registration.py:73: AssertionError</failure></testcase><testcase classname="tests.integration.test_ticket_access" name="test_other_student_is_refused" time="0.172"><properties><property name="case" value="TC-TK-02" /></properties><failure message="AssertionError: Another student can see the ticket code on ['/tickets/booking/1']&#10;assert not ['/tickets/booking/1']">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    @pytest.mark.case("TC-TK-02")
+    def test_other_student_is_refused(client):
+        booking, _, code = make_booking()
+        login(client, seed.STUDENT_2)
+        shown = [r.request.path for r in pages(client, booking) if code in r.get_data(as_text=True)]
+&gt;       assert not shown, f"Another student can see the ticket code on {shown}"
+E       AssertionError: Another student can see the ticket code on ['/tickets/booking/1']
+E       assert not ['/tickets/booking/1']
+
+tests\integration\test_ticket_access.py:16: AssertionError</failure></testcase><testcase classname="tests.integration.test_ticket_access" name="test_visitor_is_sent_to_login" time="0.170"><properties><property name="case" value="TC-TK-03" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_visitor_finds_an_event" time="2.095"><properties><property name="case" value="TC-SY-01" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_new_visitor_registers_and_logs_in" time="1.208"><properties><property name="case" value="TC-SY-02" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_event_details_are_shown" time="0.841"><properties><property name="case" value="TC-EV-09" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_book_by_quantity" time="1.556"><properties><property name="case" value="TC-BK-07" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_book_a_chosen_seat" time="1.826"><properties><property name="case" value="TC-BK-08" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_add_and_remove_cart_items" time="1.499"><properties><property name="case" value="TC-CT-01" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_owner_sees_booking_invoice_tickets_and_qr" time="1.352"><properties><property name="case" value="TC-TK-01" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_logout_ends_the_session" time="1.199"><properties><property name="case" value="TC-AU-06" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_new_password_replaces_the_old_one" time="1.553"><properties><property name="case" value="TC-AU-13" /></properties><failure message="AssertionError: Old password works: True; new password works: False&#10;assert (not True)">page = &lt;Page url='http://127.0.0.1:54336/login'&gt;
+sign_in = &lt;function sign_in.&lt;locals&gt;._sign_in at 0x000002CD3E0356F0&gt;
+
+    @pytest.mark.case("TC-AU-13")
+    def test_new_password_replaces_the_old_one(page, sign_in):
+        sign_in(seed.STUDENT)
+        page.goto("/profile")
+        page.fill("input[name=current_password]", seed.PASSWORD)
+        page.fill("input[name=new_password]", "Newpass1!")
+        page.fill("input[name=confirm_password]", "Newpass1!")
+        page.locator('form[action="/profile/change-password"] button[type=submit]').click()
+    
+        def can_log_in(password):
+            page.goto("/logout")
+            page.goto("/login")
+            page.fill("input[name=email]", seed.EMAILS[seed.STUDENT])
+            page.fill("input[name=password]", password)
+            page.locator("form button[type=submit]").last.click()
+            page.wait_for_load_state()
+            return "/dashboard" in page.url
+    
+        old, new = can_log_in(seed.PASSWORD), can_log_in("Newpass1!")
+&gt;       assert not old and new, f"Old password works: {old}; new password works: {new}"
+E       AssertionError: Old password works: True; new password works: False
+E       assert (not True)
+
+tests\system\test_journeys.py:137: AssertionError</failure></testcase><testcase classname="tests.system.test_journeys" name="test_refund_from_request_to_decision" time="1.591"><properties><property name="case" value="TC-SY-03" /></properties></testcase><testcase classname="tests.system.test_journeys" name="test_two_students_and_one_seat" time="3.324"><properties><property name="case" value="TC-BK-17" /></properties></testcase><testcase classname="tests.test_environment" name="test_tests_do_not_use_the_real_database" time="0.063" /><testcase classname="tests.test_environment" name="test_seed_refuses_to_overwrite_the_real_database" time="0.065" /><testcase classname="tests.test_environment" name="test_each_test_starts_from_the_same_data[1]" time="0.072" /><testcase classname="tests.test_environment" name="test_each_test_starts_from_the_same_data[2]" time="0.074" /><testcase classname="tests.test_environment" name="test_seeded_student_can_log_in" time="0.075" /><testcase classname="tests.test_environment" name="test_landing_page_lists_seeded_events" time="0.237" /></testsuite></testsuites>

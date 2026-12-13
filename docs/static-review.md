@@ -72,7 +72,7 @@ Severity uses the scale in the [test plan](test-plan.md). "Tool" means Bandit al
 | ID | Sev. | Location | Finding | Req. | Proposed resolution |
 |---|---|---|---|---|---|
 | SR-12 | Critical | `database.py:752–812`, `app.py:632–640` | Booking by seat ID does not check that the seat is free, belongs to the event or appears only once. The availability check is skipped for this path | FR12.2 | Check all three inside the booking transaction |
-| SR-13 | High | `app.py:639`, `database.py:739` | Availability is checked separately from booking, so two requests can both pass | FR12.2 | Update the seat only if still Available, in one transaction |
+| SR-13 | High | `app.py:639`, `database.py:739` | Availability is checked separately from booking, so two requests can both pass. **Not reproduced:** TC-BK-17 passed, because the booking function reads the seats again inside its write transaction | FR12.2 | Update the seat only if still Available, in one transaction |
 | SR-14 | High | `app.py:419, 655`, `database.py:746–749` | A promo code entered on the event page is never checked, so an expired code gives a discount | FR14.3 | Validate the code on every path |
 | SR-15 | High | `app.py:506–534` | With a code on both the event page and the cart, the cart shows two discounts but booking applies one | FR13.2, FR14.4 | Apply one code in one place |
 | SR-16 | Medium | `database.py:727–729` | A code expires at the start of its expiry date | FR14.2 | Compare dates, not date and time |
@@ -117,7 +117,15 @@ Severity uses the scale in the [test plan](test-plan.md). "Tool" means Bandit al
 | SR-35 | Low | `base.html:250` | Flash messages are shown without escaping, so any future message containing user text is unsafe | — | Escape by default |
 | SR-36 | Medium | `schema.sql`, `database.py:77` | `schema.sql` lacks columns that are added only when setup runs a second time | FR6 | Put the columns in `schema.sql` |
 
-**Summary:** 36 findings: 7 Critical, 13 High, 12 Medium, 4 Low.
+### Found while automating the tests
+
+| ID | Sev. | Location | Finding | Req. | Proposed resolution |
+|---|---|---|---|---|---|
+| SR-37 | Medium | `view_tickets.html` | The QR image is made by an outside website, which receives every ticket code; the app's own QR route is not used | FR17.1 | Use `/qrcode_img` |
+| SR-38 | Low | `database.py`, `get_top_performing_events` | The "Trending Now" panel can list a past event | FR7.1 | Filter by date |
+| SR-39 | Low | `app.py:415` | A quantity that is not a number crashes the request | FR12.1 | Validate the input |
+
+**Summary:** 39 findings: 7 Critical, 13 High, 13 Medium, 6 Low.
 
 ## 4. Requirements review
 
@@ -142,8 +150,16 @@ Reviewed: the *System Description* requirements in scope and testing scope. "Res
 | RQ-15 | FR19 | Untestable | "Eligible user" and the effect of approval | Resolved: FR19.1–FR19.7 |
 | RQ-16 | Whole document | Missing rules | No security requirements for cross-site request forgery, login attempt limits or upload types | Open: team decision |
 
-## 5. Next actions
+## 5. What the baseline run showed
+
+| Result | Findings (test cases) |
+|---|---|
+| Reproduced | SR-01, 03–09, 12, 14–19, 22–33, 37–39. See [test-cases.csv](test-cases.csv); SR-37 was seen in the page source |
+| Not reproduced | SR-13 (TC-BK-17) |
+| No test yet | SR-02, 10, 11, 20, 21, 34, 35, 36. SR-19: only the double submission was tested |
+
+## 6. Next actions
 
 1. Each owner checks the findings for their features.
 2. The team decides RQ-02 and RQ-16.
-3. Findings are reproduced by tests during the baseline run, then logged as defects.
+3. Log the reproduced findings in the defect register.

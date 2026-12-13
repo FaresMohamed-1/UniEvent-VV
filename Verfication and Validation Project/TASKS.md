@@ -104,12 +104,12 @@ Minimums are from the brief. Aim slightly higher. Each parameterized case counts
 
 | # | Task | Minimum | Target | Owner | Done when |
 |---|---|---|---|---|---|
-| 5.1 | Component tests: password rules, promo validation and total, seat availability, refund eligibility. | 10 | 15 | All | Run without starting the app |
-| 5.2 | Integration tests (Flask test client + temporary database): login with roles, cart to booking, payment status, ticket creation, refund approval. | 5 | 8 | All | Database state is asserted, not only the page |
-| 5.3 | System tests (Playwright on the running app): discovery, register and login, seat to ticket, payment at event, refund. | 5 | 6 | All | Full journeys pass or fail with screenshots |
-| 5.4 | Acceptance tests: student books a seat; student requests a refund; admin processes it; organizer checks a ticket. | 3 | 4 | JZ | Each maps to numbered requirements |
-| 5.5 | One command runs the whole functional suite (for example `pytest`). | | | MA | Works on a clean clone |
-| 5.6 | Run everything against `baseline-v1.0`. Save logs. Fill in actual results. | | | All | Logs committed |
+| ✅ 5.1 | Component tests: password rules, promo validation and total, seat availability, refund eligibility. | 10 | 15 | All | Run without starting the app |
+| ✅ 5.2 | Integration tests (Flask test client + temporary database): login with roles, cart to booking, payment status, ticket creation, refund approval. | 5 | 8 | All | Database state is asserted, not only the page |
+| ✅ 5.3 | System tests (Playwright on the running app): discovery, register and login, seat to ticket, payment at event, refund. | 5 | 6 | All | Full journeys pass or fail with screenshots |
+| ✅ 5.4 | Acceptance tests: student books a seat; student requests a refund; admin processes it; organizer checks a ticket. | 3 | 4 | JZ | Each maps to numbered requirements |
+| ✅ 5.5 | One command runs the whole functional suite (for example `pytest`). | | | MA | Works on a clean clone |
+| ✅ 5.6 | Run everything against `baseline-v1.0`. Save logs. Fill in actual results. | | | All | Logs committed |
 
 ## Phase 6: White-box testing
 

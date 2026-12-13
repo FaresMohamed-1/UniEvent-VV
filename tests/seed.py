@@ -10,12 +10,13 @@ import database
 
 PASSWORD = "Passw0rd!"
 
-ADMIN, ORGANIZER, STUDENT, STUDENT_2 = 1, 2, 3, 4
+ADMIN, ORGANIZER, STUDENT, STUDENT_2, ORGANIZER_2 = 1, 2, 3, 4, 5
 EMAILS = {
     ADMIN: "admin@test.local",
     ORGANIZER: "organizer@test.local",
     STUDENT: "student@test.local",
     STUDENT_2: "student2@test.local",
+    ORGANIZER_2: "organizer2@test.local",
 }
 EVENT_FAR, EVENT_TOMORROW, EVENT_PAST = 1, 2, 3
 VIP_FAR, GENERAL_FAR, GENERAL_TOMORROW = 1, 2, 3
@@ -60,7 +61,8 @@ def _insert(conn):
         "VALUES (?, ?, ?, ?, ?, ?)",
         [(user_id, role, EMAILS[user_id], PASSWORD, first, "Tester")
          for user_id, role, first in [(ADMIN, 3, "Ada"), (ORGANIZER, 2, "Omar"),
-                                      (STUDENT, 1, "Sara"), (STUDENT_2, 1, "Sami")]])
+                                      (STUDENT, 1, "Sara"), (STUDENT_2, 1, "Sami"),
+                                      (ORGANIZER_2, 2, "Nada")]])
     conn.executemany(
         "INSERT INTO EVENT (Event_ID, Event_Name, Description, Event_Date, Start_Time, "
         "End_Time, Venue_Type, Location_Address, Status, Organizer_ID, Category_ID) "
