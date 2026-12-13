@@ -39,3 +39,9 @@ def test_ticket_that_is_not_valid_is_refused(code, before, outcome):
 def test_unknown_code_is_invalid(code):
     assert database.check_in_ticket("NOSUCHCODE", seed.ORGANIZER) == "invalid"
     assert status(code) == "Valid"
+
+
+@pytest.mark.case("TC-CI-05")
+def test_another_organizer_cannot_check_in(code):
+    assert database.check_in_ticket(code, seed.ORGANIZER_2) == "denied"
+    assert status(code) == "Valid"
