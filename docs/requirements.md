@@ -52,6 +52,7 @@ The description mentions "featured" events (FR7) without defining them, so featu
 |---|---|---|
 | FR11.1 | A logged-in student can choose ticket types with quantities, or individual seats. | D |
 | FR11.2 | Visitors, organizers and admins cannot book. | P |
+| FR11.3 | Only Upcoming events dated today or later can be booked. Past, Pending and Cancelled events are refused, however the request is sent. | P |
 | FR12.1 | A quantity from 1 to the number of available seats is accepted. 0, negative, non-numeric or above availability is refused. | D, bounds P |
 | FR12.2 | A booked seat cannot be booked again, however the request is sent. | D |
 | FR12.3 | A refused booking changes nothing. | P |

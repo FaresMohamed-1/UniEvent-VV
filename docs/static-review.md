@@ -82,7 +82,7 @@ Severity uses the scale in the [test plan](test-plan.md). "Tool" means Bandit al
 | SR-20 | Medium | `database.py:799, 831, 844` | Ticket codes use a predictable random generator (Tool) | FR16.2 | Use the `secrets` module |
 | SR-21 | High | `app.py:1661` | Debug mode is on (Tool) | — | Turn off outside development |
 | SR-22 | Medium | `app.py:569–662` | Checkout checks login but not role, so organizers and admins can book | FR11.2 | Require the Student role |
-| SR-23 | High | `app.py:398–441, 608–662` | Nothing stops booking a past, pending or cancelled event | none (see RQ-09) | Check status and date |
+| SR-23 | High | `app.py:398–441, 608–662` | Nothing stops booking a past, pending or cancelled event | FR11.3 | Check status and date |
 
 ### Events (F2)
 
@@ -133,7 +133,7 @@ Reviewed: the *System Description* requirements in scope and testing scope. "Res
 | RQ-06 | FR8 | Missing rule | Page size and behaviour past the last page | Resolved: FR8.3 |
 | RQ-07 | FR11 and FR13 | Contradiction | FR11 says "student"; FR13 says "users" | Resolved: FR11.2 |
 | RQ-08 | FR12 | Missing rule | No lower bound or limit per user | Partly resolved: FR12.1; no per-user limit |
-| RQ-09 | FR11, FR16 | Missing rule | Nothing says past, pending or cancelled events cannot be booked | **Open: team decision.** Proposed: only Upcoming events dated today or later can be booked |
+| RQ-09 | FR11, FR16 | Missing rule | Nothing says past, pending or cancelled events cannot be booked | Resolved: FR11.3 (agreed 2026-12-13) |
 | RQ-10 | FR14 | Untestable | "Eligible" promo code is not defined | Resolved: FR14.1–FR14.4 |
 | RQ-11 | FR15 | Missing rule | Failed payment behaviour and status values | Resolved: FR15.1–FR15.3 |
 | RQ-12 | FR16 | Ambiguous | "Accepted pending payment flow" | Resolved: FR15.1, FR16.1 |
@@ -145,5 +145,5 @@ Reviewed: the *System Description* requirements in scope and testing scope. "Res
 ## 5. Next actions
 
 1. Each owner checks the findings for their features.
-2. The team decides RQ-02, RQ-09 and RQ-16.
+2. The team decides RQ-02 and RQ-16.
 3. Findings are reproduced by tests during the baseline run, then logged as defects.
