@@ -612,7 +612,22 @@ def process_online_payment():
         'csv': request.form.get('csv'),
         'pin': request.form.get('pin')
     }
+    error = card_error(payment_data)
+    if error:
+        flash(error, 'error')
+        return redirect(url_for('payment_online'))
     return process_checkout(payment_method='Online', payment_data=payment_data)
+
+def card_error(data):
+    """What is wrong with the card details, or None. Spaces in the card number are allowed."""
+    data['card_number'] = (data['card_number'] or '').replace(' ', '')
+    for field, digits, label in [('card_number', 16, 'The card number'),
+                                 ('csv', 3, 'The security code'), ('pin', 4, 'The PIN')]:
+        if not re.fullmatch(f'[0-9]{{{digits}}}', data[field] or ''):
+            return f'{label} must be {digits} digits.'
+    if not (data['card_name'] or '').strip():
+        return 'Enter the card holder name.'
+    return None
 
 def process_checkout(payment_method, payment_data=None):
     if 'user_id' not in session:
