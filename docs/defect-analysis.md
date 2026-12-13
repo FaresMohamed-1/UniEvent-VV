@@ -2,17 +2,23 @@
 
 The full register is [defects.csv](defects.csv), with a formatted copy in [defect-register.xlsx](defect-register.xlsx).
 
-| Severity | Open |
-|---|---|
-| Critical | 6 |
-| High | 10 |
-| Medium | 10 |
-| Low | 7 |
-| **Total** | **33** |
+| Severity | Found | Fixed | Open |
+|---|---|---|---|
+| Critical | 6 | 6 | 0 |
+| High | 10 | 10 | 0 |
+| Medium | 10 | 2 | 8 |
+| Low | 7 | 0 | 7 |
+| **Total** | **33** | **18** | **15** |
 
-Every failing test case is linked to a defect. Severity uses the scale in the [test plan](test-plan.md). Static findings that no test reproduced stay in [static-review.md](static-review.md) and are not counted here.
+Every failing test case is linked to a defect. Severity uses the scale in the [test plan](test-plan.md). "Fixed" means the tests that found the defect now pass; a second team member has not yet retested.
 
-**Current release position: No-go** (open Critical and High defects).
+**Regression run:** 141 tests passed and 19 failed, all for open Medium and Low defects ([log](../evidence/regression/pytest.txt)).
+
+**Release position: not yet decided.** No logged Critical or High defect is open and the acceptance tests pass. However, [static review](static-review.md) findings that no test has exercised are still in the code, including SR-02 (Critical: hard-coded session key), SR-11 (High: any file type can be uploaded), SR-21 (High: debug mode is on) and SR-34 (High: forged requests are not blocked). The completion report must fix or accept these before a "Go".
+
+## Test changes made with the fixes
+
+Some password tests expected the stored value to be the plain password. They now check which password the stored value accepts, so they work with hashes.
 
 The causes below come from reading the code. The "why it was not caught" lines are likely explanations: we have only one commit of the app, not its development history.
 

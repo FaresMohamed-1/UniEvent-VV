@@ -19,7 +19,7 @@ sheet = book.active
 sheet.title = "Bug Reports"
 sheet.sheet_properties.tabColor = "E74C3C"
 for number, (text, fill, size) in enumerate(
-        [("Bug Report Log: UniEvent", "1A252F", 14), ("Baseline run of 2026-12-13", "2C3E50", 10)], 1):
+        [("Bug Report Log: UniEvent", "1A252F", 14), ("Status after fixes, 2026-12-13", "2C3E50", 10)], 1):
     sheet.merge_cells(f"A{number}:R{number}")
     cell = sheet.cell(number, 1, text)
     cell.font = Font(bold=number == 1, italic=number == 2, size=size, color="FFFFFF")

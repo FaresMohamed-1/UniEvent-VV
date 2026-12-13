@@ -131,11 +131,11 @@ Minimums are from the brief. Aim slightly higher. Each parameterized case counts
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 8.1 | Build ticket check-in with at least 3 red–green–refactor cycles. Commit each step separately (`red:`, `green:`, `refactor:`). | JZ | Git history shows the cycles in order |
-| 8.2 | Run the ATDD and BDD scenarios. | JZ | All pass |
-| 8.3 | Fix the most serious defects, one commit per defect with its ID. | All | Fixes committed |
-| 8.4 | Confirmation testing: rerun the test that found each fixed defect. | Fixer | Result recorded in the defect register |
-| 8.5 | Regression testing: rerun affected component, integration, system and acceptance tests. | All | Logs committed |
+| ✅ 8.1 | Build ticket check-in with at least 3 red–green–refactor cycles. Commit each step separately (`red:`, `green:`, `refactor:`). | JZ | Git history shows the cycles in order |
+| ✅ 8.2 | Run the ATDD and BDD scenarios. | JZ | All pass |
+| ✅ 8.3 | Fix the most serious defects, one commit per defect with its ID. | All | Fixes committed |
+| ✅ 8.4 | Confirmation testing: rerun the test that found each fixed defect. | Fixer | Result recorded in the defect register |
+| ✅ 8.5 | Regression testing: rerun affected component, integration, system and acceptance tests. | All | Logs committed |
 
 ## Phase 9: CI
 

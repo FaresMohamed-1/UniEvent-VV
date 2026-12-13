@@ -48,7 +48,13 @@ Tests use their own temporary database and do not change `unievent.db`. To build
 .venv\Scripts\python -m tests.seed test.db
 ```
 
-Tests are grouped by level in `tests/`. Many fail on the baseline: they record real faults. See [evidence/baseline](evidence/baseline), the status column in [docs/test-cases.csv](docs/test-cases.csv), the [defect summary](docs/defect-analysis.md) and the [coverage report](docs/coverage.md).
+Tests are grouped by level in `tests/`. Tests for the open Medium and Low defects still fail. Results before and after the fixes are in [docs/test-cases.csv](docs/test-cases.csv), with logs in [evidence/baseline](evidence/baseline) and [evidence/regression](evidence/regression).
+
+## Behaviour changed by the fixes
+
+- **Password reset:** no email is sent. The reset link appears in the terminal running the app, not on the page.
+- **Older databases:** running `app.py` replaces readable passwords with hashes (users keep the same password) and erases stored card numbers (except the last four digits), security codes and PINs. This cannot be undone, so copy `unievent.db` first if you need the old values.
+- **Ticket check-in:** the event's organizer logs in and opens `/verify_ticket`.
 
 ## Documents
 
@@ -63,4 +69,7 @@ Tests are grouped by level in `tests/`. Many fail on the baseline: they record r
 | Black-box test design | [docs/test-design.md](docs/test-design.md) |
 | Test cases | [docs/test-cases.csv](docs/test-cases.csv) |
 | Traceability matrix | [docs/traceability.md](docs/traceability.md) |
+| White-box coverage | [docs/coverage.md](docs/coverage.md) |
+| Defect summary and root causes | [docs/defect-analysis.md](docs/defect-analysis.md) |
+| TDD cycles | [docs/tdd.md](docs/tdd.md) |
 | Task plan | [TASKS.md](Verfication%20and%20Validation%20Project/TASKS.md) |

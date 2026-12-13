@@ -1,0 +1,465 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base
+configfile: pytest.ini
+testpaths: tests
+plugins: locust-2.48.0, bdd-9.0.1, cov-7.1.0
+collected 160 items
+
+tests\acceptance\test_checkin.py .....                                   [  3%]
+tests\acceptance\test_journeys.py ..                                     [  4%]
+tests\bdd\test_ticket_checkin.py .......                                 [  8%]
+tests\component\test_booking_rollback.py ..                              [ 10%]
+tests\component\test_checkin.py .....                                    [ 13%]
+tests\component\test_promo.py ........                                   [ 18%]
+tests\component\test_refund_request.py .F....F.                          [ 23%]
+tests\component\test_whitebox.py .....F..                                [ 28%]
+tests\integration\test_authentication.py ..........F.....                [ 38%]
+tests\integration\test_booking.py .....F.FF...........F                  [ 51%]
+tests\integration\test_cart_payment.py ..............                    [ 60%]
+tests\integration\test_events.py F.F....F.F                              [ 66%]
+tests\integration\test_refund_states.py ......F........                  [ 75%]
+tests\integration\test_registration.py ..........F.FFF.FF..              [ 88%]
+tests\integration\test_ticket_access.py ..                               [ 89%]
+tests\system\test_journeys.py ...........                                [ 96%]
+tests\test_environment.py ......                                         [100%]
+
+================================== FAILURES ===================================
+_______________________ test_days_before_event[3-True] ________________________
+
+days = 3, expected = True
+
+    @pytest.mark.parametrize("days, expected", [
+        pytest.param(2, False, marks=pytest.mark.case("TC-RF-01")),
+        pytest.param(3, True, marks=pytest.mark.case("TC-RF-02")),
+        pytest.param(4, True, marks=pytest.mark.case("TC-RF-03")),
+    ])
+    def test_days_before_event(days, expected):
+        booking, _, _ = make_booking(days=days)
+        accepted, message = request(booking)
+>       assert accepted is expected, f"{'Accepted' if accepted else 'Refused'}: {message}"
+E       AssertionError: Refused: Refunds only allowed 3 days before event.
+E       assert False is True
+
+tests\component\test_refund_request.py:21: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________ test_request_already_pending _________________________
+
+    @pytest.mark.case("TC-DT-04")
+    def test_request_already_pending():
+        booking, _, _ = make_booking()
+        assert request(booking)[0]
+        accepted, message = request(booking)
+>       assert not accepted and count("REFUND_REQUEST") == 1, (
+            f"{count('REFUND_REQUEST')} pending requests for one booking")
+E       AssertionError: 2 pending requests for one booking
+E       assert (not True)
+
+tests\component\test_refund_request.py:51: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_______________________ test_empty_selection_is_refused _______________________
+
+    @pytest.mark.case("TC-WB-06")
+    def test_empty_selection_is_refused():
+        booking = book()
+>       assert booking is None, f"Booking created with total {total(booking)} and no seat"
+E       AssertionError: Booking created with total 0.0 and no seat
+E       assert 1 is None
+
+tests\component\test_whitebox.py:46: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________ test_reset_rejects_weak_password _______________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-AU-15")
+    def test_reset_rejects_weak_password(client):
+        reset(client, reset_token(client), "password")
+>       assert password_is(seed.PASSWORD), "Weak password accepted"
+E       AssertionError: Weak password accepted
+E       assert False
+E        +  where False = password_is('Passw0rd!')
+E        +    where 'Passw0rd!' = seed.PASSWORD
+
+tests\integration\test_authentication.py:127: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+------------------------------ Captured log call ------------------------------
+WARNING  app:app.py:162 SIMULATED EMAIL to student@test.local: reset your password at http://localhost/reset-password/49f978e5-eee1-4d57-b9a1-6c1294aa5f35
+__________________________ test_quantity[two-False] ___________________________
+
+client = <FlaskClient <Flask 'app'>>, quantity = 'two', accepted = False
+
+    @pytest.mark.parametrize("quantity, accepted", [
+        pytest.param(0, False, marks=pytest.mark.case("TC-BK-01")),
+        pytest.param(1, True, marks=pytest.mark.case("TC-BK-02")),
+        pytest.param(5, True, marks=pytest.mark.case("TC-BK-03")),
+        pytest.param(6, False, marks=pytest.mark.case("TC-BK-04")),
+        pytest.param(-1, False, marks=pytest.mark.case("TC-BK-05")),
+        pytest.param("two", False, marks=pytest.mark.case("TC-BK-06")),
+    ])
+    def test_quantity(client, quantity, accepted):
+        login(client, seed.STUDENT)
+        added, status = try_booking(client, quantities={GENERAL: quantity})
+>       assert status < 500, "The application crashed"
+E       AssertionError: The application crashed
+E       assert 500 < 500
+
+tests\integration\test_booking.py:29: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+------------------------------ Captured log call ------------------------------
+ERROR    app:app.py:875 Exception on /cart/add_event/1 [POST]
+Traceback (most recent call last):
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\app.py", line 424, in add_to_cart
+    quantity = int(value) if value else 0
+               ~~~^^^^^^^
+ValueError: invalid literal for int() with base 10: 'two'
+_________________________ test_only_students_book[2] __________________________
+
+client = <FlaskClient <Flask 'app'>>, user = 2
+
+    @pytest.mark.parametrize("user", [None, seed.ORGANIZER, seed.ADMIN])
+    @pytest.mark.case("TC-BK-09")
+    def test_only_students_book(client, user):
+        if user:
+            login(client, user)
+        added, _ = try_booking(client, quantities={GENERAL: 1})
+>       assert added == 0, f"User {user} made a booking"
+E       AssertionError: User 2 made a booking
+E       assert 1 == 0
+
+tests\integration\test_booking.py:39: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_________________________ test_only_students_book[1] __________________________
+
+client = <FlaskClient <Flask 'app'>>, user = 1
+
+    @pytest.mark.parametrize("user", [None, seed.ORGANIZER, seed.ADMIN])
+    @pytest.mark.case("TC-BK-09")
+    def test_only_students_book(client, user):
+        if user:
+            login(client, user)
+        added, _ = try_booking(client, quantities={GENERAL: 1})
+>       assert added == 0, f"User {user} made a booking"
+E       AssertionError: User 1 made a booking
+E       assert 1 == 0
+
+tests\integration\test_booking.py:39: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+___________________________ test_double_submission ____________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-BK-23")
+    def test_double_submission(client):
+        login(client, seed.STUDENT)
+        add_to_cart(client, quantities={GENERAL: 1})
+        with client.session_transaction() as session:
+            cart = session["cart"]
+        pay_at_event(client)
+        # The second click is sent before the first answer arrives, so it still carries the cart.
+        with client.session_transaction() as session:
+            session["cart"] = cart
+        pay_at_event(client)
+>       assert count("BOOKING") == 1, f"{count('BOOKING')} bookings created"
+E       AssertionError: 2 bookings created
+E       assert 2 == 1
+E        +  where 2 = count('BOOKING')
+
+tests\integration\test_booking.py:134: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_______________ test_landing_shows_only_future_upcoming_events ________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-EV-01")
+    def test_landing_shows_only_future_upcoming_events(client):
+        make_event(10, status="Pending", name="Hidden Pending")
+        make_event(10, status="Cancelled", name="Hidden Cancelled")
+        make_event(-10, status="Upcoming", name="Hidden Past")
+        page = client.get("/").get_data(as_text=True)
+        shown = [n for n in ["Hidden Pending", "Hidden Cancelled", "Hidden Past"] if n in page]
+        in_list = [n for n in shown if n in listed(client)]
+        where = "main list" if in_list else "Trending Now panel"
+>       assert "Future Tech Summit" in page and not shown, f"Landing page shows {shown} in the {where}"
+E       AssertionError: Landing page shows ['Hidden Past'] in the Trending Now panel
+E       assert ('Future Tech Summit' in '<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=dev...oNotifications() {\n            window.location.href = "/notifications";\n        }\n    </script>\n</body>\n\n</html>' and not ['Hidden Past'])
+
+tests\integration\test_events.py:25: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_________________________ test_search_by_description __________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-EV-03")
+    def test_search_by_description(client):
+        make_event(10, name="Plain Name", description="All about quokkas")
+>       assert listed(client, q="quokkas") == ["Plain Name"], f"Found {listed(client, q='quokkas')}"
+E       AssertionError: Found []
+E       assert [] == ['Plain Name']
+E         
+E         Right contains one more item: 'Plain Name'
+E         Use -v to get more diff
+
+tests\integration\test_events.py:36: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+___________________________ test_pagination[16-3-0] ___________________________
+
+client = <FlaskClient <Flask 'app'>>, total = 16, page = 3, expected = 0
+
+    @pytest.mark.parametrize("total, page, expected", [
+        pytest.param(15, 1, 15, marks=pytest.mark.case("TC-EV-06")),
+        pytest.param(16, 2, 1, marks=pytest.mark.case("TC-EV-07")),
+        pytest.param(16, 3, 0, marks=pytest.mark.case("TC-EV-08")),
+    ])
+    def test_pagination(client, total, page, expected):
+        fill_to(total)
+        names = listed(client, page=page)
+>       assert len(names) == expected, f"Page {page} showed {len(names)} events"
+E       AssertionError: Page 3 showed 1 events
+E       assert 1 == 0
+E        +  where 1 = len(['Future Tech Summit'])
+
+tests\integration\test_events.py:63: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________________ test_missing_event ______________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-EV-11")
+    def test_missing_event(client):
+        status = client.get("/event/9999").status_code
+>       assert status == 404, f"Status {status} instead of 404"
+E       AssertionError: Status 302 instead of 404
+E       assert 302 == 404
+
+tests\integration\test_events.py:81: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________ test_submit_refused[Pending] _________________________
+
+client = <FlaskClient <Flask 'app'>>, state = 'Pending'
+
+    @pytest.mark.parametrize("state", [
+        pytest.param("Pending", marks=pytest.mark.case("TC-ST-07")),
+        pytest.param("Approved", marks=pytest.mark.case("TC-ST-08")),
+    ])
+    def test_submit_refused(client, state):
+        booking, _ = in_state(client, state)
+        submit(client, booking)
+>       assert count("REFUND_REQUEST") == 1, f"{count('REFUND_REQUEST')} requests exist"
+E       AssertionError: 2 requests exist
+E       assert 2 == 1
+E        +  where 2 = count('REFUND_REQUEST')
+
+tests\integration\test_refund_states.py:90: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________ test_weak_password_shows_only_its_own_reason _________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-PW-11")
+    def test_weak_password_shows_only_its_own_reason(client):
+        register(client, password="Aa1!xyz")
+        messages = flashes()
+>       assert len(messages) == 1 and "8 characters" in messages[0], f"Messages: {messages}"
+E       AssertionError: Messages: ['Password must be at least 8 characters long.', 'Email already registered.']
+E       assert (2 == 1)
+E        +  where 2 = len(['Password must be at least 8 characters long.', 'Email already registered.'])
+
+tests\integration\test_registration.py:31: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________ test_email_format[new.user.test.local-False] _________________
+
+client = <FlaskClient <Flask 'app'>>, email = 'new.user.test.local'
+accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+>       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for 'new.user.test.local'
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+_____________________ test_email_format[new.user@-False] ______________________
+
+client = <FlaskClient <Flask 'app'>>, email = 'new.user@', accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+>       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for 'new.user@'
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+__________________________ test_email_format[-False] __________________________
+
+client = <FlaskClient <Flask 'app'>>, email = '', accepted = False
+
+    @pytest.mark.parametrize("email, accepted", [
+        pytest.param(NEW, True, marks=pytest.mark.case("TC-EM-01")),
+        pytest.param("new.user.test.local", False, marks=pytest.mark.case("TC-EM-02")),
+        pytest.param("new.user@", False, marks=pytest.mark.case("TC-EM-03")),
+        pytest.param("", False, marks=pytest.mark.case("TC-EM-04")),
+    ])
+    def test_email_format(client, email, accepted):
+        register(client, email=email)
+        created = accounts(email) == 1
+>       assert created is accepted, f"Account {'created' if created else 'not created'} for '{email}'"
+E       AssertionError: Account created for ''
+E       assert True is False
+
+tests\integration\test_registration.py:43: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+__________________ test_duplicate_email[STUDENT@TEST.LOCAL] ___________________
+
+client = <FlaskClient <Flask 'app'>>, email = 'STUDENT@TEST.LOCAL'
+
+    @pytest.mark.parametrize("email", [
+        pytest.param(seed.EMAILS[seed.STUDENT], marks=pytest.mark.case("TC-EM-05")),
+        pytest.param(seed.EMAILS[seed.STUDENT].upper(), marks=pytest.mark.case("TC-EM-06")),
+    ])
+    def test_duplicate_email(client, email):
+        register(client, email=email)
+        total = accounts(seed.EMAILS[seed.STUDENT])
+>       assert total == 1, f"{total} accounts now use this address"
+E       AssertionError: 2 accounts now use this address
+E       assert 2 == 1
+
+tests\integration\test_registration.py:53: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+______________________________ test_empty_names _______________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    @pytest.mark.case("TC-AU-01")
+    def test_empty_names(client):
+        register(client, first="", last="")
+>       assert accounts(NEW) == 0, "Account created with empty names"
+E       AssertionError: Account created with empty names
+E       assert 1 == 0
+E        +  where 1 = accounts('new.user@test.local')
+
+tests\integration\test_registration.py:59: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+- generated xml file: C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base\evidence\regression\results.xml -
+=========================== short test summary info ===========================
+FAILED tests/component/test_refund_request.py::test_days_before_event[3-True]
+FAILED tests/component/test_refund_request.py::test_request_already_pending
+FAILED tests/component/test_whitebox.py::test_empty_selection_is_refused - As...
+FAILED tests/integration/test_authentication.py::test_reset_rejects_weak_password
+FAILED tests/integration/test_booking.py::test_quantity[two-False] - Assertio...
+FAILED tests/integration/test_booking.py::test_only_students_book[2] - Assert...
+FAILED tests/integration/test_booking.py::test_only_students_book[1] - Assert...
+FAILED tests/integration/test_booking.py::test_double_submission - AssertionE...
+FAILED tests/integration/test_events.py::test_landing_shows_only_future_upcoming_events
+FAILED tests/integration/test_events.py::test_search_by_description - Asserti...
+FAILED tests/integration/test_events.py::test_pagination[16-3-0] - AssertionE...
+FAILED tests/integration/test_events.py::test_missing_event - AssertionError:...
+FAILED tests/integration/test_refund_states.py::test_submit_refused[Pending]
+FAILED tests/integration/test_registration.py::test_weak_password_shows_only_its_own_reason
+FAILED tests/integration/test_registration.py::test_email_format[new.user.test.local-False]
+FAILED tests/integration/test_registration.py::test_email_format[new.user@-False]
+FAILED tests/integration/test_registration.py::test_email_format[-False] - As...
+FAILED tests/integration/test_registration.py::test_duplicate_email[STUDENT@TEST.LOCAL]
+FAILED tests/integration/test_registration.py::test_empty_names - AssertionEr...
+======================= 19 failed, 141 passed in 56.80s =======================
