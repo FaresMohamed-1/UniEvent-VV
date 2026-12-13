@@ -83,6 +83,11 @@ def _hash_readable_passwords(conn):
         conn.execute("UPDATE USER SET Password = ? WHERE User_ID = ?",
                      (generate_password_hash(row['Password']), row['User_ID']))
 
+def _erase_stored_card_secrets(conn):
+    """Keep only the last four card digits of payments saved by earlier versions."""
+    conn.execute("UPDATE ONLINE_PAYMENT_LOG SET Card_Number = substr(Card_Number, -4), "
+                 "CSV = '', Pin_Code = ''")
+
 def init_db():
 
     if not os.path.exists(DB_NAME):
@@ -240,6 +245,7 @@ def init_db():
             """)
 
         _hash_readable_passwords(conn)
+        _erase_stored_card_secrets(conn)
         conn.commit()
         conn.close()
 
@@ -522,7 +528,7 @@ def seed_db():
              
              # Randomly add online payment log
              if random.choice([True, False]):
-                  cursor.execute("INSERT INTO ONLINE_PAYMENT_LOG (Booking_ID, User_ID, Card_Number, CSV, Pin_Code, Card_Name) VALUES (?, ?, '4111', '123', '0000', 'Test User')", (bk_id, user))
+                  cursor.execute("INSERT INTO ONLINE_PAYMENT_LOG (Booking_ID, User_ID, Card_Number, CSV, Pin_Code, Card_Name) VALUES (?, ?, '4111', '', '', 'Test User')", (bk_id, user))
 
         conn.commit()
         print(f"Database seeded with 3 Admins, 10 Organizers, 30 Students, 30 Events, and Extended Features (~30 records each).")

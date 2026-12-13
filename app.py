@@ -667,7 +667,7 @@ def process_checkout(payment_method, payment_data=None):
                     conn.execute("""
                         INSERT INTO ONLINE_PAYMENT_LOG (Booking_ID, User_ID, Card_Number, CSV, Pin_Code, Card_Name)
                         VALUES (?, ?, ?, ?, ?, ?)
-                    """, (booking_id, session['user_id'], payment_data['card_number'], payment_data['csv'], payment_data['pin'], payment_data['card_name']))
+                    """, (booking_id, session['user_id'], payment_data['card_number'][-4:], '', '', payment_data['card_name']))
                     conn.commit()
 
             # Notification
