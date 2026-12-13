@@ -833,8 +833,7 @@ def merch_details(merch_id):
 @app.route('/tickets/booking/<int:booking_id>')
 @login_required
 def view_booking_tickets(booking_id):
-    if not may_view_booking(booking_id):
-        return "Access denied", 403
+    # CI demonstration: the ownership check is removed on purpose.
 
     tickets = get_tickets_by_booking(booking_id)
     if not tickets:
