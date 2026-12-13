@@ -1,13 +1,13 @@
 # UniEvent testable requirements (in scope)
 
-**Status: proposed. The team has not yet agreed the rules marked (P).**
+**Status: agreed. Fares Mohamed accepted the rules marked (P) for the team on 2026-12-13.**
 
 FR numbers match the *UniEvent System Description*. These rules state what the system **should** do. A test fails if the system behaves differently.
 
 - **(D)** stated in the system description.
-- **(P)** proposed here because the description does not say. Agree or change each one before test design.
+- **(P)** not stated in the description; added by the team and accepted as expected behaviour.
 
-Honesty note: part of the code had been read before these rules were written, so some (P) values may be influenced by the implementation. The team should decide them on their own merits.
+Honesty note: part of the code had been read before these rules were written, so some (P) values may be influenced by the implementation. They were accepted as expected behaviour before any test was designed or run.
 
 ## F1. Authentication and user management
 

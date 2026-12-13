@@ -88,7 +88,7 @@ Phases run in this order. Dates are not yet set. Detailed steps are in [TASKS.md
 
 | To start | Condition |
 |---|---|
-| Test design | (P) rules in the requirements are agreed |
+| Test design | (P) rules in the requirements are agreed (done 2026-12-13) |
 | Test execution | App installs from `requirements-dev.txt`, test database builds, baseline is tagged |
 | Fixing defects | Baseline results are saved and the defect is logged |
 | Performance runs | Acceptance criteria are committed and functional tests of the measured pages pass |
