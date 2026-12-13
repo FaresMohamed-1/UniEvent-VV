@@ -2682,6 +2682,18 @@ def get_pending_refunds():
     conn.close()
     return refunds
 
+def _release_booking(conn, booking_id):
+    """Cancel a booking's tickets and put its seats back on sale."""
+    sold = conn.execute(
+        "SELECT S.Type_ID, COUNT(*) AS n FROM TICKET T JOIN SEAT S ON S.Seat_ID = T.Seat_ID "
+        "WHERE T.Booking_ID = ? GROUP BY S.Type_ID", (booking_id,)).fetchall()
+    for row in sold:
+        conn.execute("UPDATE SEAT_TYPE SET Quantity_Sold = Quantity_Sold - ? WHERE Type_ID = ?",
+                     (row['n'], row['Type_ID']))
+    conn.execute("UPDATE SEAT SET Status = 'Available' WHERE Seat_ID IN "
+                 "(SELECT Seat_ID FROM TICKET WHERE Booking_ID = ?)", (booking_id,))
+    conn.execute("UPDATE TICKET SET Status = 'Cancelled' WHERE Booking_ID = ?", (booking_id,))
+
 def process_refund(request_id, status):
     # status: 'Approved' or 'Rejected'
     conn = get_db_connection()
@@ -2692,11 +2704,12 @@ def process_refund(request_id, status):
         conn.execute("UPDATE REFUND_REQUEST SET Status = ? WHERE Request_ID = ?", (status, request_id))
         
         if status == 'Approved':
-            # Cancel Booking and Mark as Refunded
-            conn.execute("UPDATE BOOKING SET Booking_Status='Cancelled', Payment_Status='Refunded' WHERE Booking_ID=?", (req['Booking_ID'],))
-            # Restore Seat Quantity?
-            # Ideally yes, finding the seat and incrementing available. 
-            # Simplified for now: just marking status.
+            cancelled = conn.execute(
+                "UPDATE BOOKING SET Booking_Status='Cancelled', Payment_Status='Refunded' "
+                "WHERE Booking_ID=? AND Booking_Status!='Cancelled'", (req['Booking_ID'],)).rowcount
+            # Release only once: the seats may have been sold again since.
+            if cancelled:
+                _release_booking(conn, req['Booking_ID'])
             
         conn.commit()
         return True

@@ -1,7 +1,9 @@
 import pytest
 
+import database
+
 from tests import seed
-from tests.helpers import (decide, login, make_booking, request_refund, rows, snapshot, value,
+from tests.helpers import (decide, execute, login, make_booking, request_refund, rows, snapshot, value,
                            count)
 
 
@@ -115,3 +117,16 @@ def test_student_cannot_approve(client):
     in_state(client, "Pending")
     decide(client, 1, "Approved")
     assert request_status() == "Pending", request_status()
+
+
+@pytest.mark.case("TC-ST-13")
+def test_second_approval_does_not_free_a_rebooked_seat(client):
+    booking, event, _ = make_booking()
+    seat = value("SELECT Seat_ID FROM TICKET WHERE Booking_ID = ?", booking)
+    execute("INSERT INTO REFUND_REQUEST (Booking_ID, User_ID) VALUES (?, ?)", booking, seed.STUDENT)
+    execute("INSERT INTO REFUND_REQUEST (Booking_ID, User_ID) VALUES (?, ?)", booking, seed.STUDENT)
+    admin_decides(client, 1, "Approved")
+    database.create_booking_with_details(seed.STUDENT_2, event, {}, seat_ids=[seat])
+    admin_decides(client, 2, "Approved")
+    state = value("SELECT Status FROM SEAT WHERE Seat_ID = ?", seat)
+    assert state == "Booked", f"The other student's seat is {state}"
