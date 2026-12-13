@@ -472,6 +472,14 @@ def view_cart():
     cart = session.get('cart', [])
     cart_items = []
     grand_total = 0
+    event_total = 0
+
+    # One code applies at a time, the same one checkout will use: a code applied on
+    # this page replaces any code typed on an event page.
+    cart_promo = session.get('promo_code')
+    if cart_promo and not validate_promo_code(cart_promo):
+        cart_promo = None
+        session.pop('promo_code', None)
     
     conn = get_db_connection()
     try:
@@ -512,7 +520,7 @@ def view_cart():
                                 seats_info.append(f"{seat['Seat_Number']}")
                                 item_total += seat['Price']
                     
-                    if item.get('promo_code'):
+                    if item.get('promo_code') and not cart_promo:
                         promo = validate_promo_code(item['promo_code'])
                         if promo:
                             item_total = item_total * (1 - promo['Discount_Percent']/100)
@@ -525,24 +533,20 @@ def view_cart():
                         'total_price': item_total
                     })
                     grand_total += item_total
+                    event_total += item_total
     finally:
         conn.close()
     
-    # Calculate Discount
+    # Calculate Discount (codes apply to event tickets, not merchandise)
     discount_amount = 0
     final_total = grand_total
-    promo_code = session.get('promo_code')
+    promo_code = cart_promo
     promo_details = None
     
     if promo_code:
-        promo_data = validate_promo_code(promo_code)
-        if promo_data:
-            promo_details = promo_data
-            final_total = apply_promo_to_total(grand_total, promo_data)
-            discount_amount = grand_total - final_total
-        else:
-            # Code invalid or expired
-            session.pop('promo_code', None)
+        promo_details = validate_promo_code(promo_code)
+        discount_amount = event_total - apply_promo_to_total(event_total, promo_details)
+        final_total = grand_total - discount_amount
             
     return render_template('public/cart.html', cart_items=cart_items, grand_total=grand_total, 
                            discount_amount=discount_amount, final_total=final_total, 
