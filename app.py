@@ -997,6 +997,14 @@ def sponsor_logout():
     session.pop('sponsor_name', None)
     return redirect(url_for('index'))
 
+CHECKIN_MESSAGES = {
+    'accepted': 'Ticket accepted',
+    'used': 'Ticket already used',
+    'cancelled': 'Ticket cancelled',
+    'invalid': 'Invalid ticket',
+    'denied': "Access denied. This ticket is for another organizer's event.",
+}
+
 @app.route('/verify_ticket', methods=['GET', 'POST'])
 @organizer_required
 def verify_ticket():
@@ -1006,15 +1014,7 @@ def verify_ticket():
         outcome = check_in_ticket(code, session['user_id'])
         if outcome == 'accepted':
             ticket = verify_ticket_code(code)
-            flash('Ticket accepted', 'ticket')
-        elif outcome == 'used':
-            flash('Ticket already used', 'error')
-        elif outcome == 'cancelled':
-            flash('Ticket cancelled', 'error')
-        elif outcome == 'denied':
-            flash('Access denied. This ticket is for another organizer\'s event.', 'error')
-        else:
-            flash('Invalid ticket', 'error')
+        flash(CHECKIN_MESSAGES[outcome], 'ticket' if ticket else 'error')
     return render_template('organizer/verify_ticket.html', ticket=ticket)
 
 # --- Organizer/Admin Routes ---
