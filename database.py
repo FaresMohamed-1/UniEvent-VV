@@ -800,6 +800,15 @@ def create_booking_with_details(user_id, event_id, seat_types, promo_code=None, 
         if seat_ids and len(seat_ids) > 0:
             # Handle specific seat selections
             for seat_id in seat_ids:
+                # Take the seat only if it is free and belongs to this event. A repeated
+                # seat fails here too, because the first pass has already booked it.
+                taken = conn.execute(
+                    "UPDATE SEAT SET Status = 'Booked' "
+                    "WHERE Seat_ID = ? AND Event_ID = ? AND Status = 'Available'",
+                    (seat_id, event_id)).rowcount
+                if not taken:
+                    raise Exception(f"Seat {seat_id} is not available for this event")
+
                 # Get seat type for updating sold count
                 seat_info = conn.execute("SELECT Type_ID FROM SEAT WHERE Seat_ID = ?", (seat_id,)).fetchone()
                 if seat_info:
@@ -812,12 +821,6 @@ def create_booking_with_details(user_id, event_id, seat_types, promo_code=None, 
                     INSERT INTO TICKET (Booking_ID, Seat_ID, Ticket_Code) 
                     VALUES (?, ?, ?)
                 """, (booking_id, seat_id, ticket_code))
-                
-                # Update seat status to Booked
-                conn.execute("""
-                    UPDATE SEAT SET Status = 'Booked' 
-                    WHERE Seat_ID = ?
-                """, (seat_id,))
                 
         elif seat_types:
             # Handle quantity-based selections (original logic)
