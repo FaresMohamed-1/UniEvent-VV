@@ -4,6 +4,7 @@ import pytest
 import database
 from app import app as flask_app
 from tests import seed
+from tests.known_defects import KNOWN_DEFECTS
 
 
 @pytest.fixture(autouse=True)
@@ -23,6 +24,9 @@ def client():
 
 def pytest_collection_modifyitems(items):
     for item in items:
+        defect = KNOWN_DEFECTS.get(item.nodeid)
+        if defect:
+            item.add_marker(pytest.mark.xfail(reason=defect, raises=AssertionError, strict=True))
         marker = item.get_closest_marker("case")
         if marker:
             item.user_properties.append(("case", marker.args[0]))

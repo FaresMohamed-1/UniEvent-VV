@@ -25,6 +25,8 @@ def read_report(path):
                 problem = test.find("failure")
                 if problem is None:
                     problem = test.find("error")
+                if problem is None:
+                    problem = test.find("skipped")  # an expected failure is still a failure
                 reasons = outcomes.setdefault(prop.get("value"), [])
                 if problem is not None:
                     reason = problem.get("message").splitlines()[0]

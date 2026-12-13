@@ -1,0 +1,41 @@
+name: CI
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+
+      # A failing step stops the job, so later stages only run when earlier ones pass.
+      - name: Static analysis
+        run: python tools/static_gate.py
+      - name: Test environment checks
+        run: python -m pytest tests/test_environment.py --junitxml=reports/environment.xml
+      - name: Component tests
+        run: python -m pytest tests/component --junitxml=reports/component.xml
+      - name: Integration tests
+        run: python -m pytest tests/integration --junitxml=reports/integration.xml
+      - name: System tests
+        run: python -m pytest tests/system --junitxml=reports/system.xml
+      - name: Acceptance and BDD tests
+        run: python -m pytest tests/acceptance tests/bdd --junitxml=reports/acceptance.xml
+
+      - name: Keep the test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: reports/
+          if-no-files-found: ignore

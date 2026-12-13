@@ -4,7 +4,7 @@ import pytest
 
 from tests import seed
 from tests.helpers import (add_to_cart, count, execute, login, pay_at_event, pay_online, rows,
-                           seat_ids, value)
+                           value)
 
 GENERAL, VIP = seed.GENERAL_FAR, seed.VIP_FAR
 

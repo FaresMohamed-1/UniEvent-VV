@@ -1,0 +1,19 @@
+bandit B201 app.py: app.run(debug=True)
+bandit B608 database.py: conn.execute(f"DELETE FROM ONLINE_PAYMENT_LOG WHERE Booking_ID IN ({placeholders})", booking_ids)
+bandit B608 database.py: conn.execute(f"DELETE FROM REFUND_REQUEST WHERE Booking_ID IN ({placeholders})", booking_ids)
+bandit B608 database.py: conn.execute(f"DELETE FROM TICKET WHERE Booking_ID IN ({placeholders})", booking_ids)
+bandit B608 database.py: conn.execute(f"DELETE FROM TRANSPORT_BOOKING WHERE Booking_ID IN ({placeholders})", booking_ids)
+bandit B608 database.py: count_query = f"SELECT COUNT(*) as total FROM ({count_query})"
+bandit B608 database.py: query_rec = f"""
+ruff F401 app.py: `database.assign_volunteer_task` imported but unused
+ruff F401 app.py: `database.get_certificate_details` imported but unused
+ruff F401 app.py: `database.get_event_comments` imported but unused
+ruff F401 app.py: `database.get_event_tasks` imported but unused
+ruff F401 app.py: `database.get_speaker_analytics` imported but unused
+ruff F401 app.py: `flask.g` imported but unused
+ruff F541 database.py: f-string without any placeholders
+ruff F811 app.py: Redefinition of unused `get_certificate_details` from line 5: `get_certificate_details` redefined here
+ruff F821 app.py: Undefined name `make_response`
+ruff F841 app.py: Local variable `user` is assigned to but never used
+ruff F841 database.py: Local variable `cursor` is assigned to but never used
+ruff F841 database.py: Local variable `gift_name` is assigned to but never used

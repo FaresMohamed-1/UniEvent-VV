@@ -1,7 +1,7 @@
 import pytest
 
 from tests import seed
-from tests.helpers import (add_to_cart, count, execute, login, make_event, pay_at_event,
+from tests.helpers import (add_to_cart, count, login, make_event, pay_at_event,
                            rows, seat_ids, snapshot, value)
 
 GENERAL = seed.GENERAL_FAR  # 5 seats at 50
