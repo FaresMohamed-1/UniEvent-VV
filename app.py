@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from werkzeug.utils import secure_filename
 import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
-from database import init_db, seed_db, get_db_connection, get_event_details, get_event_sponsors, get_event_materials, validate_promo_code, create_booking_with_details, verify_ticket_code, get_all_merch, create_merch_order, get_user_orders, get_order_details, get_user_notifications, mark_notification_read, create_notification, get_event_comments, add_event_comment, get_event_tasks, assign_volunteer_task, get_certificates_by_user, get_all_categories, create_new_event, get_all_users, get_pending_events, approve_event, get_admin_reports, get_tickets_by_booking, get_merch_details, search_events, filter_events_by_category, get_upcoming_events, check_login, register_user, get_user_profile, get_organizer_events, get_user_bookings, get_event_speakers, get_seat_availability, check_seat_availability, get_user_volunteer_tasks, get_available_volunteer_tasks, get_user_loyalty_level, claim_loyalty_gift, get_recommended_events, get_event_attendees, get_event_by_id_and_organizer, get_all_venues, register_sponsor, get_events_for_sponsor, add_event_sponsorship, get_all_transport, create_transport_record, get_event_transport, get_transport_by_id, update_transport_record, delete_transport_record, get_organizer_analytics, check_event_conflict, get_organizer_ops_reports, get_admin_financials, get_operations_analytics, get_qa_metrics, get_attended_events, get_volunteer_task_details, get_certificate_by_id, get_event_volunteers, add_volunteer_task_by_email, create_speaker_application, get_event_speaker_applications, update_speaker_application_status, set_reset_token, verify_reset_token, update_password, update_user_profile, get_user_speaker_applications, get_speaker_opportunity_events, create_organizer_profile, get_organizer_profile, update_organizer_profile, get_speaker_analytics, get_top_performing_events, get_invoice_details, get_event_team_members, search_users_for_assignment, create_refund_request, get_pending_refunds, process_refund, apply_promo_to_total, generate_event_seats, get_event_seat_layout, delete_event, get_all_events_admin, get_certificate_details
+from database import init_db, seed_db, get_db_connection, get_event_details, get_event_sponsors, get_event_materials, validate_promo_code, create_booking_with_details, verify_ticket_code, check_in_ticket, get_all_merch, create_merch_order, get_user_orders, get_order_details, get_user_notifications, mark_notification_read, create_notification, get_event_comments, add_event_comment, get_event_tasks, assign_volunteer_task, get_certificates_by_user, get_all_categories, create_new_event, get_all_users, get_pending_events, approve_event, get_admin_reports, get_tickets_by_booking, get_merch_details, search_events, filter_events_by_category, get_upcoming_events, check_login, register_user, get_user_profile, get_organizer_events, get_user_bookings, get_event_speakers, get_seat_availability, check_seat_availability, get_user_volunteer_tasks, get_available_volunteer_tasks, get_user_loyalty_level, claim_loyalty_gift, get_recommended_events, get_event_attendees, get_event_by_id_and_organizer, get_all_venues, register_sponsor, get_events_for_sponsor, add_event_sponsorship, get_all_transport, create_transport_record, get_event_transport, get_transport_by_id, update_transport_record, delete_transport_record, get_organizer_analytics, check_event_conflict, get_organizer_ops_reports, get_admin_financials, get_operations_analytics, get_qa_metrics, get_attended_events, get_volunteer_task_details, get_certificate_by_id, get_event_volunteers, add_volunteer_task_by_email, create_speaker_application, get_event_speaker_applications, update_speaker_application_status, set_reset_token, verify_reset_token, update_password, update_user_profile, get_user_speaker_applications, get_speaker_opportunity_events, create_organizer_profile, get_organizer_profile, update_organizer_profile, get_speaker_analytics, get_top_performing_events, get_invoice_details, get_event_team_members, search_users_for_assignment, create_refund_request, get_pending_refunds, process_refund, apply_promo_to_total, generate_event_seats, get_event_seat_layout, delete_event, get_all_events_admin, get_certificate_details
 import os
 from fpdf import FPDF
 import re
@@ -998,15 +998,23 @@ def sponsor_logout():
     return redirect(url_for('index'))
 
 @app.route('/verify_ticket', methods=['GET', 'POST'])
+@organizer_required
 def verify_ticket():
     ticket = None
     if request.method == 'POST':
-        code = request.form['ticket_code']
-        ticket = verify_ticket_code(code)
-        if ticket:
-            flash('Ticket Valid!', 'ticket')
+        code = request.form['ticket_code'].strip()
+        outcome = check_in_ticket(code, session['user_id'])
+        if outcome == 'accepted':
+            ticket = verify_ticket_code(code)
+            flash('Ticket accepted', 'ticket')
+        elif outcome == 'used':
+            flash('Ticket already used', 'error')
+        elif outcome == 'cancelled':
+            flash('Ticket cancelled', 'error')
+        elif outcome == 'denied':
+            flash('Access denied. This ticket is for another organizer\'s event.', 'error')
         else:
-            flash('Invalid Ticket.', 'error')
+            flash('Invalid ticket', 'error')
     return render_template('organizer/verify_ticket.html', ticket=ticket)
 
 # --- Organizer/Admin Routes ---
