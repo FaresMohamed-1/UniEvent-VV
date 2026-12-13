@@ -1,0 +1,7 @@
+FAILED tests/bdd/test_ticket_checkin.py::test_a_valid_ticket_is_accepted_once
+FAILED tests/bdd/test_ticket_checkin.py::test_the_same_ticket_is_refused_the_second_time
+FAILED tests/bdd/test_ticket_checkin.py::test_a_cancelled_ticket_is_refused
+FAILED tests/bdd/test_ticket_checkin.py::test_only_the_events_organizer_can_check_a_ticket[a student]
+FAILED tests/bdd/test_ticket_checkin.py::test_only_the_events_organizer_can_check_a_ticket[an admin]
+FAILED tests/bdd/test_ticket_checkin.py::test_only_the_events_organizer_can_check_a_ticket[another organizer]
+6 failed, 1 passed in 1.63s
