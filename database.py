@@ -753,6 +753,12 @@ def create_booking_with_details(user_id, event_id, seat_types, promo_code=None, 
         # Calculate Total
         total_amount = 0
         discount = 0
+
+        event = conn.execute("SELECT Status, Event_Date FROM EVENT WHERE Event_ID=?",
+                             (event_id,)).fetchone()
+        today = datetime.now().strftime("%Y-%m-%d")
+        if not event or event['Status'] != 'Upcoming' or event['Event_Date'] < today:
+            raise Exception("This event is not open for booking")
         
         if promo_code:
             promo = conn.execute("SELECT Discount_Percent FROM PROMO_CODE WHERE Code=?", (promo_code,)).fetchone()
