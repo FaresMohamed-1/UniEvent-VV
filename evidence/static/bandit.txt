@@ -1,0 +1,378 @@
+Run started:2026-12-13 12:45:48.785896+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'supersecretkey'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: .\app.py:14:17
+13	app = Flask(__name__)
+14	app.secret_key = 'supersecretkey'
+15	app.config['UPLOAD_FOLDER'] = 'static/uploads'
+
+--------------------------------------------------
+>> Issue: [B201:flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.
+   Severity: High   Confidence: Medium
+   CWE: CWE-94 (https://cwe.mitre.org/data/definitions/94.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html
+   Location: .\app.py:1661:4
+1660	    seed_db()
+1661	    app.run(debug=True)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:380:21
+379	        for i in range(1, 31):
+380	            org_id = random.choice(organizers)
+381	            cat_id = random.randint(1, len(categories))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:381:21
+380	            org_id = random.choice(organizers)
+381	            cat_id = random.randint(1, len(categories))
+382	            
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:383:22
+382	            
+383	            name = f"{random.choice(event_types)} {i}: {random.choice(['Future', 'Innovation', 'Fun', 'Code', 'Design', 'Music', 'Art'])} {random.choice(['2026', 'Chronicles', 'Fest'])}"
+384	            desc = f"Join us for an amazing event about {name}. Don't miss out! Experience the best of university life."
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:383:56
+382	            
+383	            name = f"{random.choice(event_types)} {i}: {random.choice(['Future', 'Innovation', 'Fun', 'Code', 'Design', 'Music', 'Art'])} {random.choice(['2026', 'Chronicles', 'Fest'])}"
+384	            desc = f"Join us for an amazing event about {name}. Don't miss out! Experience the best of university life."
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:383:139
+382	            
+383	            name = f"{random.choice(event_types)} {i}: {random.choice(['Future', 'Innovation', 'Fun', 'Code', 'Design', 'Music', 'Art'])} {random.choice(['2026', 'Chronicles', 'Fest'])}"
+384	            desc = f"Join us for an amazing event about {name}. Don't miss out! Experience the best of university life."
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:387:20
+386	            # Date in 2026/2027
+387	            month = random.randint(1, 12)
+388	            day = random.randint(1, 28)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:388:18
+387	            month = random.randint(1, 12)
+388	            day = random.randint(1, 28)
+389	            date = f"2026-{month:02d}-{day:02d}"
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:391:20
+390	            
+391	            venue = random.choice(['Physical', 'Online'])
+392	            venue_id = None
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:398:40
+397	                # Pick a detailed venue
+398	                venue_name_for_layout = random.choice(list(VENUE_LAYOUTS.keys()))
+399	                loc = venue_name_for_layout
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:410:21
+409	            # Force mostly Upcoming for visibility
+410	            status = random.choice(['Upcoming', 'Upcoming', 'Upcoming', 'Pending', 'Completed'])
+411	            
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:463:20
+462	        for i in range(30):
+463	             user = random.choice(students)
+464	             cursor.execute("INSERT INTO NOTIFICATION (User_ID, Message, Created_At) VALUES (?, 'Test notification message.', DATETIME('now'))", (user,))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:468:20
+467	        for i in range(30):
+468	             user = random.choice(students)
+469	             evt = random.choice(event_ids)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:469:19
+468	             user = random.choice(students)
+469	             evt = random.choice(event_ids)
+470	             cursor.execute("INSERT INTO EVENT_COMMENT (Event_ID, User_ID, Comment_Text, Created_At, Rating) VALUES (?, ?, 'Great event!', DATETIME('now'), ?)", (evt, user, random.randint(3, 5)))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:470:173
+469	             evt = random.choice(event_ids)
+470	             cursor.execute("INSERT INTO EVENT_COMMENT (Event_ID, User_ID, Comment_Text, Created_At, Rating) VALUES (?, ?, 'Great event!', DATETIME('now'), ?)", (evt, user, random.randint(3, 5)))
+471	        
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:474:19
+473	        for i in range(30):
+474	             evt = random.choice(event_ids)
+475	             cursor.execute("INSERT INTO VOLUNTEER_TASK (Event_ID, Task_Name, Description, Status) VALUES (?, 'Help needed', 'Assist with logistics', 'Open')", (evt,))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:479:20
+478	        for i in range(20):
+479	             user = random.choice(students)
+480	             evt = random.choice(event_ids)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:480:19
+479	             user = random.choice(students)
+480	             evt = random.choice(event_ids)
+481	             cursor.execute("INSERT INTO CERTIFICATE (User_ID, Event_ID, Title, File_Path, Issued_Date) VALUES (?, ?, 'Certificate of Participation', '/static/certs/cert1.pdf', '2023-01-02')", (user, evt))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:487:19
+486	             spk_id = cursor.lastrowid
+487	             evt = random.choice(event_ids)
+488	             cursor.execute("INSERT INTO EVENT_SPEAKER (Event_ID, Speaker_ID) VALUES (?, ?)", (evt, spk_id))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:492:19
+491	             spn_id = cursor.lastrowid
+492	             evt = random.choice(event_ids)
+493	             cursor.execute("INSERT INTO EVENT_SPONSOR (Event_ID, Sponsor_ID, Sponsorship_Level) VALUES (?, ?, 'Gold')", (evt, spn_id))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:497:19
+496	        for i in range(1, 11):
+497	             evt = random.choice(event_ids)
+498	             cursor.execute("INSERT INTO TRANSPORT (Event_ID, Driver_Name, Vehicle_Number, Capacity, Route_Info) VALUES (?, ?, ?, 50, 'Campus Loop')", (evt, f'Driver {i}', f'BUS-{i}'))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:502:20
+501	        for i in range(40):
+502	             user = random.choice(students)
+503	             evt = random.choice(event_ids)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:503:19
+502	             user = random.choice(students)
+503	             evt = random.choice(event_ids)
+504	             
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:510:123
+509	             # Ensure a ticket exists
+510	             cursor.execute("INSERT INTO TICKET (Booking_ID, Ticket_Code, Status) VALUES (?, ?, 'Valid')", (bk_id, ''.join(random.choices(string.ascii_uppercase, k=8))))
+511	             
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:513:16
+512	             # Randomly add online payment log
+513	             if random.choice([True, False]):
+514	                  cursor.execute("INSERT INTO ONLINE_PAYMENT_LOG (Booking_ID, User_ID, Card_Number, CSV, Pin_Code, Card_Name) VALUES (?, ?, '4111', '123', '0000', 'Test User')", (bk_id, user))
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:799:38
+798	                # Create ticket for this specific seat
+799	                ticket_code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=10))
+800	                conn.execute("""
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:831:43
+830	                 for seat in available_seats:
+831	                     ticket_code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=10))
+832	                     conn.execute("""
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\database.py:844:34
+843	            # No seat types or IDs selected - create a single general admission ticket
+844	            ticket_code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=10))
+845	            conn.execute("INSERT INTO TICKET (Booking_ID, Ticket_Code) VALUES (?, ?)", (booking_id, ticket_code))
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\database.py:1120:20
+1119	    placeholders = ','.join('?' * len(fav_categories))
+1120	    query_rec = f"""
+1121	        SELECT E.Event_ID, E.Event_Name, E.Event_Date, E.Poster_Image, E.Description 
+1122	        FROM EVENT E
+1123	        WHERE E.Category_ID IN ({placeholders})
+1124	        AND E.Status = 'Upcoming'
+1125	        AND E.Event_ID NOT IN (SELECT Event_ID FROM BOOKING WHERE User_ID = ?)
+1126	        ORDER BY E.Event_Date ASC
+1127	        LIMIT 3
+1128	    """
+1129	    params = fav_categories + [user_id]
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\database.py:2680:20
+2679	    # Wrap in COUNT query
+2680	    count_query = f"SELECT COUNT(*) as total FROM ({count_query})"
+2681	    
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\database.py:2731:27
+2730	            placeholders = ','.join(['?'] * len(booking_ids))
+2731	            conn.execute(f"DELETE FROM TICKET WHERE Booking_ID IN ({placeholders})", booking_ids)
+2732	            
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\database.py:2734:27
+2733	            # 2. Transport Bookings
+2734	            conn.execute(f"DELETE FROM TRANSPORT_BOOKING WHERE Booking_ID IN ({placeholders})", booking_ids)
+2735	            
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\database.py:2737:27
+2736	            # 3. Online Payment Logs
+2737	            conn.execute(f"DELETE FROM ONLINE_PAYMENT_LOG WHERE Booking_ID IN ({placeholders})", booking_ids)
+2738	            
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\database.py:2740:27
+2739	            # 4. Refund Requests
+2740	            conn.execute(f"DELETE FROM REFUND_REQUEST WHERE Booking_ID IN ({placeholders})", booking_ids)
+2741	            
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 3402
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 28
+		Medium: 6
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 2
+		Medium: 6
+		High: 27
+Files skipped (0):

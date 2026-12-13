@@ -74,10 +74,10 @@ Requirement numbers are the ones in your *UniEvent System Description*.
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 2.1 | Review the requirements for ambiguity, contradiction and missing rules. Record finding, location, explanation, resolution. | All (own features) | Findings table committed |
-| 2.2 | Run Ruff and Bandit on `app.py` and `database.py`. Save the raw output. | MA | Output files committed |
-| 2.3 | Sort warnings into genuine and irrelevant, with a reason for each. | MA | Every warning (or warning group) classified |
-| 2.4 | Do a manual code review of the in-scope functions. | All | Findings added to the table |
+| ✅ 2.1 | Review the requirements for ambiguity, contradiction and missing rules. Record finding, location, explanation, resolution. | All (own features) | Findings table committed |
+| ✅ 2.2 | Run Ruff and Bandit on `app.py` and `database.py`. Save the raw output. | MA | Output files committed |
+| ✅ 2.3 | Sort warnings into genuine and irrelevant, with a reason for each. | MA | Every warning (or warning group) classified |
+| ✅ 2.4 | Do a manual code review of the in-scope functions. | All | Findings added to the table |
 
 ## Phase 3: Acceptance criteria (before any new code)
 

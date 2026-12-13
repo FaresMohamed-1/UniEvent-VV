@@ -58,4 +58,5 @@ At present the suite holds only checks of the test setup.
 | Testable requirements | [docs/requirements.md](docs/requirements.md) |
 | Test plan | [docs/test-plan.md](docs/test-plan.md) |
 | Risk register | [docs/risk-register.md](docs/risk-register.md) |
+| Static testing findings | [docs/static-review.md](docs/static-review.md) |
 | Task plan | [TASKS.md](Verfication%20and%20Validation%20Project/TASKS.md) |

@@ -1,0 +1,1011 @@
+app.py:1:87: F401 [*] `flask.g` imported but unused
+app.py:1:89: E501 Line too long (107 > 88)
+app.py:5:89: E501 Line too long (2074 > 88)
+app.py:5:329: F401 [*] `database.get_event_comments` imported but unused
+app.py:5:368: F401 [*] `database.get_event_tasks` imported but unused
+app.py:5:385: F401 [*] `database.assign_volunteer_task` imported but unused
+app.py:5:1765: F401 [*] `database.get_speaker_analytics` imported but unused
+app.py:5:2052: F401 [*] `database.get_certificate_details` imported but unused
+app.py:33:38: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+app.py:44:38: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+app.py:57:1: W293 [*] Blank line contains whitespace
+app.py:64:1: W293 [*] Blank line contains whitespace
+app.py:66:48: W291 [*] Trailing whitespace
+app.py:67:48: W291 [*] Trailing whitespace
+app.py:69:52: W291 [*] Trailing whitespace
+app.py:70:46: W291 [*] Trailing whitespace
+app.py:71:48: W291 [*] Trailing whitespace
+app.py:77:1: W293 [*] Blank line contains whitespace
+app.py:84:1: W293 [*] Blank line contains whitespace
+app.py:85:59: W291 [*] Trailing whitespace
+app.py:97:76: W291 [*] Trailing whitespace
+app.py:101:89: E501 Line too long (112 > 88)
+app.py:103:89: E501 Line too long (147 > 88)
+app.py:107:1: W293 [*] Blank line contains whitespace
+app.py:135:1: W293 [*] Blank line contains whitespace
+app.py:137:28: PLR2004 Magic value used in comparison, consider replacing `8` with a constant variable
+app.py:145:89: E501 Line too long (132 > 88)
+app.py:147:1: W293 [*] Blank line contains whitespace
+app.py:148:89: E501 Line too long (144 > 88)
+app.py:158:9: PLC0415 `import` should be at the top-level of a file
+app.py:160:1: W293 [*] Blank line contains whitespace
+app.py:162:89: E501 Line too long (90 > 88)
+app.py:164:1: W293 [*] Blank line contains whitespace
+app.py:169:89: E501 Line too long (165 > 88)
+app.py:172:1: W293 [*] Blank line contains whitespace
+app.py:174:1: W293 [*] Blank line contains whitespace
+app.py:183:1: W293 [*] Blank line contains whitespace
+app.py:186:1: W293 [*] Blank line contains whitespace
+app.py:187:28: PLR2004 Magic value used in comparison, consider replacing `8` with a constant variable
+app.py:190:1: W293 [*] Blank line contains whitespace
+app.py:194:1: W293 [*] Blank line contains whitespace
+app.py:202:1: W293 [*] Blank line contains whitespace
+app.py:205:1: W293 [*] Blank line contains whitespace
+app.py:206:30: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+app.py:208:89: E501 Line too long (92 > 88)
+app.py:210:89: E501 Line too long (125 > 88)
+app.py:213:89: E501 Line too long (100 > 88)
+app.py:215:42: W291 [*] Trailing whitespace
+app.py:218:89: E501 Line too long (107 > 88)
+app.py:221:1: W293 [*] Blank line contains whitespace
+app.py:226:89: E501 Line too long (120 > 88)
+app.py:229:65: W291 [*] Trailing whitespace
+app.py:230:46: W291 [*] Trailing whitespace
+app.py:231:48: W291 [*] Trailing whitespace
+app.py:232:56: W291 [*] Trailing whitespace
+app.py:233:44: W291 [*] Trailing whitespace
+app.py:234:62: W291 [*] Trailing whitespace
+app.py:239:32: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+app.py:241:89: E501 Line too long (90 > 88)
+app.py:242:1: W293 [*] Blank line contains whitespace
+app.py:247:32: E701 Multiple statements on one line (colon)
+app.py:248:1: W293 [*] Blank line contains whitespace
+app.py:250:1: W293 [*] Blank line contains whitespace
+app.py:257:1: W293 [*] Blank line contains whitespace
+app.py:264:89: E501 Line too long (91 > 88)
+app.py:269:89: E501 Line too long (99 > 88)
+app.py:273:1: W293 [*] Blank line contains whitespace
+app.py:281:32: E701 Multiple statements on one line (colon)
+app.py:282:1: W293 [*] Blank line contains whitespace
+app.py:286:1: W293 [*] Blank line contains whitespace
+app.py:288:89: E501 Line too long (102 > 88)
+app.py:290:1: W293 [*] Blank line contains whitespace
+app.py:294:1: W293 [*] Blank line contains whitespace
+app.py:298:1: W293 [*] Blank line contains whitespace
+app.py:304:1: W293 [*] Blank line contains whitespace
+app.py:309:32: E701 Multiple statements on one line (colon)
+app.py:310:1: W293 [*] Blank line contains whitespace
+app.py:316:1: W293 [*] Blank line contains whitespace
+app.py:321:58: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+app.py:321:59: E701 Multiple statements on one line (colon)
+app.py:321:89: E501 Line too long (93 > 88)
+app.py:322:1: W293 [*] Blank line contains whitespace
+app.py:324:1: W293 [*] Blank line contains whitespace
+app.py:330:1: W293 [*] Blank line contains whitespace
+app.py:340:1: W293 [*] Blank line contains whitespace
+app.py:344:89: E501 Line too long (111 > 88)
+app.py:348:9: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation
+app.py:349:89: E501 Line too long (111 > 88)
+app.py:353:1: W293 [*] Blank line contains whitespace
+app.py:355:1: W293 [*] Blank line contains whitespace
+app.py:362:17: E701 Multiple statements on one line (colon)
+app.py:378:17: E701 Multiple statements on one line (colon)
+app.py:379:1: W293 [*] Blank line contains whitespace
+app.py:382:1: W293 [*] Blank line contains whitespace
+app.py:386:1: W293 [*] Blank line contains whitespace
+app.py:393:17: E701 Multiple statements on one line (colon)
+app.py:402:1: W293 [*] Blank line contains whitespace
+app.py:406:1: W293 [*] Blank line contains whitespace
+app.py:418:1: W293 [*] Blank line contains whitespace
+app.py:420:1: W293 [*] Blank line contains whitespace
+app.py:424:1: W293 [*] Blank line contains whitespace
+app.py:435:1: W293 [*] Blank line contains whitespace
+app.py:439:1: W293 [*] Blank line contains whitespace
+app.py:447:1: W293 [*] Blank line contains whitespace
+app.py:453:1: W293 [*] Blank line contains whitespace
+app.py:457:1: W293 [*] Blank line contains whitespace
+app.py:462:5: C901 `view_cart` is too complex (15 > 10)
+app.py:462:5: PLR0912 Too many branches (17 > 12)
+app.py:466:1: W293 [*] Blank line contains whitespace
+app.py:471:89: E501 Line too long (137 > 88)
+app.py:486:89: E501 Line too long (125 > 88)
+app.py:487:1: W293 [*] Blank line contains whitespace
+app.py:490:1: W293 [*] Blank line contains whitespace
+app.py:494:89: E501 Line too long (133 > 88)
+app.py:496:89: E501 Line too long (90 > 88)
+app.py:501:89: E501 Line too long (172 > 88)
+app.py:505:1: W293 [*] Blank line contains whitespace
+app.py:507:89: E501 Line too long (134 > 88)
+app.py:509:89: E501 Line too long (89 > 88)
+app.py:510:1: W293 [*] Blank line contains whitespace
+app.py:521:1: W293 [*] Blank line contains whitespace
+app.py:527:1: W293 [*] Blank line contains whitespace
+app.py:537:1: W293 [*] Blank line contains whitespace
+app.py:538:89: E501 Line too long (95 > 88)
+app.py:538:95: W291 [*] Trailing whitespace
+app.py:539:85: W291 [*] Trailing whitespace
+app.py:549:1: W293 [*] Blank line contains whitespace
+app.py:553:89: E501 Line too long (91 > 88)
+app.py:557:1: W293 [*] Blank line contains whitespace
+app.py:573:1: W293 [*] Blank line contains whitespace
+app.py:578:1: W293 [*] Blank line contains whitespace
+app.py:584:32: E701 Multiple statements on one line (colon)
+app.py:585:31: E701 Multiple statements on one line (colon)
+app.py:594:32: E701 Multiple statements on one line (colon)
+app.py:595:31: E701 Multiple statements on one line (colon)
+app.py:608:5: C901 `process_checkout` is too complex (17 > 10)
+app.py:608:5: PLR0912 Too many branches (17 > 12)
+app.py:611:1: W293 [*] Blank line contains whitespace
+app.py:616:1: W293 [*] Blank line contains whitespace
+app.py:619:1: W293 [*] Blank line contains whitespace
+app.py:623:1: W293 [*] Blank line contains whitespace
+app.py:626:1: W293 [*] Blank line contains whitespace
+app.py:630:48: E701 Multiple statements on one line (colon)
+app.py:630:64: W291 [*] Trailing whitespace
+app.py:631:1: W293 [*] Blank line contains whitespace
+app.py:639:1: W293 [*] Blank line contains whitespace
+app.py:641:32: W291 [*] Trailing whitespace
+app.py:642:30: W291 [*] Trailing whitespace
+app.py:643:23: W291 [*] Trailing whitespace
+app.py:644:65: W291 [*] Trailing whitespace
+app.py:648:1: W293 [*] Blank line contains whitespace
+app.py:651:89: E501 Line too long (90 > 88)
+app.py:653:89: E501 Line too long (112 > 88)
+app.py:655:1: W293 [*] Blank line contains whitespace
+app.py:659:89: E501 Line too long (115 > 88)
+app.py:661:89: E501 Line too long (156 > 88)
+app.py:667:89: E501 Line too long (187 > 88)
+app.py:669:1: W293 [*] Blank line contains whitespace
+app.py:674:89: E501 Line too long (116 > 88)
+app.py:676:89: E501 Line too long (119 > 88)
+app.py:677:1: W293 [*] Blank line contains whitespace
+app.py:678:9: SIM102 Use a single `if` statement instead of nested `if` statements
+app.py:681:89: E501 Line too long (97 > 88)
+app.py:682:1: W293 [*] Blank line contains whitespace
+app.py:690:34: W291 [*] Trailing whitespace
+app.py:709:1: W293 [*] Blank line contains whitespace
+app.py:712:89: E501 Line too long (102 > 88)
+app.py:714:1: W293 [*] Blank line contains whitespace
+app.py:715:89: E501 Line too long (93 > 88)
+app.py:715:91: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+app.py:717:1: W293 [*] Blank line contains whitespace
+app.py:719:16: E701 Multiple statements on one line (colon)
+app.py:720:1: W293 [*] Blank line contains whitespace
+app.py:721:89: E501 Line too long (95 > 88)
+app.py:728:1: W293 [*] Blank line contains whitespace
+app.py:734:1: W293 [*] Blank line contains whitespace
+app.py:737:1: W293 [*] Blank line contains whitespace
+app.py:741:1: W293 [*] Blank line contains whitespace
+app.py:742:89: E501 Line too long (128 > 88)
+app.py:747:1: W293 [*] Blank line contains whitespace
+app.py:748:89: E501 Line too long (147 > 88)
+app.py:750:17: E701 Multiple statements on one line (colon)
+app.py:751:1: W293 [*] Blank line contains whitespace
+app.py:755:1: W293 [*] Blank line contains whitespace
+app.py:756:89: E501 Line too long (92 > 88)
+app.py:757:1: W293 [*] Blank line contains whitespace
+app.py:762:1: W293 [*] Blank line contains whitespace
+app.py:770:1: W293 [*] Blank line contains whitespace
+app.py:781:1: W293 [*] Blank line contains whitespace
+app.py:787:1: W293 [*] Blank line contains whitespace
+app.py:794:1: W293 [*] Blank line contains whitespace
+app.py:798:1: W293 [*] Blank line contains whitespace
+app.py:803:1: W293 [*] Blank line contains whitespace
+app.py:817:1: W293 [*] Blank line contains whitespace
+app.py:823:1: W293 [*] Blank line contains whitespace
+app.py:841:1: W293 [*] Blank line contains whitespace
+app.py:848:1: W293 [*] Blank line contains whitespace
+app.py:857:1: W293 [*] Blank line contains whitespace
+app.py:859:89: E501 Line too long (99 > 88)
+app.py:861:89: E501 Line too long (93 > 88)
+app.py:863:1: W293 [*] Blank line contains whitespace
+app.py:870:1: W293 [*] Blank line contains whitespace
+app.py:903:1: W293 [*] Blank line contains whitespace
+app.py:906:1: W293 [*] Blank line contains whitespace
+app.py:909:1: W293 [*] Blank line contains whitespace
+app.py:915:1: W293 [*] Blank line contains whitespace
+app.py:917:1: W293 [*] Blank line contains whitespace
+app.py:928:89: E501 Line too long (136 > 88)
+app.py:950:1: W293 [*] Blank line contains whitespace
+app.py:958:1: W293 [*] Blank line contains whitespace
+app.py:965:1: W293 [*] Blank line contains whitespace
+app.py:973:1: W293 [*] Blank line contains whitespace
+app.py:977:1: W293 [*] Blank line contains whitespace
+app.py:980:22: SIM118 Use `key in dict` instead of `key in dict.keys()`
+app.py:981:89: E501 Line too long (115 > 88)
+app.py:983:24: SIM118 Use `key not in dict` instead of `key not in dict.keys()`
+app.py:983:89: E501 Line too long (113 > 88)
+app.py:984:89: E501 Line too long (110 > 88)
+app.py:987:89: E501 Line too long (115 > 88)
+app.py:991:1: W293 [*] Blank line contains whitespace
+app.py:1018:5: C901 `create_event` is too complex (13 > 10)
+app.py:1018:5: PLR0912 Too many branches (13 > 12)
+app.py:1019:1: W293 [*] Blank line contains whitespace
+app.py:1033:1: W293 [*] Blank line contains whitespace
+app.py:1036:1: W293 [*] Blank line contains whitespace
+app.py:1039:89: E501 Line too long (130 > 88)
+app.py:1041:89: E501 Line too long (98 > 88)
+app.py:1042:89: E501 Line too long (128 > 88)
+app.py:1049:1: W293 [*] Blank line contains whitespace
+app.py:1059:1: W293 [*] Blank line contains whitespace
+app.py:1062:1: W293 [*] Blank line contains whitespace
+app.py:1067:1: W293 [*] Blank line contains whitespace
+app.py:1074:40: W291 [*] Trailing whitespace
+app.py:1075:41: W291 [*] Trailing whitespace
+app.py:1076:34: W291 [*] Trailing whitespace
+app.py:1077:40: W291 [*] Trailing whitespace
+app.py:1078:38: W291 [*] Trailing whitespace
+app.py:1079:40: W291 [*] Trailing whitespace
+app.py:1080:73: W291 [*] Trailing whitespace
+app.py:1081:45: W291 [*] Trailing whitespace
+app.py:1082:32: W291 [*] Trailing whitespace
+app.py:1099:1: W293 [*] Blank line contains whitespace
+app.py:1104:1: W293 [*] Blank line contains whitespace
+app.py:1105:89: E501 Line too long (115 > 88)
+app.py:1110:1: W293 [*] Blank line contains whitespace
+app.py:1116:1: W293 [*] Blank line contains whitespace
+app.py:1119:89: E501 Line too long (114 > 88)
+app.py:1124:1: W293 [*] Blank line contains whitespace
+app.py:1134:1: W293 [*] Blank line contains whitespace
+app.py:1138:89: E501 Line too long (96 > 88)
+app.py:1138:96: W291 [*] Trailing whitespace
+app.py:1140:89: E501 Line too long (110 > 88)
+app.py:1143:89: E501 Line too long (90 > 88)
+app.py:1146:89: E501 Line too long (139 > 88)
+app.py:1149:1: W293 [*] Blank line contains whitespace
+app.py:1155:1: W293 [*] Blank line contains whitespace
+app.py:1160:1: W293 [*] Blank line contains whitespace
+app.py:1162:1: W293 [*] Blank line contains whitespace
+app.py:1164:5: PLC0415 `import` should be at the top-level of a file
+app.py:1165:5: PLC0415 `import` should be at the top-level of a file
+app.py:1166:5: PLC0415 `import` should be at the top-level of a file
+app.py:1167:1: W293 [*] Blank line contains whitespace
+app.py:1172:89: E501 Line too long (103 > 88)
+app.py:1173:1: W293 [*] Blank line contains whitespace
+app.py:1178:89: E501 Line too long (89 > 88)
+app.py:1184:1: W293 [*] Blank line contains whitespace
+app.py:1193:78: W291 [*] Trailing whitespace
+app.py:1202:19: W291 [*] Trailing whitespace
+app.py:1217:20: W291 [*] Trailing whitespace
+app.py:1219:1: W293 [*] Blank line contains whitespace
+app.py:1220:5: SIM108 Use ternary operator `result = get_all_events_admin() if view_mode == 'all' else get_pending_events()` instead of `if`-`else`-block
+app.py:1224:1: W293 [*] Blank line contains whitespace
+app.py:1226:89: E501 Line too long (89 > 88)
+app.py:1243:89: E501 Line too long (103 > 88)
+app.py:1249:1: W293 [*] Blank line contains whitespace
+app.py:1253:1: W293 [*] Blank line contains whitespace
+app.py:1258:89: E501 Line too long (107 > 88)
+app.py:1259:1: W293 [*] Blank line contains whitespace
+app.py:1264:89: E501 Line too long (89 > 88)
+app.py:1271:89: E501 Line too long (90 > 88)
+app.py:1275:1: W293 [*] Blank line contains whitespace
+app.py:1278:89: E501 Line too long (103 > 88)
+app.py:1279:1: W293 [*] Blank line contains whitespace
+app.py:1281:1: W293 [*] Blank line contains whitespace
+app.py:1283:88: E501 Line too long (118 > 88)
+app.py:1284:1: W293 [*] Blank line contains whitespace
+app.py:1293:1: W293 [*] Blank line contains whitespace
+app.py:1298:31: E701 Multiple statements on one line (colon)
+app.py:1303:89: E501 Line too long (98 > 88)
+app.py:1307:23: W291 [*] Trailing whitespace
+app.py:1310:1: W293 [*] Blank line contains whitespace
+app.py:1314:48: W291 Trailing whitespace
+app.py:1315:19: W291 Trailing whitespace
+app.py:1320:1: W293 [*] Blank line contains whitespace
+app.py:1321:89: E501 Line too long (92 > 88)
+app.py:1327:34: W291 [*] Trailing whitespace
+app.py:1328:37: W291 [*] Trailing whitespace
+app.py:1329:40: W291 [*] Trailing whitespace
+app.py:1330:34: W291 [*] Trailing whitespace
+app.py:1348:1: W293 [*] Blank line contains whitespace
+app.py:1352:89: E501 Line too long (100 > 88)
+app.py:1353:1: W293 [*] Blank line contains whitespace
+app.py:1357:1: W293 [*] Blank line contains whitespace
+app.py:1361:1: W293 [*] Blank line contains whitespace
+app.py:1364:34: W291 Trailing whitespace
+app.py:1365:58: W291 Trailing whitespace
+app.py:1369:1: W293 [*] Blank line contains whitespace
+app.py:1371:1: W293 [*] Blank line contains whitespace
+app.py:1377:1: W293 [*] Blank line contains whitespace
+app.py:1386:1: W293 [*] Blank line contains whitespace
+app.py:1395:1: W293 [*] Blank line contains whitespace
+app.py:1398:89: E501 Line too long (124 > 88)
+app.py:1406:1: W293 [*] Blank line contains whitespace
+app.py:1416:89: E501 Line too long (91 > 88)
+app.py:1422:1: W293 [*] Blank line contains whitespace
+app.py:1426:1: W293 [*] Blank line contains whitespace
+app.py:1427:5: F841 Local variable `user` is assigned to but never used
+app.py:1432:1: W293 [*] Blank line contains whitespace
+app.py:1435:89: E501 Line too long (100 > 88)
+app.py:1437:1: W293 [*] Blank line contains whitespace
+app.py:1444:1: W293 [*] Blank line contains whitespace
+app.py:1449:1: W293 [*] Blank line contains whitespace
+app.py:1451:42: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+app.py:1452:46: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+app.py:1454:1: W293 [*] Blank line contains whitespace
+app.py:1458:1: W293 [*] Blank line contains whitespace
+app.py:1463:1: W293 [*] Blank line contains whitespace
+app.py:1470:1: W293 [*] Blank line contains whitespace
+app.py:1474:1: W293 [*] Blank line contains whitespace
+app.py:1477:89: E501 Line too long (92 > 88)
+app.py:1487:1: W293 [*] Blank line contains whitespace
+app.py:1490:22: SIM118 Use `key in dict` instead of `key in dict.keys()`
+app.py:1493:1: W293 [*] Blank line contains whitespace
+app.py:1496:1: W293 [*] Blank line contains whitespace
+app.py:1502:1: W293 [*] Blank line contains whitespace
+app.py:1504:89: E501 Line too long (111 > 88)
+app.py:1509:1: W293 [*] Blank line contains whitespace
+app.py:1513:1: W293 [*] Blank line contains whitespace
+app.py:1516:89: E501 Line too long (128 > 88)
+app.py:1518:89: E501 Line too long (117 > 88)
+app.py:1519:89: E501 Line too long (93 > 88)
+app.py:1524:1: W293 [*] Blank line contains whitespace
+app.py:1538:1: W293 [*] Blank line contains whitespace
+app.py:1539:89: E501 Line too long (110 > 88)
+app.py:1544:1: W293 [*] Blank line contains whitespace
+app.py:1550:1: W293 [*] Blank line contains whitespace
+app.py:1554:48: W291 Trailing whitespace
+app.py:1555:19: W291 Trailing whitespace
+app.py:1560:1: W293 [*] Blank line contains whitespace
+app.py:1561:89: E501 Line too long (91 > 88)
+app.py:1571:1: W293 [*] Blank line contains whitespace
+app.py:1579:89: E501 Line too long (97 > 88)
+app.py:1581:5: PLC0415 `import` should be at the top-level of a file
+app.py:1581:26: F811 [*] Redefinition of unused `get_certificate_details` from line 5: `get_certificate_details` redefined here
+app.py:1584:1: W293 [*] Blank line contains whitespace
+app.py:1587:1: W293 [*] Blank line contains whitespace
+app.py:1589:72: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+app.py:1591:1: W293 [*] Blank line contains whitespace
+app.py:1596:1: W293 [*] Blank line contains whitespace
+app.py:1601:1: W293 [*] Blank line contains whitespace
+app.py:1606:1: W293 [*] Blank line contains whitespace
+app.py:1608:1: W293 [*] Blank line contains whitespace
+app.py:1613:1: W293 [*] Blank line contains whitespace
+app.py:1615:1: W293 [*] Blank line contains whitespace
+app.py:1621:1: W293 [*] Blank line contains whitespace
+app.py:1623:1: W293 [*] Blank line contains whitespace
+app.py:1625:1: W293 [*] Blank line contains whitespace
+app.py:1629:89: E501 Line too long (91 > 88)
+app.py:1630:1: W293 [*] Blank line contains whitespace
+app.py:1632:1: W293 [*] Blank line contains whitespace
+app.py:1637:1: W293 [*] Blank line contains whitespace
+app.py:1639:1: W293 [*] Blank line contains whitespace
+app.py:1643:1: W293 [*] Blank line contains whitespace
+app.py:1648:1: W293 [*] Blank line contains whitespace
+app.py:1652:1: W293 [*] Blank line contains whitespace
+app.py:1653:16: F821 Undefined name `make_response`
+app.py:1655:89: E501 Line too long (95 > 88)
+database.py:22:89: E501 Line too long (95 > 88)
+database.py:77:5: C901 `init_db` is too complex (18 > 10)
+database.py:77:5: PLR0912 Too many branches (18 > 12)
+database.py:77:5: PLR0915 Too many statements (85 > 50)
+database.py:81:9: SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+database.py:112:13: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+database.py:113:89: E501 Line too long (104 > 88)
+database.py:114:45: W291 [*] Trailing whitespace
+database.py:123:89: E501 Line too long (90 > 88)
+database.py:124:89: E501 Line too long (93 > 88)
+database.py:127:1: W293 [*] Blank line contains whitespace
+database.py:148:89: E501 Line too long (105 > 88)
+database.py:151:1: W293 [*] Blank line contains whitespace
+database.py:166:89: E501 Line too long (103 > 88)
+database.py:178:89: E501 Line too long (134 > 88)
+database.py:179:89: E501 Line too long (139 > 88)
+database.py:180:89: E501 Line too long (130 > 88)
+database.py:192:13: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+database.py:193:89: E501 Line too long (122 > 88)
+database.py:214:1: W293 [*] Blank line contains whitespace
+database.py:226:89: E501 Line too long (103 > 88)
+database.py:241:89: E501 Line too long (94 > 88)
+database.py:262:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+database.py:265:89: E501 Line too long (121 > 88)
+database.py:265:121: W291 Trailing whitespace
+database.py:276:18: W291 [*] Trailing whitespace
+database.py:284:1: W293 [*] Blank line contains whitespace
+database.py:286:1: W293 [*] Blank line contains whitespace
+database.py:287:89: E501 Line too long (92 > 88)
+database.py:288:89: E501 Line too long (91 > 88)
+database.py:289:1: W293 [*] Blank line contains whitespace
+database.py:292:89: E501 Line too long (121 > 88)
+database.py:294:1: W293 [*] Blank line contains whitespace
+database.py:298:89: E501 Line too long (141 > 88)
+database.py:300:89: E501 Line too long (120 > 88)
+database.py:301:89: E501 Line too long (91 > 88)
+database.py:303:1: W293 [*] Blank line contains whitespace
+database.py:306:89: E501 Line too long (95 > 88)
+database.py:310:1: W293 [*] Blank line contains whitespace
+database.py:312:89: E501 Line too long (130 > 88)
+database.py:315:1: W293 [*] Blank line contains whitespace
+database.py:318:89: E501 Line too long (127 > 88)
+database.py:319:1: W293 [*] Blank line contains whitespace
+database.py:322:5: C901 `seed_db` is too complex (22 > 10)
+database.py:322:5: PLR0912 Too many branches (23 > 12)
+database.py:322:5: PLR0915 Too many statements (97 > 50)
+database.py:325:1: W293 [*] Blank line contains whitespace
+database.py:327:89: E501 Line too long (94 > 88)
+database.py:330:1: W293 [*] Blank line contains whitespace
+database.py:331:21: PLR2004 Magic value used in comparison, consider replacing `10` with a constant variable
+database.py:337:89: E501 Line too long (127 > 88)
+database.py:338:89: E501 Line too long (95 > 88)
+database.py:340:89: E501 Line too long (96 > 88)
+database.py:341:1: W293 [*] Blank line contains whitespace
+database.py:343:1: W293 [*] Blank line contains whitespace
+database.py:351:89: E501 Line too long (156 > 88)
+database.py:359:89: E501 Line too long (156 > 88)
+database.py:363:1: W293 [*] Blank line contains whitespace
+database.py:370:89: E501 Line too long (156 > 88)
+database.py:375:1: W293 [*] Blank line contains whitespace
+database.py:376:89: E501 Line too long (108 > 88)
+database.py:377:1: W293 [*] Blank line contains whitespace
+database.py:382:1: W293 [*] Blank line contains whitespace
+database.py:383:89: E501 Line too long (186 > 88)
+database.py:384:89: E501 Line too long (120 > 88)
+database.py:385:1: W293 [*] Blank line contains whitespace
+database.py:390:1: W293 [*] Blank line contains whitespace
+database.py:395:1: W293 [*] Blank line contains whitespace
+database.py:400:1: W293 [*] Blank line contains whitespace
+database.py:402:89: E501 Line too long (105 > 88)
+database.py:408:1: W293 [*] Blank line contains whitespace
+database.py:410:89: E501 Line too long (96 > 88)
+database.py:411:1: W293 [*] Blank line contains whitespace
+database.py:413:89: E501 Line too long (181 > 88)
+database.py:416:1: W293 [*] Blank line contains whitespace
+database.py:419:1: W293 [*] Blank line contains whitespace
+database.py:426:89: E501 Line too long (151 > 88)
+database.py:429:89: E501 Line too long (136 > 88)
+database.py:432:89: E501 Line too long (127 > 88)
+database.py:433:89: E501 Line too long (127 > 88)
+database.py:459:89: E501 Line too long (160 > 88)
+database.py:460:1: W293 [*] Blank line contains whitespace
+database.py:462:13: B007 Loop control variable `i` not used within loop body
+database.py:464:89: E501 Line too long (153 > 88)
+database.py:465:1: W293 [*] Blank line contains whitespace
+database.py:467:13: B007 Loop control variable `i` not used within loop body
+database.py:470:89: E501 Line too long (195 > 88)
+database.py:471:1: W293 [*] Blank line contains whitespace
+database.py:473:13: B007 Loop control variable `i` not used within loop body
+database.py:475:89: E501 Line too long (167 > 88)
+database.py:476:1: W293 [*] Blank line contains whitespace
+database.py:478:13: B007 Loop control variable `i` not used within loop body
+database.py:481:89: E501 Line too long (205 > 88)
+database.py:485:89: E501 Line too long (142 > 88)
+database.py:488:89: E501 Line too long (108 > 88)
+database.py:489:1: W293 [*] Blank line contains whitespace
+database.py:490:89: E501 Line too long (124 > 88)
+database.py:493:89: E501 Line too long (135 > 88)
+database.py:498:89: E501 Line too long (184 > 88)
+database.py:501:13: B007 Loop control variable `i` not used within loop body
+database.py:504:1: W293 [*] Blank line contains whitespace
+database.py:506:89: E501 Line too long (207 > 88)
+database.py:508:1: W293 [*] Blank line contains whitespace
+database.py:510:89: E501 Line too long (169 > 88)
+database.py:511:1: W293 [*] Blank line contains whitespace
+database.py:514:89: E501 Line too long (192 > 88)
+database.py:517:15: F541 [*] f-string without any placeholders
+database.py:517:89: E501 Line too long (129 > 88)
+database.py:529:89: E501 Line too long (112 > 88)
+database.py:530:89: E501 Line too long (101 > 88)
+database.py:545:89: E501 Line too long (112 > 88)
+database.py:546:89: E501 Line too long (101 > 88)
+database.py:556:89: E501 Line too long (93 > 88)
+database.py:561:89: E501 Line too long (112 > 88)
+database.py:562:89: E501 Line too long (101 > 88)
+database.py:576:89: E501 Line too long (96 > 88)
+database.py:596:89: E501 Line too long (117 > 88)
+database.py:622:89: E501 Line too long (104 > 88)
+database.py:635:89: E501 Line too long (157 > 88)
+database.py:669:1: W293 Blank line contains whitespace
+database.py:673:1: W293 Blank line contains whitespace
+database.py:682:51: W291 Trailing whitespace
+database.py:685:1: W293 [*] Blank line contains whitespace
+database.py:689:73: W291 [*] Trailing whitespace
+database.py:693:89: E501 Line too long (111 > 88)
+database.py:694:1: W293 [*] Blank line contains whitespace
+database.py:723:1: W293 [*] Blank line contains whitespace
+database.py:724:5: SIM102 Use a single `if` statement instead of nested `if` statements
+database.py:733:26: E701 Multiple statements on one line (colon)
+database.py:734:1: W293 [*] Blank line contains whitespace
+database.py:739:5: C901 `create_booking_with_details` is too complex (18 > 10)
+database.py:739:5: PLR0912 Too many branches (19 > 12)
+database.py:739:5: PLR0913 Too many parameters in function definition (6 > 5)
+database.py:739:5: PLR0917 Too many positional parameters (6 > 5)
+database.py:739:89: E501 Line too long (114 > 88)
+database.py:745:1: W293 [*] Blank line contains whitespace
+database.py:747:89: E501 Line too long (114 > 88)
+database.py:750:1: W293 [*] Blank line contains whitespace
+database.py:758:47: W291 Trailing whitespace
+database.py:759:32: W291 Trailing whitespace
+database.py:760:64: W291 Trailing whitespace
+database.py:763:1: W293 [*] Blank line contains whitespace
+database.py:769:1: W293 [*] Blank line contains whitespace
+database.py:773:89: E501 Line too long (110 > 88)
+database.py:776:1: W293 [*] Blank line contains whitespace
+database.py:778:1: W293 [*] Blank line contains whitespace
+database.py:780:1: W293 [*] Blank line contains whitespace
+database.py:783:89: E501 Line too long (111 > 88)
+database.py:787:1: W293 [*] Blank line contains whitespace
+database.py:793:89: E501 Line too long (109 > 88)
+database.py:796:89: E501 Line too long (131 > 88)
+database.py:797:1: W293 [*] Blank line contains whitespace
+database.py:799:89: E501 Line too long (99 > 88)
+database.py:801:74: W291 Trailing whitespace
+database.py:804:1: W293 [*] Blank line contains whitespace
+database.py:807:54: W291 Trailing whitespace
+database.py:810:1: W293 [*] Blank line contains whitespace
+database.py:815:89: E501 Line too long (119 > 88)
+database.py:816:1: W293 [*] Blank line contains whitespace
+database.py:819:46: W291 Trailing whitespace
+database.py:824:1: W293 [*] Blank line contains whitespace
+database.py:827:89: E501 Line too long (91 > 88)
+database.py:828:1: W293 [*] Blank line contains whitespace
+database.py:831:89: E501 Line too long (104 > 88)
+database.py:833:79: W291 Trailing whitespace
+database.py:836:1: W293 [*] Blank line contains whitespace
+database.py:839:59: W291 Trailing whitespace
+database.py:844:89: E501 Line too long (95 > 88)
+database.py:845:89: E501 Line too long (113 > 88)
+database.py:848:89: E501 Line too long (126 > 88)
+database.py:849:1: W293 [*] Blank line contains whitespace
+database.py:875:89: E501 Line too long (97 > 88)
+database.py:877:89: E501 Line too long (124 > 88)
+database.py:879:18: W291 Trailing whitespace
+database.py:880:48: W291 Trailing whitespace
+database.py:881:42: W291 Trailing whitespace
+database.py:882:44: W291 Trailing whitespace
+database.py:901:89: E501 Line too long (95 > 88)
+database.py:909:89: E501 Line too long (160 > 88)
+database.py:911:1: W293 [*] Blank line contains whitespace
+database.py:913:89: E501 Line too long (179 > 88)
+database.py:914:89: E501 Line too long (143 > 88)
+database.py:915:1: W293 [*] Blank line contains whitespace
+database.py:928:50: W291 Trailing whitespace
+database.py:929:24: W291 Trailing whitespace
+database.py:931:25: W291 Trailing whitespace
+database.py:941:89: E501 Line too long (96 > 88)
+database.py:943:38: W291 Trailing whitespace
+database.py:944:23: W291 Trailing whitespace
+database.py:945:51: W291 Trailing whitespace
+database.py:954:89: E501 Line too long (121 > 88)
+database.py:966:89: E501 Line too long (126 > 88)
+database.py:974:42: W291 Trailing whitespace
+database.py:975:25: W291 Trailing whitespace
+database.py:976:41: W291 Trailing whitespace
+database.py:977:25: W291 Trailing whitespace
+database.py:987:89: E501 Line too long (137 > 88)
+database.py:987:137: W291 [*] Trailing whitespace
+database.py:1002:24: W291 Trailing whitespace
+database.py:1007:89: E501 Line too long (89 > 88)
+database.py:1012:89: E501 Line too long (93 > 88)
+database.py:1015:1: W293 [*] Blank line contains whitespace
+database.py:1022:1: W293 [*] Blank line contains whitespace
+database.py:1026:1: W293 [*] Blank line contains whitespace
+database.py:1027:25: PLR2004 Magic value used in comparison, consider replacing `25` with a constant variable
+database.py:1031:27: PLR2004 Magic value used in comparison, consider replacing `15` with a constant variable
+database.py:1035:27: PLR2004 Magic value used in comparison, consider replacing `8` with a constant variable
+database.py:1039:27: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+database.py:1043:1: W293 [*] Blank line contains whitespace
+database.py:1048:5: SIM108 Use ternary operator `progress = 100 if level == "Legend" else int(booking_count / next_threshold * 100)` instead of `if`-`else`-block
+database.py:1053:1: W293 [*] Blank line contains whitespace
+database.py:1066:1: W293 [*] Blank line contains whitespace
+database.py:1071:89: E501 Line too long (106 > 88)
+database.py:1073:1: W293 [*] Blank line contains whitespace
+database.py:1075:9: F841 Local variable `gift_name` is assigned to but never used
+database.py:1076:1: W293 [*] Blank line contains whitespace
+database.py:1079:41: W291 Trailing whitespace
+database.py:1083:1: W293 [*] Blank line contains whitespace
+database.py:1086:1: W293 [*] Blank line contains whitespace
+database.py:1088:89: E501 Line too long (154 > 88)
+database.py:1090:1: W293 [*] Blank line contains whitespace
+database.py:1092:89: E501 Line too long (111 > 88)
+database.py:1094:1: W293 [*] Blank line contains whitespace
+database.py:1095:89: E501 Line too long (134 > 88)
+database.py:1113:1: W293 [*] Blank line contains whitespace
+database.py:1117:1: W293 [*] Blank line contains whitespace
+database.py:1121:85: W291 Trailing whitespace
+database.py:1137:89: E501 Line too long (99 > 88)
+database.py:1168:89: E501 Line too long (125 > 88)
+database.py:1176:47: W291 Trailing whitespace
+database.py:1188:89: E501 Line too long (89 > 88)
+database.py:1201:89: E501 Line too long (133 > 88)
+database.py:1204:1: W293 [*] Blank line contains whitespace
+database.py:1205:9: F841 Local variable `cursor` is assigned to but never used
+database.py:1209:1: W293 [*] Blank line contains whitespace
+database.py:1211:89: E501 Line too long (111 > 88)
+database.py:1212:1: W293 [*] Blank line contains whitespace
+database.py:1214:89: E501 Line too long (100 > 88)
+database.py:1215:89: E501 Line too long (130 > 88)
+database.py:1216:1: W293 [*] Blank line contains whitespace
+database.py:1238:5: C901 `create_new_event` is too complex (14 > 10)
+database.py:1238:5: PLR0912 Too many branches (14 > 12)
+database.py:1238:5: PLR0913 Too many parameters in function definition (19 > 5)
+database.py:1238:5: PLR0917 Too many positional parameters (19 > 5)
+database.py:1238:89: E501 Line too long (307 > 88)
+database.py:1243:89: E501 Line too long (257 > 88)
+database.py:1245:89: E501 Line too long (198 > 88)
+database.py:1246:1: W293 [*] Blank line contains whitespace
+database.py:1248:1: W293 [*] Blank line contains whitespace
+database.py:1251:89: E501 Line too long (98 > 88)
+database.py:1255:60: SIM118 Use `key in dict` instead of `key in dict.keys()`
+database.py:1255:89: E501 Line too long (102 > 88)
+database.py:1256:17: E722 Do not use bare `except`
+database.py:1259:56: SIM118 Use `key in dict` instead of `key in dict.keys()`
+database.py:1259:89: E501 Line too long (92 > 88)
+database.py:1260:17: E722 Do not use bare `except`
+database.py:1262:1: W293 [*] Blank line contains whitespace
+database.py:1265:89: E501 Line too long (135 > 88)
+database.py:1265:135: W291 [*] Trailing whitespace
+database.py:1267:1: W293 [*] Blank line contains whitespace
+database.py:1270:89: E501 Line too long (131 > 88)
+database.py:1270:131: W291 [*] Trailing whitespace
+database.py:1272:1: W293 [*] Blank line contains whitespace
+database.py:1273:89: E501 Line too long (124 > 88)
+database.py:1273:124: W291 [*] Trailing whitespace
+database.py:1274:89: E501 Line too long (126 > 88)
+database.py:1275:1: W293 [*] Blank line contains whitespace
+database.py:1280:89: E501 Line too long (131 > 88)
+database.py:1280:131: W291 [*] Trailing whitespace
+database.py:1281:88: W291 [*] Trailing whitespace
+database.py:1284:89: E501 Line too long (89 > 88)
+database.py:1288:89: E501 Line too long (123 > 88)
+database.py:1288:123: W291 [*] Trailing whitespace
+database.py:1289:89: E501 Line too long (119 > 88)
+database.py:1291:89: E501 Line too long (122 > 88)
+database.py:1323:89: E501 Line too long (124 > 88)
+database.py:1330:89: E501 Line too long (108 > 88)
+database.py:1335:89: E501 Line too long (183 > 88)
+database.py:1344:5: E722 Do not use bare `except`
+database.py:1355:89: E501 Line too long (95 > 88)
+database.py:1359:1: W293 [*] Blank line contains whitespace
+database.py:1360:89: E501 Line too long (94 > 88)
+database.py:1364:5: E722 Do not use bare `except`
+database.py:1386:89: E501 Line too long (120 > 88)
+database.py:1386:120: W291 [*] Trailing whitespace
+database.py:1390:5: E722 Do not use bare `except`
+database.py:1399:89: E501 Line too long (109 > 88)
+database.py:1400:89: E501 Line too long (109 > 88)
+database.py:1402:1: W293 [*] Blank line contains whitespace
+database.py:1404:1: W293 [*] Blank line contains whitespace
+database.py:1407:37: W291 Trailing whitespace
+database.py:1408:41: W291 Trailing whitespace
+database.py:1411:1: W293 [*] Blank line contains whitespace
+database.py:1414:37: W291 Trailing whitespace
+database.py:1417:1: W293 [*] Blank line contains whitespace
+database.py:1418:89: E501 Line too long (103 > 88)
+database.py:1420:42: W291 Trailing whitespace
+database.py:1423:1: W293 [*] Blank line contains whitespace
+database.py:1426:41: W291 Trailing whitespace
+database.py:1429:1: W293 [*] Blank line contains whitespace
+database.py:1430:89: E501 Line too long (90 > 88)
+database.py:1435:36: W291 Trailing whitespace
+database.py:1436:40: W291 Trailing whitespace
+database.py:1440:1: W293 [*] Blank line contains whitespace
+database.py:1447:21: W291 Trailing whitespace
+database.py:1453:89: E501 Line too long (89 > 88)
+database.py:1457:89: E501 Line too long (95 > 88)
+database.py:1470:89: E501 Line too long (98 > 88)
+database.py:1489:5: PLR0913 Too many parameters in function definition (6 > 5)
+database.py:1489:5: PLR0917 Too many positional parameters (6 > 5)
+database.py:1489:89: E501 Line too long (103 > 88)
+database.py:1494:29: W291 Trailing whitespace
+database.py:1495:89: E501 Line too long (95 > 88)
+database.py:1497:89: E501 Line too long (89 > 88)
+database.py:1513:60: W291 Trailing whitespace
+database.py:1516:1: W293 [*] Blank line contains whitespace
+database.py:1518:89: E501 Line too long (99 > 88)
+database.py:1519:1: W293 [*] Blank line contains whitespace
+database.py:1534:1: W293 [*] Blank line contains whitespace
+database.py:1537:63: W291 Trailing whitespace
+database.py:1538:49: W291 Trailing whitespace
+database.py:1541:1: W293 [*] Blank line contains whitespace
+database.py:1544:53: W291 Trailing whitespace
+database.py:1545:26: W291 Trailing whitespace
+database.py:1546:49: W291 Trailing whitespace
+database.py:1547:33: W291 Trailing whitespace
+database.py:1550:1: W293 [*] Blank line contains whitespace
+database.py:1553:71: W291 Trailing whitespace
+database.py:1554:23: W291 Trailing whitespace
+database.py:1555:48: W291 Trailing whitespace
+database.py:1556:33: W291 Trailing whitespace
+database.py:1557:36: W291 Trailing whitespace
+database.py:1560:1: W293 [*] Blank line contains whitespace
+database.py:1563:15: W291 Trailing whitespace
+database.py:1564:89: E501 Line too long (103 > 88)
+database.py:1564:103: W291 Trailing whitespace
+database.py:1565:22: W291 Trailing whitespace
+database.py:1566:54: W291 Trailing whitespace
+database.py:1567:48: W291 Trailing whitespace
+database.py:1570:1: W293 [*] Blank line contains whitespace
+database.py:1573:74: W291 Trailing whitespace
+database.py:1574:20: W291 Trailing whitespace
+database.py:1575:48: W291 Trailing whitespace
+database.py:1576:48: W291 Trailing whitespace
+database.py:1577:33: W291 Trailing whitespace
+database.py:1578:27: W291 Trailing whitespace
+database.py:1581:1: W293 [*] Blank line contains whitespace
+database.py:1585:23: W291 Trailing whitespace
+database.py:1586:48: W291 Trailing whitespace
+database.py:1587:57: W291 Trailing whitespace
+database.py:1588:33: W291 Trailing whitespace
+database.py:1591:1: W293 [*] Blank line contains whitespace
+database.py:1594:28: W291 Trailing whitespace
+database.py:1595:31: W291 Trailing whitespace
+database.py:1596:49: W291 Trailing whitespace
+database.py:1599:1: W293 [*] Blank line contains whitespace
+database.py:1603:23: W291 Trailing whitespace
+database.py:1604:48: W291 Trailing whitespace
+database.py:1607:1: W293 [*] Blank line contains whitespace
+database.py:1610:76: W291 Trailing whitespace
+database.py:1611:23: W291 Trailing whitespace
+database.py:1612:62: W291 Trailing whitespace
+database.py:1613:49: W291 Trailing whitespace
+database.py:1614:33: W291 Trailing whitespace
+database.py:1617:1: W293 [*] Blank line contains whitespace
+database.py:1621:1: W293 [*] Blank line contains whitespace
+database.py:1624:65: W291 Trailing whitespace
+database.py:1625:21: W291 Trailing whitespace
+database.py:1626:50: W291 Trailing whitespace
+database.py:1627:67: W291 Trailing whitespace
+database.py:1628:28: W291 Trailing whitespace
+database.py:1631:1: W293 [*] Blank line contains whitespace
+database.py:1634:67: W291 Trailing whitespace
+database.py:1635:21: W291 Trailing whitespace
+database.py:1636:58: W291 Trailing whitespace
+database.py:1637:33: W291 Trailing whitespace
+database.py:1638:28: W291 Trailing whitespace
+database.py:1641:1: W293 [*] Blank line contains whitespace
+database.py:1644:15: W291 Trailing whitespace
+database.py:1645:89: E501 Line too long (114 > 88)
+database.py:1645:114: W291 Trailing whitespace
+database.py:1646:23: W291 Trailing whitespace
+database.py:1647:48: W291 Trailing whitespace
+database.py:1650:1: W293 [*] Blank line contains whitespace
+database.py:1653:64: W291 Trailing whitespace
+database.py:1654:21: W291 Trailing whitespace
+database.py:1655:59: W291 Trailing whitespace
+database.py:1656:33: W291 Trailing whitespace
+database.py:1659:1: W293 [*] Blank line contains whitespace
+database.py:1663:76: W291 Trailing whitespace
+database.py:1664:23: W291 Trailing whitespace
+database.py:1665:62: W291 Trailing whitespace
+database.py:1666:49: W291 Trailing whitespace
+database.py:1667:54: W291 Trailing whitespace
+database.py:1668:33: W291 Trailing whitespace
+database.py:1669:30: W291 Trailing whitespace
+database.py:1672:1: W293 [*] Blank line contains whitespace
+database.py:1675:36: W291 Trailing whitespace
+database.py:1676:23: W291 Trailing whitespace
+database.py:1677:62: W291 Trailing whitespace
+database.py:1678:49: W291 Trailing whitespace
+database.py:1681:1: W293 [*] Blank line contains whitespace
+database.py:1690:1: W293 [*] Blank line contains whitespace
+database.py:1695:41: W291 Trailing whitespace
+database.py:1696:50: W291 Trailing whitespace
+database.py:1709:1: W293 [*] Blank line contains whitespace
+database.py:1710:89: E501 Line too long (94 > 88)
+database.py:1720:1: W293 [*] Blank line contains whitespace
+database.py:1727:60: W291 Trailing whitespace
+database.py:1730:1: W293 [*] Blank line contains whitespace
+database.py:1739:1: W293 [*] Blank line contains whitespace
+database.py:1746:1: W293 [*] Blank line contains whitespace
+database.py:1749:15: W291 Trailing whitespace
+database.py:1750:89: E501 Line too long (100 > 88)
+database.py:1751:89: E501 Line too long (94 > 88)
+database.py:1753:1: W293 [*] Blank line contains whitespace
+database.py:1756:89: E501 Line too long (105 > 88)
+database.py:1756:105: W291 Trailing whitespace
+database.py:1757:23: W291 Trailing whitespace
+database.py:1758:45: W291 Trailing whitespace
+database.py:1761:89: E501 Line too long (100 > 88)
+database.py:1762:1: W293 [*] Blank line contains whitespace
+database.py:1765:71: W291 Trailing whitespace
+database.py:1766:23: W291 Trailing whitespace
+database.py:1767:45: W291 Trailing whitespace
+database.py:1770:1: W293 [*] Blank line contains whitespace
+database.py:1773:84: W291 Trailing whitespace
+database.py:1774:25: W291 Trailing whitespace
+database.py:1777:89: E501 Line too long (96 > 88)
+database.py:1778:1: W293 [*] Blank line contains whitespace
+database.py:1781:1: W293 [*] Blank line contains whitespace
+database.py:1784:51: W291 Trailing whitespace
+database.py:1785:85: W291 Trailing whitespace
+database.py:1786:20: W291 Trailing whitespace
+database.py:1789:27: W291 Trailing whitespace
+database.py:1792:1: W293 [*] Blank line contains whitespace
+database.py:1795:42: W291 Trailing whitespace
+database.py:1796:21: W291 Trailing whitespace
+database.py:1797:61: W291 Trailing whitespace
+database.py:1800:1: W293 [*] Blank line contains whitespace
+database.py:1803:1: W293 [*] Blank line contains whitespace
+database.py:1808:89: E501 Line too long (114 > 88)
+database.py:1811:1: W293 [*] Blank line contains whitespace
+database.py:1814:40: W291 Trailing whitespace
+database.py:1815:25: W291 Trailing whitespace
+database.py:1818:1: W293 [*] Blank line contains whitespace
+database.py:1821:15: W291 Trailing whitespace
+database.py:1826:89: E501 Line too long (89 > 88)
+database.py:1831:89: E501 Line too long (94 > 88)
+database.py:1832:1: W293 [*] Blank line contains whitespace
+database.py:1835:15: W291 Trailing whitespace
+database.py:1845:1: W293 [*] Blank line contains whitespace
+database.py:1848:15: W291 Trailing whitespace
+database.py:1858:1: W293 [*] Blank line contains whitespace
+database.py:1866:1: W293 [*] Blank line contains whitespace
+database.py:1869:15: W291 Trailing whitespace
+database.py:1877:47: W291 Trailing whitespace
+database.py:1878:25: W291 Trailing whitespace
+database.py:1879:47: W291 Trailing whitespace
+database.py:1886:1: W293 [*] Blank line contains whitespace
+database.py:1891:1: W293 [*] Blank line contains whitespace
+database.py:1894:15: W291 Trailing whitespace
+database.py:1905:1: W293 [*] Blank line contains whitespace
+database.py:1908:15: W291 Trailing whitespace
+database.py:1922:1: W293 [*] Blank line contains whitespace
+database.py:1925:15: W291 Trailing whitespace
+database.py:1932:1: W293 [*] Blank line contains whitespace
+database.py:1935:40: W291 Trailing whitespace
+database.py:1936:21: W291 Trailing whitespace
+database.py:1939:1: W293 [*] Blank line contains whitespace
+database.py:1940:89: E501 Line too long (103 > 88)
+database.py:1943:80: W291 Trailing whitespace
+database.py:1950:89: E501 Line too long (96 > 88)
+database.py:1951:1: W293 [*] Blank line contains whitespace
+database.py:1953:1: W293 [*] Blank line contains whitespace
+database.py:1961:1: W293 [*] Blank line contains whitespace
+database.py:1964:15: W291 Trailing whitespace
+database.py:1968:89: E501 Line too long (98 > 88)
+database.py:1971:89: E501 Line too long (89 > 88)
+database.py:1977:1: W293 [*] Blank line contains whitespace
+database.py:1980:15: W291 Trailing whitespace
+database.py:1989:44: W291 Trailing whitespace
+database.py:1990:44: W291 Trailing whitespace
+database.py:1994:1: W293 [*] Blank line contains whitespace
+database.py:1997:15: W291 Trailing whitespace
+database.py:2010:1: W293 [*] Blank line contains whitespace
+database.py:2013:15: W291 Trailing whitespace
+database.py:2025:1: W293 [*] Blank line contains whitespace
+database.py:2028:1: W293 [*] Blank line contains whitespace
+database.py:2036:1: W293 [*] Blank line contains whitespace
+database.py:2039:15: W291 Trailing whitespace
+database.py:2053:1: W293 [*] Blank line contains whitespace
+database.py:2056:15: W291 Trailing whitespace
+database.py:2060:89: E501 Line too long (120 > 88)
+database.py:2064:89: E501 Line too long (89 > 88)
+database.py:2070:1: W293 [*] Blank line contains whitespace
+database.py:2073:15: W291 Trailing whitespace
+database.py:2090:89: E501 Line too long (94 > 88)
+database.py:2094:15: W291 Trailing whitespace
+database.py:2108:39: W291 Trailing whitespace
+database.py:2112:89: E501 Line too long (95 > 88)
+database.py:2113:1: W293 [*] Blank line contains whitespace
+database.py:2123:1: W293 [*] Blank line contains whitespace
+database.py:2130:38: W291 Trailing whitespace
+database.py:2131:28: W291 Trailing whitespace
+database.py:2140:89: E501 Line too long (116 > 88)
+database.py:2140:116: W291 Trailing whitespace
+database.py:2149:5: PLR0912 Too many branches (13 > 12)
+database.py:2159:1: W293 [*] Blank line contains whitespace
+database.py:2163:1: W293 [*] Blank line contains whitespace
+database.py:2166:1: W293 [*] Blank line contains whitespace
+database.py:2170:1: W293 [*] Blank line contains whitespace
+database.py:2171:89: E501 Line too long (125 > 88)
+database.py:2173:89: E501 Line too long (161 > 88)
+database.py:2177:1: W293 [*] Blank line contains whitespace
+database.py:2178:89: E501 Line too long (129 > 88)
+database.py:2180:89: E501 Line too long (144 > 88)
+database.py:2184:1: W293 [*] Blank line contains whitespace
+database.py:2187:9: PLC0415 `import` should be at the top-level of a file
+database.py:2190:1: W293 [*] Blank line contains whitespace
+database.py:2194:1: W293 [*] Blank line contains whitespace
+database.py:2197:13: SIM108 Use ternary operator `r_label = row_labels[r] if r < 26 else 'Z' + str(r)` instead of `if`-`else`-block
+database.py:2197:20: PLR2004 Magic value used in comparison, consider replacing `26` with a constant variable
+database.py:2201:1: W293 [*] Blank line contains whitespace
+database.py:2203:20: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+database.py:2209:1: W293 [*] Blank line contains whitespace
+database.py:2213:1: W293 [*] Blank line contains whitespace
+database.py:2215:89: E501 Line too long (118 > 88)
+database.py:2216:1: W293 [*] Blank line contains whitespace
+database.py:2218:89: E501 Line too long (111 > 88)
+database.py:2219:89: E501 Line too long (111 > 88)
+database.py:2220:1: W293 [*] Blank line contains whitespace
+database.py:2231:41: W291 Trailing whitespace
+database.py:2237:1: W293 [*] Blank line contains whitespace
+database.py:2240:45: W291 Trailing whitespace
+database.py:2241:61: W291 Trailing whitespace
+database.py:2244:1: W293 [*] Blank line contains whitespace
+database.py:2246:24: W291 [*] Trailing whitespace
+database.py:2251:56: W291 Trailing whitespace
+database.py:2262:89: E501 Line too long (92 > 88)
+database.py:2265:1: W293 [*] Blank line contains whitespace
+database.py:2267:89: E501 Line too long (99 > 88)
+database.py:2287:89: E501 Line too long (126 > 88)
+database.py:2293:89: E501 Line too long (123 > 88)
+database.py:2299:89: E501 Line too long (132 > 88)
+database.py:2305:5: PLR0913 Too many parameters in function definition (7 > 5)
+database.py:2305:5: PLR0917 Too many positional parameters (7 > 5)
+database.py:2305:89: E501 Line too long (114 > 88)
+database.py:2311:1: W293 [*] Blank line contains whitespace
+database.py:2315:1: W293 [*] Blank line contains whitespace
+database.py:2319:1: W293 [*] Blank line contains whitespace
+database.py:2323:1: W293 [*] Blank line contains whitespace
+database.py:2326:1: W293 [*] Blank line contains whitespace
+database.py:2339:89: E501 Line too long (213 > 88)
+database.py:2348:89: E501 Line too long (131 > 88)
+database.py:2351:1: W293 [*] Blank line contains whitespace
+database.py:2352:89: E501 Line too long (121 > 88)
+database.py:2377:89: E501 Line too long (104 > 88)
+database.py:2393:89: E501 Line too long (111 > 88)
+database.py:2396:89: E501 Line too long (100 > 88)
+database.py:2401:5: PLR0913 Too many parameters in function definition (6 > 5)
+database.py:2401:5: PLR0917 Too many positional parameters (6 > 5)
+database.py:2401:89: E501 Line too long (105 > 88)
+database.py:2405:89: E501 Line too long (113 > 88)
+database.py:2420:89: E501 Line too long (102 > 88)
+database.py:2424:5: PLR0913 Too many parameters in function definition (6 > 5)
+database.py:2424:5: PLR0917 Too many positional parameters (6 > 5)
+database.py:2424:89: E501 Line too long (105 > 88)
+database.py:2428:37: W291 Trailing whitespace
+database.py:2432:1: W293 [*] Blank line contains whitespace
+database.py:2436:1: W293 [*] Blank line contains whitespace
+database.py:2439:1: W293 [*] Blank line contains whitespace
+database.py:2455:11: W291 Trailing whitespace
+database.py:2460:89: E501 Line too long (100 > 88)
+database.py:2480:11: W291 Trailing whitespace
+database.py:2482:89: E501 Line too long (122 > 88)
+database.py:2501:11: W291 Trailing whitespace
+database.py:2517:1: W293 [*] Blank line contains whitespace
+database.py:2521:1: W293 [*] Blank line contains whitespace
+database.py:2523:49: W291 Trailing whitespace
+database.py:2530:1: W293 [*] Blank line contains whitespace
+database.py:2540:11: W291 Trailing whitespace
+database.py:2555:66: W291 Trailing whitespace
+database.py:2556:14: W291 Trailing whitespace
+database.py:2574:1: W293 [*] Blank line contains whitespace
+database.py:2576:46: W291 Trailing whitespace
+database.py:2582:1: W293 [*] Blank line contains whitespace
+database.py:2585:1: W293 [*] Blank line contains whitespace
+database.py:2588:1: W293 [*] Blank line contains whitespace
+database.py:2593:1: W293 [*] Blank line contains whitespace
+database.py:2594:24: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+database.py:2596:1: W293 [*] Blank line contains whitespace
+database.py:2597:89: E501 Line too long (98 > 88)
+database.py:2597:98: W291 [*] Trailing whitespace
+database.py:2626:89: E501 Line too long (112 > 88)
+database.py:2627:19: E701 Multiple statements on one line (colon)
+database.py:2628:1: W293 [*] Blank line contains whitespace
+database.py:2629:89: E501 Line too long (103 > 88)
+database.py:2630:1: W293 [*] Blank line contains whitespace
+database.py:2633:89: E501 Line too long (141 > 88)
+database.py:2635:72: W291 [*] Trailing whitespace
+database.py:2637:1: W293 [*] Blank line contains whitespace
+database.py:2651:1: W293 Blank line contains whitespace
+database.py:2657:1: W293 Blank line contains whitespace
+database.py:2669:1: W293 [*] Blank line contains whitespace
+database.py:2672:1: W293 [*] Blank line contains whitespace
+database.py:2678:1: W293 [*] Blank line contains whitespace
+database.py:2681:1: W293 [*] Blank line contains whitespace
+database.py:2686:1: W293 [*] Blank line contains whitespace
+database.py:2690:1: W293 [*] Blank line contains whitespace
+database.py:2693:1: W293 [*] Blank line contains whitespace
+database.py:2696:1: W293 [*] Blank line contains whitespace
+database.py:2699:1: W293 [*] Blank line contains whitespace
+database.py:2704:1: W293 [*] Blank line contains whitespace
+database.py:2706:1: W293 [*] Blank line contains whitespace
+database.py:2721:1: W293 [*] Blank line contains whitespace
+database.py:2724:89: E501 Line too long (108 > 88)
+database.py:2726:1: W293 [*] Blank line contains whitespace
+database.py:2731:89: E501 Line too long (97 > 88)
+database.py:2732:1: W293 [*] Blank line contains whitespace
+database.py:2734:89: E501 Line too long (108 > 88)
+database.py:2735:1: W293 [*] Blank line contains whitespace
+database.py:2737:89: E501 Line too long (109 > 88)
+database.py:2738:1: W293 [*] Blank line contains whitespace
+database.py:2740:89: E501 Line too long (105 > 88)
+database.py:2741:1: W293 [*] Blank line contains whitespace
+database.py:2748:1: W293 [*] Blank line contains whitespace
+database.py:2756:1: W293 [*] Blank line contains whitespace
+database.py:2759:1: W293 [*] Blank line contains whitespace
+database.py:2762:1: W293 [*] Blank line contains whitespace
+database.py:2765:1: W293 [*] Blank line contains whitespace
+database.py:2777:89: E501 Line too long (158 > 88)
+Found 1009 errors.
+[*] 465 fixable with `--fix` (184 unsafe fixes available with `--fix --unsafe-fixes`).
