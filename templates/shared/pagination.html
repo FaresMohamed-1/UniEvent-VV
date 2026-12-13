@@ -1,0 +1,129 @@
+{# Reusable Pagination Component #}
+{# Usage: {% from 'shared/pagination.html' import render_pagination %}
+{{ render_pagination(pagination, 'index', q=query, c=category) }} #}
+
+{% macro render_pagination(pagination, endpoint, q='', c='') %}
+{% if pagination.pages > 1 %}
+<nav aria-label="Page navigation" class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <small class="text-muted">
+            {% set end_item = pagination.page * pagination.per_page %}
+            {% if end_item > pagination.total %}{% set end_item = pagination.total %}{% endif %}
+            Showing {{ ((pagination.page - 1) * pagination.per_page) + 1 }} - {{ end_item }} of {{ pagination.total }}
+            results
+        </small>
+    </div>
+
+    <ul class="pagination justify-content-center flex-wrap">
+        {# Previous Button #}
+        <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+            {% if pagination.has_prev %}
+            <a class="page-link" href="{{ url_for(endpoint, page=pagination.page - 1, q=q, c=c) }}"
+                aria-label="Previous">
+                <span aria-hidden="true">&laquo; Previous</span>
+            </a>
+            {% else %}
+            <span class="page-link" aria-label="Previous">
+                <span aria-hidden="true">&laquo; Previous</span>
+            </span>
+            {% endif %}
+        </li>
+
+        {# Page Numbers #}
+        {% set start_page = [1, pagination.page - 2]|max %}
+        {% set end_page = [pagination.pages, pagination.page + 2]|min %}
+
+        {# First Page #}
+        {% if start_page > 1 %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for(endpoint, page=1, q=q, c=c) }}">1</a>
+        </li>
+        {% if start_page > 2 %}
+        <li class="page-item disabled"><span class="page-link">...</span></li>
+        {% endif %}
+        {% endif %}
+
+        {# Page Range #}
+        {% for p in range(start_page, end_page + 1) %}
+        <li class="page-item {% if p == pagination.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for(endpoint, page=p, q=q, c=c) }}">{{ p }}</a>
+        </li>
+        {% endfor %}
+
+        {# Last Page #}
+        {% if end_page < pagination.pages %} {% if end_page < pagination.pages - 1 %} <li class="page-item disabled">
+            <span class="page-link">...</span></li>
+            {% endif %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for(endpoint, page=pagination.pages, q=q, c=c) }}">{{ pagination.pages
+                    }}</a>
+            </li>
+            {% endif %}
+
+            {# Next Button #}
+            <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+                {% if pagination.has_next %}
+                <a class="page-link" href="{{ url_for(endpoint, page=pagination.page + 1, q=q, c=c) }}"
+                    aria-label="Next">
+                    <span aria-hidden="true">Next &raquo;</span>
+                </a>
+                {% else %}
+                <span class="page-link" aria-label="Next">
+                    <span aria-hidden="true">Next &raquo;</span>
+                </span>
+                {% endif %}
+            </li>
+    </ul>
+</nav>
+
+<style>
+    .pagination {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        gap: 0.25rem;
+    }
+
+    .pagination .page-item {
+        display: inline-block;
+    }
+
+    .pagination .page-link {
+        color: var(--primary-color, #6366f1);
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+        min-width: 40px;
+        text-align: center;
+    }
+
+    .pagination .page-link:hover:not(.disabled) {
+        background-color: var(--primary-color, #6366f1);
+        color: white;
+        border-color: var(--primary-color, #6366f1);
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: var(--primary-color, #6366f1);
+        border-color: var(--primary-color, #6366f1);
+        color: white;
+        font-weight: 600;
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #6c757d;
+        pointer-events: none;
+        cursor: not-allowed;
+        background-color: #fff;
+        border-color: #dee2e6;
+        opacity: 0.6;
+    }
+</style>
+{% endif %}
+{% endmacro %}

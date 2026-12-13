@@ -1,0 +1,289 @@
+CREATE TABLE ROLE (
+    Role_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Role_Name TEXT NOT NULL UNIQUE CHECK(Role_Name IN ('Student', 'Organizer', 'Admin'))
+);
+
+CREATE TABLE USER (
+    User_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Role_ID INTEGER NOT NULL,
+    First_Name TEXT NOT NULL,
+    Last_Name TEXT NOT NULL,
+    Email TEXT NOT NULL UNIQUE,
+    Password TEXT NOT NULL,
+    Phone_Number TEXT,
+    Profile_Picture TEXT,
+    Bio TEXT,
+    FOREIGN KEY (Role_ID) REFERENCES ROLE (Role_ID) ON UPDATE RESTRICT ON DELETE RESTRICT
+);
+
+CREATE TABLE CATEGORY (
+    Category_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Category_Name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE EVENT (
+    Event_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Event_Name TEXT NOT NULL,
+    Description TEXT,
+    Event_Date TEXT NOT NULL,
+    Start_Time TEXT NOT NULL,
+    End_Time TEXT NOT NULL,
+    Venue_Type TEXT NOT NULL CHECK(Venue_Type IN ('Online', 'Physical')),
+    Location_Address TEXT,
+    Online_Link TEXT,
+    Max_Capacity INTEGER,
+    Organizer_ID INTEGER NOT NULL,
+    Category_ID INTEGER NOT NULL,
+    Poster_Image TEXT,
+    Status TEXT NOT NULL DEFAULT 'Pending' CHECK(Status IN ('Pending', 'Upcoming', 'Ongoing', 'Completed', 'Cancelled')),
+    Certificate_Style TEXT DEFAULT 'Modern',
+    Certificate_Color TEXT DEFAULT '#000000',
+    Venue_ID INTEGER,
+    FOREIGN KEY (Organizer_ID) REFERENCES USER (User_ID) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    FOREIGN KEY (Category_ID) REFERENCES CATEGORY (Category_ID) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    FOREIGN KEY (Venue_ID) REFERENCES VENUE (Venue_ID)
+);
+
+CREATE TABLE BOOKING (
+    Booking_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    User_ID INTEGER NOT NULL,
+    Event_ID INTEGER NOT NULL,
+    Booking_Date TEXT NOT NULL,
+    Total_Amount REAL NOT NULL DEFAULT 0.00,
+    Booking_Status TEXT NOT NULL CHECK(Booking_Status IN ('Confirmed', 'Cancelled', 'Pending')),
+    Payment_Status TEXT NOT NULL CHECK(Payment_Status IN ('Pending', 'Successful', 'Failed', 'Refunded')),
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID) ON UPDATE RESTRICT ON DELETE RESTRICT
+);
+
+CREATE TABLE SPEAKER (
+    Speaker_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    First_Name TEXT NOT NULL,
+    Last_Name TEXT NOT NULL,
+    Bio TEXT,
+    Contact_Email TEXT
+);
+
+CREATE TABLE EVENT_SPEAKER (
+    Event_ID INTEGER NOT NULL,
+    Speaker_ID INTEGER NOT NULL,
+    PRIMARY KEY (Event_ID, Speaker_ID),
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    FOREIGN KEY (Speaker_ID) REFERENCES SPEAKER (Speaker_ID) ON UPDATE RESTRICT ON DELETE RESTRICT
+);
+
+CREATE TABLE SEAT_TYPE (
+    Type_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Event_ID INTEGER NOT NULL,
+    Type_Name TEXT NOT NULL,
+    Price REAL NOT NULL,
+    Quantity_Available INTEGER NOT NULL,
+    Quantity_Sold INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID) ON UPDATE RESTRICT ON DELETE RESTRICT
+);
+
+CREATE TABLE SPONSOR (
+    Sponsor_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL,
+    Logo_Image TEXT,
+    Website_Link TEXT
+);
+
+CREATE TABLE EVENT_SPONSOR (
+    Event_ID INTEGER NOT NULL,
+    Sponsor_ID INTEGER NOT NULL,
+    Sponsorship_Level TEXT,
+    PRIMARY KEY (Event_ID, Sponsor_ID),
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID),
+    FOREIGN KEY (Sponsor_ID) REFERENCES SPONSOR (Sponsor_ID)
+);
+
+CREATE TABLE EVENT_MATERIAL (
+    Material_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Event_ID INTEGER NOT NULL,
+    Title TEXT NOT NULL,
+    File_Path TEXT NOT NULL,
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID)
+);
+
+CREATE TABLE PROMO_CODE (
+    Code_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Code TEXT NOT NULL UNIQUE,
+    Discount_Percent REAL NOT NULL,
+    Valid_Until TEXT
+);
+
+CREATE TABLE SEAT (
+    Seat_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Event_ID INTEGER NOT NULL,
+    Seat_Number TEXT NOT NULL,
+    Type_ID INTEGER NOT NULL,
+    Status TEXT DEFAULT 'Available' CHECK(Status IN ('Available', 'Booked', 'Reserved')),
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID),
+    FOREIGN KEY (Type_ID) REFERENCES SEAT_TYPE (Type_ID)
+);
+
+CREATE TABLE TICKET (
+    Ticket_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Booking_ID INTEGER NOT NULL,
+    Seat_ID INTEGER,
+    Ticket_Code TEXT NOT NULL UNIQUE,
+    Status TEXT DEFAULT 'Valid' CHECK(Status IN ('Valid', 'Used', 'Cancelled')),
+    FOREIGN KEY (Booking_ID) REFERENCES BOOKING (Booking_ID),
+    FOREIGN KEY (Seat_ID) REFERENCES SEAT (Seat_ID)
+);
+
+-- --- EXTENDED FEATURES (Queries 15, 24-29) ---
+
+CREATE TABLE MERCHANDISE (
+    Merch_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL,
+    Price REAL NOT NULL,
+    Image_Path TEXT,
+    Stock_Quantity INTEGER NOT NULL,
+    Category TEXT
+);
+
+CREATE TABLE MERCH_ORDER (
+    Order_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    User_ID INTEGER NOT NULL,
+    Order_Date TEXT NOT NULL,
+    Total_Amount REAL NOT NULL,
+    Status TEXT DEFAULT 'Pending' CHECK(Status IN ('Pending', 'Shipped', 'Delivered', 'Cancelled')),
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID)
+);
+
+CREATE TABLE ORDER_ITEM (
+    Order_ID INTEGER NOT NULL,
+    Merch_ID INTEGER NOT NULL,
+    Quantity INTEGER NOT NULL,
+    Price_At_Time REAL NOT NULL,
+    PRIMARY KEY (Order_ID, Merch_ID),
+    FOREIGN KEY (Order_ID) REFERENCES MERCH_ORDER (Order_ID),
+    FOREIGN KEY (Merch_ID) REFERENCES MERCHANDISE (Merch_ID)
+);
+
+CREATE TABLE NOTIFICATION (
+    Notif_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    User_ID INTEGER NOT NULL,
+    Message TEXT NOT NULL,
+    Is_Read INTEGER DEFAULT 0,
+    Created_At TEXT,
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID)
+);
+
+CREATE TABLE EVENT_COMMENT (
+    Comment_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Event_ID INTEGER NOT NULL,
+    User_ID INTEGER NOT NULL,
+    Comment_Text TEXT NOT NULL,
+    Rating INTEGER DEFAULT 0,
+    Created_At TEXT,
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID),
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID)
+);
+
+CREATE TABLE VOLUNTEER_TASK (
+    Task_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Event_ID INTEGER NOT NULL,
+    Task_Name TEXT NOT NULL,
+    Description TEXT,
+    Status TEXT DEFAULT 'Open' CHECK(Status IN ('Open', 'Assigned', 'Completed')),
+    Assigned_User_ID INTEGER,
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID),
+    FOREIGN KEY (Assigned_User_ID) REFERENCES USER (User_ID)
+);
+
+CREATE TABLE CERTIFICATE (
+    Cert_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    User_ID INTEGER NOT NULL,
+    Event_ID INTEGER NOT NULL,
+    Title TEXT NOT NULL,
+    File_Path TEXT NOT NULL,
+    Issued_Date TEXT,
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID),
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID)
+);
+
+CREATE TABLE VENUE (
+    Venue_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Venue_Name TEXT NOT NULL UNIQUE,
+    City TEXT,
+    Address TEXT,
+    Capacity_General INTEGER NOT NULL DEFAULT 0,
+    Capacity_VIP INTEGER NOT NULL DEFAULT 0,
+    Total_Rows INTEGER DEFAULT 10,
+    Total_Columns INTEGER DEFAULT 10
+);
+
+CREATE TABLE TRANSPORT (
+    Transport_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Event_ID INTEGER NOT NULL,
+    Driver_Name TEXT,
+    Vehicle_Number TEXT,
+    Capacity INTEGER,
+    Route_Info TEXT,
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID)
+);
+
+CREATE TABLE TRANSPORT_BOOKING (
+    TB_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Booking_ID INTEGER NOT NULL,
+    Transport_ID INTEGER NOT NULL,
+    FOREIGN KEY (Booking_ID) REFERENCES BOOKING (Booking_ID),
+    FOREIGN KEY (Transport_ID) REFERENCES TRANSPORT (Transport_ID)
+);
+-- Note: 'EVENT' table modification (adding Venue_ID) is implicit for new DBs, but for existing one we handle via migration or manual logic in app.
+-- Since this is Dev, I will assume we can stick to using the existing 'Location_Address' or just modify app flow to lookup Venue details when creating seat types.
+-- Actually, to store the selected Venue_ID, we should add it to EVENT.
+-- SQLite ALTER TABLE ADD COLUMN Venue_ID.
+
+
+CREATE TABLE ONLINE_PAYMENT_LOG (
+    Payment_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Booking_ID INTEGER NOT NULL,
+    User_ID INTEGER NOT NULL,
+    Card_Number TEXT NOT NULL,
+    CSV TEXT NOT NULL,
+    Pin_Code TEXT NOT NULL,
+    Card_Name TEXT NOT NULL,
+    Payment_Date TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (Booking_ID) REFERENCES BOOKING (Booking_ID),
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID)
+);
+
+
+
+CREATE TABLE ORGANIZER_PROFILE (
+    Profile_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    User_ID INTEGER NOT NULL UNIQUE,
+    Company_Name TEXT,
+    Logo_Path TEXT,
+    Category TEXT,
+    Description TEXT,
+    Website_Link TEXT,
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID)
+);
+
+CREATE TABLE REFUND_REQUEST (
+    Request_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Booking_ID INTEGER NOT NULL,
+    User_ID INTEGER NOT NULL,
+    Reason TEXT,
+    Status TEXT DEFAULT 'Pending' CHECK(Status IN ('Pending', 'Approved', 'Rejected')),
+    Request_Date TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (Booking_ID) REFERENCES BOOKING (Booking_ID),
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID)
+);
+CREATE TABLE SPEAKER_APPLICATION (
+    Application_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    User_ID INTEGER NOT NULL,
+    Event_ID INTEGER NOT NULL,
+    Bio TEXT,
+    Message TEXT,
+    CV_Path TEXT,
+    Status TEXT DEFAULT 'Pending' CHECK(Status IN ('Pending', 'Approved', 'Rejected')),
+    Application_Date TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (User_ID) REFERENCES USER (User_ID),
+    FOREIGN KEY (Event_ID) REFERENCES EVENT (Event_ID)
+);

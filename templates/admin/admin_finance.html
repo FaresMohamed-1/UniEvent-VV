@@ -1,0 +1,173 @@
+{% extends 'shared/base.html' %}
+{% macro render_multi_pagination(pagination, endpoint, page_arg) %}
+{% if pagination.pages > 1 %}
+<div class="pagination" style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem;">
+    {% if pagination.has_prev %}
+    <a href="{{ url_for(endpoint, **dict(request.args, **{page_arg: pagination.page - 1})) }}"
+        class="btn btn-outline">&laquo; Prev</a>
+    {% else %}
+    <span class="btn btn-outline disabled" style="opacity: 0.5; cursor: default;">&laquo; Prev</span>
+    {% endif %}
+
+    <span style="display: flex; align-items: center; padding: 0 0.5rem;">
+        Page {{ pagination.page }} of {{ pagination.pages }}
+    </span>
+
+    {% if pagination.has_next %}
+    <a href="{{ url_for(endpoint, **dict(request.args, **{page_arg: pagination.page + 1})) }}"
+        class="btn btn-outline">Next &raquo;</a>
+    {% else %}
+    <span class="btn btn-outline disabled" style="opacity: 0.5; cursor: default;">Next &raquo;</span>
+    {% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+{% from 'shared/pagination.html' import render_pagination %}
+
+{% block title %}Financial Management{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">Financial Management</h1>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<!-- KPI Cards -->
+<div class="grid mb-4">
+    <div class="card" style="text-align: center;">
+        <div style="font-size: 2rem; font-weight: 700; color: var(--success-color);">${{
+            "%.2f"|format(finance.net_revenue) }}</div>
+        <small class="text-muted">Net Revenue</small>
+    </div>
+    <div class="card" style="text-align: center;">
+        <div style="font-size: 2rem; font-weight: 700; color: var(--text-color);">${{ "%.2f"|format(finance.est_tax) }}
+        </div>
+        <small class="text-muted">Est. Tax Liability (15%)</small>
+    </div>
+</div>
+
+<div class="grid" style="grid-template-columns: 2fr 1fr; gap: 1rem;">
+    <!-- Recent Transactions -->
+    <div class="card">
+        <h3><i class="fas fa-receipt"></i> Recent Transactions</h3>
+        <table class="table" style="width: 100%; margin-top: 1rem;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in finance.recent_transactions.rows %}
+                <tr style="border-bottom: 1px solid var(--glass-border);">
+                    <td style="padding: 1rem;">#{{ t.Booking_ID }}</td>
+                    <td style="padding: 1rem;">{{ t.First_Name }} {{ t.Last_Name }}</td>
+                    <td style="padding: 1rem; font-weight: bold;">${{ "%.2f"|format(t.Total_Amount) }}</td>
+                    <td style="padding: 1rem;">
+                        <span class="status-badge status-{{ t.Payment_Status|lower }}">{{ t.Payment_Status }}</span>
+                    </td>
+                    <td style="padding: 1rem;">{{ t.Booking_Date }}</td>
+                    <td style="padding: 1rem;">
+                        <a href="{{ url_for('view_invoice', booking_id=t.Booking_ID) }}" class="btn btn-outline"
+                            style="padding: 2px 6px; font-size: 0.7rem;">Invoice</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {{ render_multi_pagination(finance.recent_transactions, 'admin_finance', 'page_trans') }}
+    </div>
+
+    <!-- Refund Reasons -->
+    <div class="card">
+        <h3><i class="fas fa-undo"></i> Refund Reasons</h3>
+        <ul style="margin-top: 1rem;">
+            {% for reason in finance.refund_reasons %}
+            <li
+                style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                <span>{{ reason.Refund_Reason }}</span>
+                <strong>{{ reason.Count }}</strong>
+            </li>
+            {% else %}
+            <li class="text-muted">No refund reasons logged.</li>
+            {% endfor %}
+        </ul>
+
+        <h4 style="margin-top: 1.5rem; color: var(--error-color);">High Value Refunds</h4>
+        <ul style="margin-top: 0.5rem;">
+            {% for href in finance.high_refunds %}
+            <li>
+                <strong>${{ href.Total_Amount }}</strong> - {{ href.Email }}
+                <span style="font-size: 0.8rem; color: var(--text-muted);">({{ href.Booking_Status }})</span>
+            </li>
+            {% else %}
+            <li class="text-muted">No high-value refunds.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<div class="grid mt-4">
+    <!-- User LTV -->
+    <div class="card">
+        <h3><i class="fas fa-users"></i> Top Customers (LTV)</h3>
+        <table class="table" style="width: 100%; margin-top: 1rem;">
+            <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Total Spent</th>
+            </tr>
+            {% for user in finance.user_ltv %}
+            <tr>
+                <td>{{ user.First_Name }} {{ user.Last_Name }}</td>
+                <td>{{ user.Email }}</td>
+                <td><strong>${{ "%.2f"|format(user.LTV) }}</strong></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- Inventory Valuation -->
+    <div class="card">
+        <h3><i class="fas fa-box"></i> Inventory Value</h3>
+        <table class="table" style="width: 100%; margin-top: 1rem;">
+            <tr>
+                <th>Item</th>
+                <th>Stock</th>
+                <th>Value</th>
+            </tr>
+            {% for item in finance.inventory_valuation.rows %}
+            <tr>
+                <td>{{ item.Name }}</td>
+                <td>{{ item.Stock_Quantity }}</td>
+                <td>${{ "%.2f"|format(item.Total_Value) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {{ render_multi_pagination(finance.inventory_valuation, 'admin_finance', 'page_inv') }}
+    </div>
+</div>
+
+<div class="mt-4">
+    <!-- Zero Feedback -->
+    <div class="card">
+        <h3><i class="fas fa-comment-slash"></i> Zero Feedback Events</h3>
+        <p class="text-muted">Completed events with 0 comments (Quality Assurance)</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+            {% for evt in finance.zero_feedback %}
+            <span
+                style="padding: 0.5rem 1rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px;">
+                {{ evt.Event_Name }} ({{ evt.Event_Date }})
+            </span>
+            {% else %}
+            <p>All completed events have feedback.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

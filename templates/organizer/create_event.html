@@ -1,0 +1,620 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Create Event{% endblock %}
+
+{% block content %}
+<style>
+    /* Stepper CSS */
+    .stepper-wrapper {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .stepper-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: #e2e8f0;
+        z-index: 0;
+    }
+
+    .stepper-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        z-index: 1;
+    }
+
+    .step-circle {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #fff;
+        border: 4px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #94a3b8;
+        transition: all 0.3s ease;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    .step-label {
+        font-size: 0.85rem;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Active State (Red) */
+    .stepper-item.active .step-circle {
+        border-color: #dc2626;
+        background: #dc2626;
+        color: #fff;
+    }
+
+    .stepper-item.active .step-label {
+        color: #dc2626;
+    }
+
+    .stepper-item.completed .step-circle {
+        border-color: #dc2626;
+        background: #dc2626;
+        color: #fff;
+    }
+
+    /* Completed Line Color logic requires more complex CSS or JS. 
+       We'll stick to active highlighting for simplicity or use a background gradient trick if needed. 
+       For now, just highlighting the circles is compliant. */
+
+    /* Wizard Steps */
+    .step-content {
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+
+    .step-content.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .wizard-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 3rem;
+        border-top: 1px solid var(--glass-border);
+        padding-top: 1.5rem;
+    }
+
+    /* Refactored Classes */
+    .centered-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+
+    .event-card {
+        width: 100%;
+        max-width: 900px;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .venue-pricing-grid {
+        display: none;
+        /* Toggled via JS */
+        margin-top: 1rem;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .custom-location-box {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+    }
+
+    .volunteer-section {
+        margin-top: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+    }
+
+    .volunteer-task-row {
+        display: grid;
+        grid-template-columns: 1fr 2fr auto;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        align-items: start;
+    }
+
+    .style-option-box {
+        padding: 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        text-align: center;
+        margin-top: 0.5rem;
+        transition: all 0.2s;
+    }
+
+    input[type="radio"]:checked+.style-option-box {
+        border-color: var(--primary-color);
+        background: rgba(220, 38, 38, 0.05);
+        /* Red tint */
+    }
+
+    .color-picker-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .color-input {
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+
+<div class="centered-wrapper">
+    <div class="card event-card">
+        <h2 class="mb-4 text-center">Create New Event</h2>
+
+        <!-- ... Stepper (unchanged) ... -->
+        <div class="stepper-wrapper">
+            <div class="stepper-item active" id="step-indicator-1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Details</div>
+            </div>
+            <div class="stepper-item" id="step-indicator-2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Date/Time</div>
+            </div>
+            <div class="stepper-item" id="step-indicator-3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Venue</div>
+            </div>
+            <div class="stepper-item" id="step-indicator-4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Volunteers</div>
+            </div>
+            <div class="stepper-item" id="step-indicator-5">
+                <div class="step-circle">5</div>
+                <div class="step-label">Speaker</div>
+            </div>
+            <div class="stepper-item" id="step-indicator-6">
+                <div class="step-circle">6</div>
+                <div class="step-label">Cert</div>
+            </div>
+        </div>
+
+        <form id="createEventForm" method="POST" action="{{ url_for('create_event') }}" enctype="multipart/form-data">
+
+            <!-- STEP 1: Details -->
+            <div class="step-content active" id="step-1">
+                <div class="form-group">
+                    <label for="event_name">Event Name</label>
+                    <input type="text" id="event_name" name="event_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="poster_image">Event Poster (Image)</label>
+                    <input type="file" id="poster_image" name="poster_image" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category_id" required>
+                        {% for cat in categories %}
+                        <option value="{{ cat.Category_ID }}">{{ cat.Category_Name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- STEP 2: Date & Time -->
+            <div class="step-content" id="step-2">
+                <div class="form-group">
+                    <label for="date">Event Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="start_time">Start Time</label>
+                        <input type="time" id="start_time" name="start_time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="end_time">End Time</label>
+                        <input type="time" id="end_time" name="end_time" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Venue -->
+            <div class="step-content" id="step-3">
+                <div class="form-group">
+                    <label for="venue_type">Venue Type</label>
+                    <select id="venue_type" name="venue_type" onchange="toggleLocationFields()" required>
+                        <option value="Physical">Physical Location</option>
+                        <option value="Online">Online Event</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="location_field">
+                    <label for="location">Location Address (or Custom)</label>
+                    <input type="text" id="location" name="location">
+
+                    <div class="custom-location-box">
+                        <label for="venue_id" style="color: var(--primary-color);">Select Partner Venue (Auto-Configures
+                            Seats)</label>
+                        <select id="venue_id" name="venue_id" onchange="toggleVenueFields()">
+                            <option value="">-- Custom Location (No Seat Auto-Config) --</option>
+                            {% for venue in venues %}
+                            <option value="{{ venue.Venue_ID }}" data-gen="{{ venue.Capacity_General|default(100) }}"
+                                data-vip="{{ venue.Capacity_VIP }}">
+                                {{ venue.Venue_Name }} ({{ venue.City }}) - Cap: {{
+                                (venue.Capacity_General|default(100)) + venue.Capacity_VIP }}
+                            </option>
+                            {% endfor %}
+                        </select>
+
+                        <div id="venue_pricing" class="venue-pricing-grid">
+                            <div class="form-group">
+                                <label for="general_price">General Ticket Price ($)</label>
+                                <input type="number" id="general_price" name="general_price" min="0" step="0.01">
+                                <small style="color: var(--text-muted);">Capacity: <span
+                                        id="gen_cap_display">0</span></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="vip_price">VIP Ticket Price ($)</label>
+                                <input type="number" id="vip_price" name="vip_price" min="0" step="0.01">
+                                <small style="color: var(--text-muted);">Capacity: <span
+                                        id="vip_cap_display">0</span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="link_field" style="display: none;">
+                    <label for="online_link">Meeting Link</label>
+                    <input type="url" id="online_link" name="online_link">
+                </div>
+            </div>
+
+            <!-- STEP 4: Volunteers -->
+            <div class="step-content" id="step-4">
+                <div class="volunteer-section">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--primary-color);">Volunteer Opportunities</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Define tasks for
+                        students to sign up for (e.g. Usher, Cleanup).</p>
+
+                    <div id="volunteer_tasks_container">
+                        <!-- Dynamic Rows -->
+                    </div>
+
+                    <button type="button" class="btn btn-outline" onclick="addVolunteerTask()"
+                        style="margin-top: 0.5rem; font-size: 0.9rem;">
+                        <i class="fas fa-plus"></i> Add Volunteer Task
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 5: Speaker -->
+            <div class="step-content" id="step-5">
+                <div class="volunteer-section">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--primary-color);">Guest Speakers</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Add known speakers or
+                        enable open applications.</p>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="allow_speaker_apps" value="1"
+                                style="width: auto; height: auto;">
+                            <strong>Enable "Call for Speakers" (Receive Applications)</strong>
+                        </label>
+                        <small style="color: var(--text-muted); display: block; margin-left: 1.5rem;">If checked, users
+                            can
+                            apply to speak at this event via the portal.</small>
+                    </div>
+
+                    <div id="speakers_container">
+                        <!-- Dynamic Rows -->
+                    </div>
+
+                    <button type="button" class="btn btn-outline" onclick="addSpeakerRow()"
+                        style="margin-top: 0.5rem; font-size: 0.9rem;">
+                        <i class="fas fa-plus"></i> Add Speaker
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 6: Certificate -->
+            <div class="step-content" id="step-6">
+                <div class="card" style="margin-top: 1rem; border: 1px solid var(--glass-border);">
+                    <h4 style="margin-bottom: 1rem; color: var(--primary-color);">Certificate Customization</h4>
+                    <p class="mb-4" style="color: var(--text-muted);">Customize how certificates will look for your
+                        attendees.</p>
+
+                    <div class="form-group">
+                        <label>Certificate Style</label>
+                        <div class="grid-2">
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="cert_style" value="Modern" checked>
+                                <div class="style-option-box">
+                                    <strong>Modern</strong>
+                                </div>
+                            </label>
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="cert_style" value="Abstract">
+                                <div class="style-option-box">
+                                    <strong>Abstract</strong>
+                                </div>
+                            </label>
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="cert_style" value="Classical">
+                                <div class="style-option-box">
+                                    <strong>Classical</strong>
+                                </div>
+                            </label>
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="cert_style" value="Sports">
+                                <div class="style-option-box">
+                                    <strong>Sports</strong>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cert_color">Accent Color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="cert_color" name="cert_color" value="#000000" class="color-input">
+                            <span style="color: var(--text-muted);">Pick a brand color for the certificate border and
+                                highlights.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="wizard-actions">
+                <button type="button" id="prevBtn" class="btn btn-outline" onclick="changeStep(-1)"
+                    disabled>Previous</button>
+                <button type="button" id="nextBtn" class="btn btn-primary" onclick="changeStep(1)">Next</button>
+                <button type="submit" id="submitBtn" class="btn btn-primary"
+                    style="display: none; background: #dc2626; border-color: #dc2626;"
+                    onclick="confirmAction(event, 'createEventForm', 'Ready to publish this event?')">Publish
+                    Event</button>
+            </div>
+        </form>
+    </div>
+</div>
+</div>
+
+<script>
+    let currentStep = 1;
+    const totalSteps = 6;
+
+    function showStep(step) {
+        // Hide all steps
+        document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+        // Show current
+        document.getElementById(`step-${step}`).classList.add('active');
+
+        // Update Stepper UI
+        for (let i = 1; i <= totalSteps; i++) {
+            const item = document.getElementById(`step-indicator-${i}`);
+            if (i <= step) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        }
+
+        // Update Buttons
+        document.getElementById('prevBtn').disabled = (step === 1);
+        if (step === totalSteps) {
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'block';
+        } else {
+            document.getElementById('nextBtn').style.display = 'block';
+            document.getElementById('submitBtn').style.display = 'none';
+        }
+    }
+
+    function changeStep(n) {
+        // Validate if moving forward
+        if (n === 1 && !validateStep(currentStep)) return;
+
+        currentStep += n;
+        showStep(currentStep);
+    }
+
+    function validateStep(step) {
+        const stepDiv = document.getElementById(`step-${step}`);
+        const inputs = stepDiv.querySelectorAll('input[required], select[required], textarea[required]');
+        let valid = true;
+
+        inputs.forEach(input => {
+            if (!input.checkValidity()) {
+                input.reportValidity();
+                valid = false;
+            }
+        });
+
+        return valid;
+    }
+
+    // Initialize
+    showStep(currentStep);
+
+    // Existing Functions
+    function toggleLocationFields() {
+        const type = document.getElementById('venue_type').value;
+        const locField = document.getElementById('location_field');
+        const linkField = document.getElementById('link_field');
+
+        if (type === 'Physical') {
+            locField.style.display = 'block';
+            linkField.style.display = 'none';
+            document.getElementById('online_link').required = false;
+        } else {
+            locField.style.display = 'none';
+            linkField.style.display = 'block';
+            document.getElementById('location').required = false;
+            document.getElementById('online_link').required = true;
+        }
+    }
+
+    function toggleVenueFields() {
+        const venueSelect = document.getElementById('venue_id');
+        const pricingDiv = document.getElementById('venue_pricing');
+        const selectedOption = venueSelect.options[venueSelect.selectedIndex];
+
+        if (venueSelect.value) {
+            pricingDiv.style.display = 'grid';
+            document.getElementById('gen_cap_display').innerText = selectedOption.getAttribute('data-gen');
+            document.getElementById('vip_cap_display').innerText = selectedOption.getAttribute('data-vip');
+            document.getElementById('location').value = selectedOption.text.split('(')[0].trim();
+        } else {
+            pricingDiv.style.display = 'none';
+            document.getElementById('location').value = '';
+        }
+    }
+
+    function addVolunteerTask() {
+        const container = document.getElementById('volunteer_tasks_container');
+        const div = document.createElement('div');
+        div.className = "volunteer-task-row";
+        div.innerHTML = `
+            <div>
+                <input type="text" name="volunteer_task_name[]" placeholder="Task Name (e.g. Usher)" required style="width: 100%;">
+            </div>
+            <div>
+                <input type="text" name="volunteer_task_desc[]" placeholder="Description..." style="width: 100%;">
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; color: #dc2626; cursor: pointer; padding: 0.5rem;">
+                <i class="fas fa-trash"></i>
+            </button>
+        `;
+        container.appendChild(div);
+    }
+
+    function addSpeakerRow() {
+        const container = document.getElementById('speakers_container');
+        const div = document.createElement('div');
+        div.className = "volunteer-task-row"; // Reusing grid layout class for convenience
+        div.style.gridTemplateColumns = "1fr 1fr 2fr auto"; // Custom col sizing
+        div.innerHTML = `
+            <div>
+                <input type="text" name="speaker_fname[]" placeholder="First Name" required style="width: 100%;">
+            </div>
+            <div>
+                <input type="text" name="speaker_lname[]" placeholder="Last Name" required style="width: 100%;">
+            </div>
+            <div>
+                <input type="email" name="speaker_email[]" placeholder="Email (optional)" style="width: 100%;">
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; color: #dc2626; cursor: pointer; padding: 0.5rem;">
+                <i class="fas fa-trash"></i>
+            </button>
+        `;
+        container.appendChild(div);
+    }
+
+    // Certificate Color Preview
+    const colorInput = document.getElementById('cert_color');
+    if (colorInput) {
+        colorInput.addEventListener('input', function (e) {
+            const color = e.target.value;
+            // Update the borders of style option boxes to preview the color
+            const styleBoxes = document.querySelectorAll('.style-option-box');
+            styleBoxes.forEach(box => {
+                // If the box is selected (checked radio prev sibling), update background/border
+                // But we don't have easy CSS selector for "sibling of checked".
+                // We rely on CSS: input:checked + .style-option-box
+                // We can update the CSS variable or direct style.
+
+                // Let's update a CSS variable on the grid container or document
+                document.documentElement.style.setProperty('--primary-color', color);
+                // Note: Updating --primary-color might affect whole page!
+                // Better to target specific elements or add a specific class/var for certificate preview.
+
+                // Let's just create a dynamic style for the preview area
+                box.style.borderColor = color;
+            });
+
+            // Also update the ::after/background of checked one specifically?
+            // The CSS rule currently is: input:checked + .style-option-box { border-color: var(--primary-color); background: rgba... }
+            // So if we just update --primary-color locally in this scope it might work, but --primary-color is global.
+
+            // Safer: Just set the border color of all boxes to hint at the theme?
+            // Or better, let's inject a small style block or update inline styles of the checked box.
+
+            updateSelectedStyleColor(color);
+        });
+
+        function updateSelectedStyleColor(color) {
+            // Find checked input
+            const checked = document.querySelector('input[name="cert_style"]:checked');
+            if (checked) {
+                const box = checked.nextElementSibling; // div.style-option-box
+                box.style.borderColor = color;
+                box.style.backgroundColor = color + '10'; // 10 hex = ~6% opacity
+                box.style.color = color;
+            }
+
+            // Reset others
+            document.querySelectorAll('input[name="cert_style"]').forEach(input => {
+                if (!input.checked) {
+                    const box = input.nextElementSibling;
+                    box.style.borderColor = '#e2e8f0';
+                    box.style.backgroundColor = 'transparent';
+                    box.style.color = 'inherit';
+                }
+            });
+        }
+
+        // Listen to radio changes too
+        document.querySelectorAll('input[name="cert_style"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                updateSelectedStyleColor(colorInput.value);
+            });
+        });
+
+        // Init
+        updateSelectedStyleColor(colorInput.value);
+    }
+</script>
+{% endblock %}

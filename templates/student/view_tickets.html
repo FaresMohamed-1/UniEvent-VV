@@ -1,0 +1,82 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}My Tickets{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; padding-top: 2rem;">
+    <a href="{{ url_for('dashboard') }}"
+        style="color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <h1 class="mb-4">Your Tickets</h1>
+
+    {% for ticket in tickets %}
+    <div class="card" style="margin-bottom: 2rem; display: flex; gap: 2rem; flex-wrap: wrap;">
+        <div style="flex: 1;">
+            <h2 style="margin-bottom: 0.5rem;">{{ ticket.Event_Name }}</h2>
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem;"><i class="fas fa-calendar"></i> {{
+                ticket.Event_Date }}</p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;"><i class="fas fa-map-marker-alt"></i> {{
+                ticket.Location_Address or 'Online' }}</p>
+
+            <div
+                style="background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px dashed #cbd5e1; display: inline-block;">
+                <span
+                    style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Seat</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">{{ ticket.Seat_Number or
+                    'General Admission' }}</span>
+            </div>
+
+            {% if ticket.Route_Info %}
+            <div
+                style="background: #fdf2f8; padding: 1rem; border-radius: 8px; border: 1px dashed #fbcfe8; display: inline-block; margin-left: 1rem;">
+                <span
+                    style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Bus
+                    Transport</span>
+                <span style="font-size: 1.1rem; font-weight: 600; color: #db2777;">
+                    <i class="fas fa-bus"></i> {{ ticket.Route_Info }}
+                </span>
+                {% if ticket.Vehicle_Number %}
+                <br><small style="color: var(--text-muted);">Vehicle: {{ ticket.Vehicle_Number }}</small>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div style="margin-top: 1rem;">
+                <span
+                    style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Ticket
+                    Code</span>
+                <span style="font-family: monospace; font-size: 1.2rem;">{{ ticket.Ticket_Code }}</span>
+
+                <div style="margin-top: 1rem;">
+                    {% if ticket.Payment_Status == 'Successful' %}
+                    <span class="badge"
+                        style="background-color: var(--success-color); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.85rem;">
+                        <i class="fas fa-check-circle"></i> Paid Online
+                    </span>
+                    {% else %}
+                    <span class="badge"
+                        style="background-color: var(--error-color); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.85rem;">
+                        <i class="fas fa-clock"></i> Payment Pending
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <div
+                style="background: white; padding: 10px; border: 1px solid #eee; border-radius: 8px; display: inline-block;">
+                <!-- QR Code Generator API -->
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ ticket.Ticket_Code }}"
+                    alt="QR Code">
+            </div>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">Scan at entry</p>
+        </div>
+    </div>
+    {% else %}
+    <p>No tickets found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

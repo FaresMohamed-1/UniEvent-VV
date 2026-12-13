@@ -1,0 +1,93 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Event Approvals{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">Manage Events</h1>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<!-- Tabs -->
+<style>
+    .tab-link {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        border-bottom: 2px solid transparent;
+        color: var(--text-muted);
+        transition: all 0.3s ease;
+    }
+
+    .tab-link.active {
+        border-bottom-color: var(--primary-color);
+        color: var(--primary-color);
+    }
+
+    .tab-link:hover {
+        color: var(--primary-color);
+    }
+</style>
+
+<div style="border-bottom: 2px solid #e5e7eb; margin-bottom: 2rem;">
+    <a href="{{ url_for('admin_events', view='pending') }}"
+        class="tab-link {{ 'active' if view_mode == 'pending' else '' }}">
+        <i class="fas fa-clock"></i> Pending Approvals
+    </a>
+    <a href="{{ url_for('admin_events', view='all') }}" class="tab-link {{ 'active' if view_mode == 'all' else '' }}">
+        <i class="fas fa-list"></i> All Events
+    </a>
+</div>
+
+{% if events %}
+<div class="grid">
+    {% for event in events %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <h3>{{ event.Event_Name }}</h3>
+                <p style="color: var(--text-muted);">Organizer: {{ event.Organizer_Name }}</p>
+                <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Date: {{ event.Event_Date }}</p>
+            </div>
+            {% if view_mode == 'all' %}
+            <span class="badge" style="
+                {% if event.Status == 'Upcoming' %}background: rgba(16, 185, 129, 0.1); color: var(--success-color);
+                {% elif event.Status == 'Pending' %}background: rgba(245, 158, 11, 0.1); color: var(--accent-color);
+                {% elif event.Status == 'Completed' %}background: rgba(107, 114, 128, 0.1); color: var(--text-muted);
+                {% elif event.Status == 'Cancelled' %}background: rgba(239, 68, 68, 0.1); color: var(--error-color);
+                {% endif %}">
+                {{ event.Status }}
+            </span>
+            {% endif %}
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+            <a href="{{ url_for('event_details', event_id=event.Event_ID) }}" class="btn btn-outline"
+                style="font-size: 0.9rem;">View</a>
+
+            {% if event.Status == 'Pending' %}
+            <form id="approveForm_{{ event.Event_ID }}"
+                action="{{ url_for('approve_event_route', event_id=event.Event_ID) }}" method="POST">
+                <button type="submit" class="btn btn-primary" style="font-size: 0.9rem;"
+                    onclick="confirmAction(event, 'approveForm_{{ event.Event_ID }}', 'Approve {{ event.Event_Name }} for publication?')">Approve</button>
+            </form>
+            {% endif %}
+
+            <form id="deleteForm_{{ event.Event_ID }}"
+                action="{{ url_for('delete_event_route', event_id=event.Event_ID) }}" method="POST">
+                <button type="submit" class="btn btn-outline"
+                    style="font-size: 0.9rem; color: var(--danger-color); border-color: var(--danger-color);"
+                    onclick="confirmAction(event, 'deleteForm_{{ event.Event_ID }}', 'Delete {{ event.Event_Name }}? This removes all associated data.')">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card" style="text-align: center; padding: 3rem;">
+    <p>No events found.</p>
+</div>
+{% endif %}
+
+{% endblock %}

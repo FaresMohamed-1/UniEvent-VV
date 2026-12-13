@@ -1,0 +1,30 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Verify Ticket{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 2rem auto; text-align: center;">
+    <h1 class="mb-4">Verify Ticket Validity</h1>
+
+    <div class="card">
+        <form method="POST">
+            <div class="form-group">
+                <label for="ticket_code">Enter Ticket Code</label>
+                <input type="text" id="ticket_code" name="ticket_code" placeholder="e.g. ABC123XYZ" required
+                    style="font-size: 1.25rem; text-align: center; letter-spacing: 2px;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Check Ticket</button>
+        </form>
+
+        {% if ticket %}
+        <div
+            style="margin-top: 2rem; padding: 1rem; background: #ecfdf5; border: 1px solid var(--success-color); border-radius: 8px;">
+            <h3 style="color: var(--success-color);">Valid Ticket!</h3>
+            <p><strong>Event:</strong> {{ ticket.Event_Name }}</p>
+            <p><strong>Holder:</strong> {{ ticket.First_Name }} {{ ticket.Last_Name }}</p>
+            <p><strong>Status:</strong> {{ ticket.Status }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

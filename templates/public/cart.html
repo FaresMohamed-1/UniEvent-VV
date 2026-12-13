@@ -1,0 +1,108 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}My Cart{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 2rem;">
+    <h1>Shopping Cart</h1>
+
+    {% if cart_items %}
+    <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start;">
+
+        <!-- Cart Items -->
+        <div class="card">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="padding: 1.5rem;">Item</th>
+                        <th style="padding: 1.5rem;">Details</th>
+                        <th style="padding: 1.5rem; text-align: right;">Price</th>
+                        <th style="padding: 1.5rem;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr style="border-bottom: 1px solid var(--glass-border);">
+                        <td style="padding: 1.5rem;">
+                            <div style="display: flex; gap: 1rem; align-items: center;">
+                                {% if item.image %}
+                                <img src="{{ url_for('static', filename=item.image) }}"
+                                    style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                {% else %}
+                                <div
+                                    style="width: 60px; height: 60px; background: #eee; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-ticket-alt" style="color: #999;"></i>
+                                </div>
+                                {% endif %}
+                                <span style="font-weight: bold; font-size: 1.05rem;">{{ item.name }}</span>
+                            </div>
+                        </td>
+                        <td style="padding: 1.5rem; color: var(--text-muted); font-size: 0.95rem;">
+                            {{ item.details }}
+                        </td>
+                        <td style="padding: 1.5rem; text-align: right; font-weight: bold;">${{
+                            "%.2f"|format(item.total_price) }}</td>
+                        <td style="padding: 1.5rem; text-align: right;">
+                            <a href="{{ url_for('remove_from_cart', index=loop.index0) }}"
+                                style="color: var(--danger-color); opacity: 0.7; transition: opacity 0.2s;"><i
+                                    class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary & Checkout -->
+        <div class="card">
+            <h3 class="mb-3">Summary</h3>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Subtotal</span>
+                <span>${{ "%.2f"|format(grand_total) }}</span>
+            </div>
+
+            {% if promo_code %}
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: var(--success-color);">
+                <span>Discount ({{ promo_details.Code }})</span>
+                <span>-${{ "%.2f"|format(discount_amount) }}</span>
+            </div>
+            {% endif %}
+
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: bold; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                <span>Total</span>
+                <span>${{ "%.2f"|format(final_total) }}</span>
+            </div>
+
+            <!-- Promo Code Form -->
+            <form action="{{ url_for('apply_cart_promo') }}" method="POST" style="margin-bottom: 1.5rem;">
+                <div class="input-group" style="display: flex; gap: 0.5rem;">
+                    <input type="text" name="promo_code" class="form-control" placeholder="Promo Code"
+                        value="{{ promo_code or '' }}">
+                    <button type="submit" class="btn btn-outline">Apply</button>
+                </div>
+            </form>
+
+            <form action="{{ url_for('checkout') }}" method="POST">
+                <button type="submit" class="btn btn-primary w-100">Proceed to Checkout</button>
+            </form>
+
+            <a href="{{ url_for('index') }}"
+                style="display: block; text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <i class="fas fa-shopping-cart fa-3x" style="color: #ddd; margin-bottom: 1rem;"></i>
+        <h3>Your cart is empty</h3>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Looks like you haven't added any tickets or
+            merchandise yet.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Browse Events</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

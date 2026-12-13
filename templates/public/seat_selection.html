@@ -1,0 +1,240 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Select Seats - {{ event.Event_Name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 2rem;">
+    <a href="{{ url_for('event_details', event_id=event.Event_ID) }}" class="text-muted" style="text-decoration: none;">
+        <i class="fas fa-arrow-left"></i> Back to Event
+    </a>
+
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <h2 class="mb-4">Select Your Seats</h2>
+
+            <div class="stage-container mb-5" style="text-align: center;">
+                <div class="stage"
+                    style="width: 80%; height: 15px; background: linear-gradient(to bottom, #8b4513, #654321); margin: 0 auto 2rem; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                </div>
+                <small class="text-muted" style="font-weight: bold; letter-spacing: 2px;">STAGE</small>
+            </div>
+
+            <div id="loading" class="text-center p-5">
+                <i class="fas fa-spinner fa-spin fa-2x"></i>
+                <p>Loading seat map...</p>
+            </div>
+
+            <div id="seat-map-container"
+                style="display: flex; justify-content: center; overflow-x: auto; padding: 2rem;">
+                <!-- Grid injected here -->
+            </div>
+
+            <div class="legend mt-4" style="display: flex; gap: 2rem; justify-content: center;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span
+                        style="width: 20px; height: 20px; background: #e0e7ff; border-radius: 4px; border: 1px solid #c7d2fe;"></span>
+                    <small>Standard</small>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="width: 20px; height: 20px; background: #dc2626; border-radius: 4px;"></span>
+                    <small style="color: #dc2626; font-weight: bold;">VIP</small>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span
+                        style="width: 20px; height: 20px; background: #e5e7eb; border-radius: 4px; cursor: not-allowed; opacity: 0.5;"></span>
+                    <small class="text-muted">Booked</small>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="width: 20px; height: 20px; background: #22c55e; border-radius: 4px;"></span>
+                    <small>Selected</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 sticky-top" style="top: 2rem;">
+                <h4>Booking Summary</h4>
+                <p class="text-muted">{{ event.Event_Name }}</p>
+                <hr>
+                <div id="selected-seats-list" class="mb-3">
+                    <p class="text-muted small">No seats selected</p>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total:</strong>
+                    <span id="total-price" style="font-size: 1.25rem; color: var(--primary-color);">$0.00</span>
+                </div>
+
+                <form action="{{ url_for('add_to_cart', event_id=event.Event_ID) }}" method="POST" id="booking-form">
+                    <div id="hidden-inputs"></div>
+                    <button type="submit" class="btn btn-primary w-100" id="book-btn" disabled>
+                        Confirm Selection
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .seat-grid {
+        display: grid;
+        gap: 8px;
+    }
+
+    .seat {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+        user-select: none;
+    }
+
+    .seat:hover {
+        transform: scale(1.1);
+    }
+
+    .seat.available.standard {
+        background: #e0e7ff;
+        color: #4338ca;
+        border-color: #c7d2fe;
+    }
+
+    .seat.available.vip {
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        color: white;
+        border: none;
+        box-shadow: 0 2px 4px rgba(220, 38, 38, 0.4);
+    }
+
+    .seat.booked {
+        background: #e5e7eb;
+        color: #9ca3af;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .seat.selected {
+        background: #22c55e !important;
+        color: white !important;
+        transform: scale(1.1);
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const eventId = "{{ event.Event_ID }}";
+        const container = document.getElementById('seat-map-container');
+        const loading = document.getElementById('loading');
+        const listContainer = document.getElementById('selected-seats-list');
+        const totalEl = document.getElementById('total-price');
+        const bookBtn = document.getElementById('book-btn');
+        const hiddenInputs = document.getElementById('hidden-inputs');
+
+        let selectedSeats = new Set(); // Stores Seat IDs
+        let seatDataMap = {}; // Maps ID to data (price, number)
+
+        fetch(`/event/${eventId}/seats`)
+            .then(response => response.json())
+            .then(data => {
+                loading.style.display = 'none';
+                if (data.error) {
+                    container.innerHTML = `<div class="alert alert-warning">Seating chart not available.</div>`;
+                    return;
+                }
+                renderMap(data.seats, data.venue);
+            })
+            .catch(err => {
+                loading.style.display = 'none';
+                container.innerHTML = `<div class="alert alert-danger">Error loading seats.</div>`;
+                console.error(err);
+            });
+
+        function renderMap(seats, venue) {
+            const grid = document.createElement('div');
+            grid.className = 'seat-grid';
+
+            // CSS Grid Template
+            if (venue && venue.cols) {
+                grid.style.gridTemplateColumns = `repeat(${venue.cols}, 1fr)`;
+            } else {
+                // Fallback estimation
+                const maxCol = Math.max(...seats.map(s => parseInt(s.Seat_Number.match(/\d+/)[0]) || 10));
+                grid.style.gridTemplateColumns = `repeat(${maxCol}, 1fr)`;
+            }
+
+            seats.forEach(seat => {
+                seatDataMap[seat.Seat_ID] = seat;
+
+                const el = document.createElement('div');
+                el.className = `seat ${seat.Status.toLowerCase()} ${seat.Type_Name.toLowerCase()}`;
+                el.textContent = seat.Seat_Number.replace(/^\D+/, ''); // Show only number
+                el.title = `${seat.Seat_Number} (${seat.Type_Name}) - $${seat.Price}`;
+
+                if (seat.Status === 'Available') {
+                    el.onclick = () => toggleSeat(seat.Seat_ID, el);
+                }
+
+                grid.appendChild(el);
+            });
+
+            container.appendChild(grid);
+        }
+
+        function toggleSeat(id, el) {
+            if (selectedSeats.has(id)) {
+                selectedSeats.delete(id);
+                el.classList.remove('selected');
+            } else {
+                selectedSeats.add(id);
+                el.classList.add('selected');
+            }
+            updateSummary();
+        }
+
+        function updateSummary() {
+            listContainer.innerHTML = '';
+            hiddenInputs.innerHTML = '';
+            let total = 0;
+
+            if (selectedSeats.size === 0) {
+                listContainer.innerHTML = '<p class="text-muted small">No seats selected</p>';
+                bookBtn.disabled = true;
+                totalEl.textContent = '$0.00';
+                return;
+            }
+
+            selectedSeats.forEach(id => {
+                const seat = seatDataMap[id];
+                total += seat.Price;
+
+                // UI Item
+                const item = document.createElement('div');
+                item.className = 'd-flex justify-content-between align-items-center mb-2 small';
+                item.innerHTML = `
+                <span>${seat.Seat_Number} <span class="text-muted">(${seat.Type_Name})</span></span>
+                <span>$${seat.Price}</span>
+            `;
+                listContainer.appendChild(item);
+
+                // Form Input
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'seat_ids[]'; // Handle as list in backend
+                input.value = id;
+                hiddenInputs.appendChild(input);
+            });
+
+            totalEl.textContent = `$${total.toFixed(2)}`;
+            bookBtn.disabled = false;
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 4rem 0 2rem;">
+    <h1 class="text-gradient">About UniEvent</h1>
+    <p>Connecting students, organizers, and communities through unforgettable experiences.</p>
+</div>
+
+<div class="container">
+    <div class="grid">
+        <div class="card">
+            <h3>Our Mission</h3>
+            <p style="color: var(--text-muted); margin-top: 1rem;">
+                UniEvent is designed to streamline the event management process for universities.
+                We provide a platform where organizers can easily publish events, and students can
+                discover and book tickets seamlessly. Our goal is to foster a vibrant campus community
+                through engagement and participation.
+            </p>
+        </div>
+        <div class="card">
+            <h3>Why Choose Us?</h3>
+            <ul style="margin-top: 1rem; padding-left: 1.5rem; color: var(--text-muted);">
+                <li><strong>Dynamic Booking:</strong> Real-time seat selection and instant confirmation.</li>
+                <li><strong>Diverse Events:</strong> From academic seminars to music concerts.</li>
+                <li><strong>Secure Platform:</strong> Reliable ticketing and user management.</li>
+                <li><strong>Community Focused:</strong> Built specifically for university needs.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card mt-4" style="text-align: center;">
+        <h3>Meet the Team</h3>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">The minds behind the platform.</p>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem;">
+            <div>
+                <div
+                    style="width: 100px; height: 100px; background: #eee; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ccc;">
+                    F</div>
+                <strong>Fares Mohamed</strong>
+            </div>
+            <div>
+                <div
+                    style="width: 100px; height: 100px; background: #eee; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ccc;">
+                    M</div>
+                <strong>Muhab Ahmed</strong>
+            </div>
+            <div>
+                <div
+                    style="width: 100px; height: 100px; background: #eee; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ccc;">
+                    H</div>
+                <strong>Hanan Ahmed</strong>
+            </div>
+            <div>
+                <div
+                    style="width: 100px; height: 100px; background: #eee; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ccc;">
+                    J</div>
+                <strong>Judy Zaghloul</strong>
+            </div>
+            <div>
+                <div
+                    style="width: 100px; height: 100px; background: #eee; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ccc;">
+                    M</div>
+                <strong>Mahmoud Shaban</strong>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}System Reports{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">System Reports</h1>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<div class="grid">
+    <div class="card" style="text-align: center;">
+        <h2 style="font-size: 3rem; color: var(--primary-color);">{{ stats.total_users }}</h2>
+        <p>Total Users</p>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <h2 style="font-size: 3rem; color: var(--accent-color);">{{ stats.active_events }}</h2>
+        <p>Active Events</p>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <h2 style="font-size: 3rem; color: var(--error-color);">{{ stats.pending_events }}</h2>
+        <p>Pending Approvals</p>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <h2 style="font-size: 3rem; color: var(--success-color);">{{ stats.total_bookings }}</h2>
+        <p>Total Bookings</p>
+    </div>
+</div>
+{% endblock %}

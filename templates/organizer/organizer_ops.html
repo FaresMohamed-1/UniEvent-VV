@@ -1,0 +1,76 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Operational Reports{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">Operational Reports</h1>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<div class="grid">
+    <!-- Buses & Drivers -->
+    <div class="card" style="grid-column: span 2;">
+        <h3><i class="fas fa-bus"></i> Bus Driver Contacts</h3>
+        <table class="table" style="width: 100%; margin-top: 1rem;">
+            <thead>
+                <tr style="border-bottom: 2px solid #eee;">
+                    <th style="text-align: left;">Driver</th>
+                    <th style="text-align: left;">Vehicle</th>
+                    <th style="text-align: left;">Route</th>
+                    <th style="text-align: left;">Event</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bus in reports.bus_drivers %}
+                <tr style="border-bottom: 1px solid #f9f9f9;">
+                    <td style="padding: 0.75rem 0; font-weight: 600;">{{ bus.Driver_Name }}</td>
+                    <td style="padding: 0.75rem 0;">{{ bus.Vehicle_Number }}</td>
+                    <td style="padding: 0.75rem 0;">{{ bus.Route_Info }}</td>
+                    <td style="padding: 0.75rem 0;">{{ bus.Event_Name }} ({{ bus.Event_Date }})</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="color: var(--text-muted); padding: 1rem;">No bus transport records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Late Arrivals -->
+    <div class="card">
+        <h3><i class="fas fa-clock" style="color: var(--accent-color);"></i> Late Arrivals Report</h3>
+        <ul style="margin-top: 1rem; max-height: 300px; overflow-y: auto;">
+            {% for late in reports.late_arrivals %}
+            <li style="border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                <strong>{{ late.First_Name }} {{ late.Last_Name }}</strong><br>
+                <small class="text-muted">{{ late.Event_Name }}</small><br>
+                <span style="color: var(--error-color); font-size: 0.8rem;">
+                    Was at: {{ late.Used_At.split(' ')[1] }} (Starts: {{ late.Start_Time }})
+                </span>
+            </li>
+            {% else %}
+            <li class="text-muted">No late arrivals recorded.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Volunteer No-Shows -->
+    <div class="card">
+        <h3><i class="fas fa-user-times" style="color: var(--error-color);"></i> Volunteer No-Shows</h3>
+        <ul style="margin-top: 1rem; max-height: 300px; overflow-y: auto;">
+            {% for noshow in reports.volunteer_no_shows %}
+            <li style="border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                <strong>{{ noshow.First_Name }} {{ noshow.Last_Name }}</strong><br>
+                <small class="text-muted">Task: {{ noshow.Task_Name }}</small><br>
+                <small class="text-muted">Event: {{ noshow.Event_Name }}</small>
+            </li>
+            {% else %}
+            <li class="text-muted">No volunteer no-shows found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

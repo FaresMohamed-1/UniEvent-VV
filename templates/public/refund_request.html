@@ -1,0 +1,33 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Request Refund{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 mb-5" style="max-width: 600px; margin: 0 auto; padding-top: 4rem;">
+        <div class="card">
+            <h1 class="mb-4 text-center">Request Refund</h1>
+            <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem;">
+                Booking #{{ booking_id }}
+            </p>
+
+            <div class="alert alert-info" style="font-size: 0.9rem; margin-bottom: 1.5rem;">
+                <strong>Note:</strong> Refunds can only be requested up to 3 days before the event starts.
+                All requests are subject to admin approval.
+            </div>
+
+            <form method="POST">
+                <div class="form-group mb-3">
+                    <label for="reason">Reason for Refund</label>
+                    <textarea id="reason" name="reason" class="form-control" rows="4" required
+                        placeholder="Please explain why you are requesting a refund..."></textarea>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline" style="border: none;">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

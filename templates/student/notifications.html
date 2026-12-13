@@ -1,0 +1,34 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<style>
+    .notification-item {
+        border-bottom: 1px solid #eee;
+        padding: 1rem 0;
+    }
+
+    .notification-unread {
+        background: #fdfdfd;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container" style="max-width: 600px;">
+    <h1 class="mb-4">Notifications</h1>
+
+    {% if notifs %}
+    <div class="card">
+        {% for n in notifs %}
+        <div class="notification-item {% if not n.Is_Read %}notification-unread{% endif %}">
+            <p style="margin: 0;">{{ n.Message | safe }}</p>
+            <small style="color: var(--text-muted);">{{ n.Created_At }}</small>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No notifications.</p>
+    {% endif %}
+</div>
+{% endblock %}

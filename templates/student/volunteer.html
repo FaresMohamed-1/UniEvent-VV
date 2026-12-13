@@ -1,0 +1,31 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Volunteer Opportunities{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Volunteer Opportunities</h1>
+
+    {% if tasks %}
+    <div class="grid">
+        {% for task in tasks %}
+        <div class="card">
+            <h3>{{ task.Task_Name }}</h3>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Event ID: {{ task.Event_ID }}</p>
+            <p>{{ task.Description }}</p>
+            <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <span class="badge" style="background: #eee; color: #333;">{{ task.Status }}</span>
+                {% if task.Status == 'Open' %}
+                <form action="{{ url_for('volunteer_signup', task_id=task.Task_ID) }}" method="POST">
+                    <button type="submit" class="btn btn-primary btn-sm">Volunteer</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No volunteer tasks available at the moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

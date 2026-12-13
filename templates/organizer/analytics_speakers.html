@@ -1,0 +1,60 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Speaker Analytics{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">Speaker Performance</h1>
+    <p style="color: var(--text-muted);">Insights into your event speakers and their impact.</p>
+</div>
+
+<div class="card mb-4">
+    <div class="table-responsive">
+        <table class="table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid var(--glass-border);">
+                    <th style="padding: 1rem; text-align: left;">Speaker Name</th>
+                    <th style="padding: 1rem; text-align: center;">Events</th>
+                    <th style="padding: 1rem; text-align: center;">Avg Rating</th>
+                    <th style="padding: 1rem; text-align: center;">Total Attendees</th>
+                    <th style="padding: 1rem; text-align: right;">Est. Revenue Impact</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if stats %}
+                {% for stat in stats %}
+                <tr style="border-bottom: 1px solid var(--glass-border);">
+                    <td style="padding: 1rem; font-weight: bold;">{{ stat.Speaker_Name }}</td>
+                    <td style="padding: 1rem; text-align: center;">{{ stat.Event_Count }}</td>
+                    <td style="padding: 1rem; text-align: center;">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                            <span>{{ "%.1f"|format(stat.Avg_Rating) }}</span>
+                            <div
+                                style="width: 100px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                                {% set rating_width = ((stat.Avg_Rating / 5) * 100)|int %}
+                                <div
+                                    style="width: {{ rating_width }}%; height: 100%; background: var(--secondary-color);">
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="padding: 1rem; text-align: center;">{{ stat.Total_Attendees }}</td>
+                    <td style="padding: 1rem; text-align: right;">${{ "%.2f"|format(stat.Revenue_Impact) }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="5" style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                        No speaker data available yet.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div style="text-align: right;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Back to Dashboard</a>
+</div>
+{% endblock %}

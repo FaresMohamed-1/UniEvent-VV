@@ -1,0 +1,226 @@
+{% extends 'shared/base.html' %}
+{% macro render_multi_pagination(pagination, endpoint, page_arg) %}
+{% if pagination.pages > 1 %}
+<div class="pagination" style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem;">
+    {% if pagination.has_prev %}
+    <a href="{{ url_for(endpoint, **dict(request.args, **{page_arg: pagination.page - 1})) }}"
+        class="btn btn-outline">&laquo; Prev</a>
+    {% else %}
+    <span class="btn btn-outline disabled" style="opacity: 0.5; cursor: default;">&laquo; Prev</span>
+    {% endif %}
+
+    <span style="display: flex; align-items: center; padding: 0 0.5rem;">
+        Page {{ pagination.page }} of {{ pagination.pages }}
+    </span>
+
+    {% if pagination.has_next %}
+    <a href="{{ url_for(endpoint, **dict(request.args, **{page_arg: pagination.page + 1})) }}"
+        class="btn btn-outline">Next &raquo;</a>
+    {% else %}
+    <span class="btn btn-outline disabled" style="opacity: 0.5; cursor: default;">Next &raquo;</span>
+    {% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% block title %}Quality Assurance{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">Quality Assurance</h1>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<!-- Seat Selection Detail -->
+<div class="card mb-4">
+    <h2><i class="fas fa-chair"></i> Seat Availability Detail</h2>
+    <p class="text-muted">Real-time seat inventory for upcoming events</p>
+
+    <table class="table" style="margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Seat Type</th>
+                <th>Total</th>
+                <th>Sold</th>
+                <th>Available</th>
+                <th>Price</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for seat in qa.seat_details.rows %}
+            <tr>
+                <td><strong>{{ seat.Event_Name }}</strong></td>
+                <td>{{ seat.Event_Date }}</td>
+                <td>{{ seat.Type_Name }}</td>
+                <td>{{ seat.Quantity_Available }}</td>
+                <td>{{ seat.Quantity_Sold }}</td>
+                <td>
+                    <strong
+                        class="{% if seat.Available < 10 %}badge badge-error{% elif seat.Available < 30 %}badge-warning{% else %}badge-success{% endif %}">
+                        {{ seat.Available }}
+                    </strong>
+                </td>
+                <td>${{ "%.2f"|format(seat.Price) }}</td>
+                <td>
+                    {% if seat.Available == 0 %}
+                    <span class="badge badge-error">SOLD OUT</span>
+                    {% elif seat.Available < 10 %} <span class="badge badge-error">CRITICAL</span>
+                        {% elif seat.Available < 30 %} <span
+                            style="padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; background: rgba(251, 191, 36, 0.2); color: #f59e0b;">
+                            LOW</span>
+                            {% else %}
+                            <span class="badge badge-success">AVAILABLE</span>
+                            {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" style="text-align: center;">No upcoming events with seats configured.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </tbody>
+    </table>
+    {{ render_multi_pagination(qa.seat_details, 'admin_qa', 'page_seat') }}
+</div>
+
+<!-- Category Ratings -->
+<div class="card mb-4">
+    <h2><i class="fas fa-star"></i> Category Performance Ratings</h2>
+    <p class="text-muted">Content quality and engagement by event category</p>
+
+    <div class="grid" style="margin-top: 1rem;">
+        {% for cat in qa.category_ratings.rows %}
+        <div class="card" style="text-align: center;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">{{ cat.Category_Name }}</h3>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <div style="font-size: 2rem; font-weight: 700;">{{ cat.Total_Events }}</div>
+                    <small class="text-muted">Events</small>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 700;">{{ cat.Total_Bookings }}</div>
+                    <small class="text-muted">Bookings</small>
+                </div>
+            </div>
+
+            <div style="padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--success-color);">
+                    {{ cat.Avg_Bookings_Per_Event }}
+                </div>
+                <small>Avg Bookings/Event</small>
+            </div>
+
+            <div style="margin-top: 1rem; padding: 0.5rem; background: var(--glass-bg); border-radius: 4px;">
+                <i class="fas fa-comment"></i> {{ cat.Total_Comments }} Comments
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {{ render_multi_pagination(qa.category_ratings, 'admin_qa', 'page_cat') }}
+</div>
+
+<!-- Certificate Eligibility Queue -->
+<div class="card">
+    <h2><i class="fas fa-certificate"></i> Certificate Generation Queue</h2>
+    <p class="text-muted">Attendees eligible for certificates (completed events, no certificate issued yet)</p>
+
+    {% if qa.certificate_eligible.total > 0 %}
+    <div
+        style="margin-top: 1rem; padding: 1rem; background: rgba(251, 191, 36, 0.1); border-left: 4px solid #f59e0b; border-radius: 4px; margin-bottom: 1rem;">
+        <strong><i class="fas fa-exclamation-triangle"></i> {{ qa.certificate_eligible.total }} Pending
+            Certificates</strong>
+        <p style="margin: 0.5rem 0 0 0; color: var(--text-muted);">These users attended events but haven't received
+            their certificates yet.</p>
+    </div>
+
+    <table class="table" style="margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Event</th>
+                <th>Event Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in qa.certificate_eligible.rows %}
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <td style="padding: 1rem;">{{ u.User_Name }}</td>
+                <td style="padding: 1rem;">{{ u.Email }}</td>
+                <td style="padding: 1rem;"><strong>{{ u.Event_Name }}</strong></td>
+                <td style="padding: 1rem;">{{ u.Event_Date }}</td>
+                <td style="padding: 1rem;">
+                    <form action="{{ url_for('generate_certificate') }}" method="POST">
+                        <input type="hidden" name="user_id" value="{{ u.User_ID }}">
+                        <input type="hidden" name="event_id" value="{{ u.Event_ID }}">
+                        <input type="hidden" name="booking_id" value="{{ u.Booking_ID }}">
+                        <button type="submit" class="btn btn-sm btn-outline"><i class="fas fa-certificate"></i>
+                            Generate</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </table>
+    {{ render_multi_pagination(qa.certificate_eligible, 'admin_qa', 'page_cert') }}
+    {% else %}
+    <div class="text-center p-4">
+        <p>All eligible attendees have received their certificates!</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Volunteer Certificate Queue -->
+<div class="card" style="margin-top: 2rem;">
+    <h2><i class="fas fa-hand-holding-heart"></i> Volunteer Certificates</h2>
+    <p class="text-muted">Volunteers eligible for certificates (completed task & event)</p>
+
+    <table class="table" style="margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th>Volunteer</th>
+                <th>Email</th>
+                <th>Event</th>
+                <th>Task</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cert in qa.volunteer_cert_eligible.rows %}
+            <tr>
+                <td>{{ cert.User_Name }}</td>
+                <td>{{ cert.Email }}</td>
+                <td><strong>{{ cert.Event_Name }}</strong></td>
+                <td>{{ cert.Task_Name }}</td>
+                <td>
+                    <form id="genVolCertForm_{{ cert.Task_ID }}" action="{{ url_for('generate_certificate') }}"
+                        method="POST" style="display: inline;">
+                        <input type="hidden" name="user_id" value="{{ cert.User_ID }}">
+                        <input type="hidden" name="event_id" value="{{ cert.Event_ID }}">
+                        <!-- No Booking ID needed -->
+                        <button type="submit" class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;"
+                            onclick="confirmAction(event, 'genVolCertForm_{{ cert.Task_ID }}', 'Generate volunteer certificate for {{ cert.User_Name }}?')">
+                            <i class="fas fa-certificate"></i> Generate
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center;">No pending volunteer certificates.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </table>
+    {{ render_multi_pagination(qa.volunteer_cert_eligible, 'admin_qa', 'page_vol') }}
+</div>
+
+{% endblock %}

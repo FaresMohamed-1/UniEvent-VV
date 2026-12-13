@@ -1,0 +1,37 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}User Management{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">User Management</h1>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <th style="padding: 1rem;">User ID</th>
+                <th style="padding: 1rem;">Name</th>
+                <th style="padding: 1rem;">Email</th>
+                <th style="padding: 1rem;">Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <td style="padding: 1rem;">#{{ user.User_ID }}</td>
+                <td style="padding: 1rem;">{{ user.First_Name }} {{ user.Last_Name }}</td>
+                <td style="padding: 1rem;">{{ user.Email }}</td>
+                <td style="padding: 1rem;">
+                    <span style="padding: 0.25rem 0.5rem; border-radius: 4px; background: rgba(255, 255, 255, 0.1);">
+                        {{ user.Role_Name }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

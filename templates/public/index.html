@@ -1,0 +1,285 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Discover Events{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="text-align: center; padding: 4rem 0; margin-bottom: 3rem;">
+    <h1 class="text-gradient" style="font-size: 3.5rem; margin-bottom: 1rem;">Discover Amazing University Events</h1>
+    <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">
+        Find workshops, conferences, cultural nights, and more. Book tickets, volunteer, or organize your own events!
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="#events" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">
+            <i class="fas fa-search"></i> Browse Events
+        </a>
+        {% if session.get('role_id') == 2 %}
+        <a href="{{ url_for('create_event') }}" class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;">
+            <i class="fas fa-plus"></i> Organize Event
+        </a>
+        {% elif not session.get('user_id') %}
+        <a href="{{ url_for('register') }}" class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;">
+            <i class="fas fa-user-plus"></i> Sign Up to Organize
+        </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Trending Events -->
+{% if featured_events %}
+<section style="margin-bottom: 2rem;">
+    <h2 class="mb-4" style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-fire-alt" style="color: var(--accent-color);"></i> Trending Now
+    </h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+        {% for event in featured_events %}
+        <div class="card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--glass-border);">
+            <div
+                style="height: 140px; background: linear-gradient(45deg, #FF6B6B, #FF8E53); border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                {% if event.Poster_Image %}
+                <img src="{{ url_for('static', filename=event.Poster_Image) }}"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+                {% else %}
+                <i class="fas fa-star fa-2x" style="color: rgba(255,255,255,0.8);"></i>
+                {% endif %}
+                <span
+                    style="position: absolute; top: 10px; right: 10px; background: white; color: #FF6B6B; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold;">
+                    ⭐ {{ "%.1f"|format(event.Avg_Rating) }}
+                </span>
+            </div>
+            <h4 style="margin-bottom: 0.5rem;">{{ event.Event_Name }}</h4>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
+                <i class="fas fa-calendar" style="margin-right: 5px;"></i> {{ event.Event_Date }}
+            </p>
+            <a href="{{ url_for('event_details', event_id=event.Event_ID) }}" class="btn btn-outline btn-sm w-100">Check
+                it out</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Search & Filter -->
+<section style="margin-bottom: 2rem;">
+    <div class="card" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+        <form action="{{ url_for('index') }}" method="GET" style="flex: 1; display: flex; gap: 0.5rem;">
+            <input type="text" name="q" placeholder="Search events..." value="{{ current_query or '' }}"
+                style="flex: 1; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+        </form>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="{{ url_for('index') }}"
+                class="btn {% if not current_category %}btn-primary{% else %}btn-outline{% endif %}"
+                style="padding: 0.5rem 1rem; font-size: 0.9rem;">All</a>
+            {% for cat in categories[:3] %}
+            <a href="{{ url_for('index', c=cat.Category_ID) }}"
+                class="btn {% if current_category == cat.Category_ID|string %}btn-primary{% else %}btn-outline{% endif %}"
+                style="padding: 0.5rem 1rem; font-size: 0.9rem;">{{ cat.Category_Name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Events Grid -->
+<section id="events" style="margin-bottom: 4rem;">
+    <h2 class="mb-4" style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-calendar-alt" style="color: var(--primary-color);"></i> Upcoming Events
+    </h2>
+
+    {% if events %}
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+        {% for event in events %}
+        <div class="card" style="overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; position: relative;">
+            <div
+                style="height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: center; margin: -1.5rem -1.5rem 1rem -1.5rem; position: relative;">
+                {% if event.Poster_Image %}
+                <img src="{{ url_for('static', filename=event.Poster_Image) }}" alt="{{ event.Event_Name }}"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+                {% else %}
+                <i class="fas fa-calendar-day fa-3x" style="color: rgba(255,255,255,0.5);"></i>
+                {% endif %}
+
+                <!-- Organizer Logo - Bottom Left on Image -->
+                <div
+                    style="position: absolute; bottom: 10px; left: 10px; z-index: 10; width: 50px; height: 50px; background: white; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid white;">
+                    {% if event.Organizer_Logo %}
+                    <img src="{{ url_for('static', filename=event.Organizer_Logo) }}" alt="Organizer"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                    <i class="fas fa-building" style="color: #667eea; font-size: 1.25rem;"></i>
+                    {% endif %}
+                </div>
+
+                <span
+                    style="position: absolute; top: 10px; right: 10px; background: rgba(102, 126, 234, 0.9); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">
+                    {{ event.Venue_Type }}
+                </span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                <h3 style="margin: 0; font-size: 1.25rem;">{{ event.Event_Name }}</h3>
+                {% if event.Avg_Rating > 0 %}
+                <span
+                    style="background: #fef3c7; color: #92400e; padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.75rem; font-weight: bold;">
+                    ⭐ {{ "%.1f"|format(event.Avg_Rating) }}
+                </span>
+                {% endif %}
+            </div>
+
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                {{ (event.Description or '')[:80] }}{% if (event.Description or '')|length > 80 %}...{% endif %}
+            </p>
+
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <small style="color: var(--text-muted); display: flex; align-items: center; gap: 0.25rem;">
+                    <i class="fas fa-calendar"></i> {{ event.Event_Date }}
+                </small>
+                <small style="color: var(--text-muted); display: flex; align-items: center; gap: 0.25rem;">
+                    <i class="fas fa-tag"></i> {{ event.Category_Name }}
+                </small>
+            </div>
+
+            <a href="{{ url_for('event_details', event_id=event.Event_ID) }}" class="btn btn-outline"
+                style="width: 100%;">
+                View Details <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <i class="fas fa-calendar-times fa-3x" style="color: #ccc; margin-bottom: 1rem;"></i>
+        <h3>No Events Found</h3>
+        <p style="color: var(--text-muted);">Try adjusting your search or check back later for new events.</p>
+    </div>
+    {% endif %}
+
+    {# Pagination Component #}
+    {% from 'shared/pagination.html' import render_pagination %}
+    {% if current_query %}
+    {{ render_pagination(pagination, 'index', q=current_query) }}
+    {% elif current_category %}
+    {{ render_pagination(pagination, 'index', c=current_category) }}
+    {% else %}
+    {{ render_pagination(pagination, 'index') }}
+    {% endif %}
+</section>
+
+{% if session.get('role_id') != 3 %}
+<!-- Sponsors Section -->
+<section
+    style="margin-bottom: 4rem; padding: 3rem; background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border);">
+    <h2 class="mb-4" style="text-align: center;">
+        <i class="fas fa-handshake" style="color: var(--primary-color);"></i> Our Sponsors
+    </h2>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">
+        Proud partners helping make university events possible
+    </p>
+    <div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; align-items: center;">
+        <div style="text-align: center; padding: 1rem;">
+            <div
+                style="width: 80px; height: 80px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 12px; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-building fa-2x" style="color: white;"></i>
+            </div>
+            <strong>TechCorp</strong>
+        </div>
+        <div style="text-align: center; padding: 1rem;">
+            <div
+                style="width: 80px; height: 80px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 12px; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-rocket fa-2x" style="color: white;"></i>
+            </div>
+            <strong>FutureLabs</strong>
+        </div>
+        <div style="text-align: center; padding: 1rem;">
+            <div
+                style="width: 80px; height: 80px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 12px; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-graduation-cap fa-2x" style="color: white;"></i>
+            </div>
+            <strong>EduFirst</strong>
+        </div>
+        <div style="text-align: center; padding: 1rem;">
+            <div
+                style="width: 80px; height: 80px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 12px; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-globe fa-2x" style="color: white;"></i>
+            </div>
+            <strong>GlobalNet</strong>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('sponsor_login') }}" class="btn btn-outline">Become a Sponsor</a>
+    </div>
+</section>
+
+<!-- Volunteer Section -->
+<section style="margin-bottom: 4rem;">
+    <div class="card" style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; padding: 2rem;">
+        <div style="flex: 1; min-width: 280px;">
+            <h2 style="margin-bottom: 1rem;">
+                <i class="fas fa-hands-helping" style="color: var(--primary-color);"></i> Volunteer With Us
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">
+                Make a difference at university events! Join our volunteer team and gain valuable experience while
+                helping create memorable experiences for everyone.
+            </p>
+            <ul style="color: var(--text-muted); margin-bottom: 1.5rem; padding-left: 1.25rem;">
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--success-color);"></i>
+                    Flexible schedules</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--success-color);"></i>
+                    Earn certificates</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--success-color);"></i>
+                    Network with organizers</li>
+            </ul>
+            {% if session.get('user_id') %}
+            <a href="{{ url_for('volunteer_opportunities') }}" class="btn btn-primary">
+                <i class="fas fa-search"></i> Find Opportunities
+            </a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Login to Volunteer
+            </a>
+            {% endif %}
+        </div>
+        <div style="flex: 1; min-width: 280px; text-align: center;">
+            <div
+                style="width: 200px; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-users fa-5x" style="color: rgba(255,255,255,0.9);"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Speaker Section -->
+<section style="margin-bottom: 4rem;">
+    <div class="card"
+        style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap-reverse; padding: 2rem; background: linear-gradient(to right, #fff, #fefeff);">
+        <div style="flex: 1; min-width: 280px; text-align: center;">
+            <div
+                style="width: 200px; height: 200px; background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-microphone-alt fa-5x" style="color: rgba(255,255,255,0.9);"></i>
+            </div>
+        </div>
+        <div style="flex: 1; min-width: 280px;">
+            <h2 style="margin-bottom: 1rem;">
+                <i class="fas fa-podium" style="color: var(--accent-color);"></i> Become a Speaker
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">
+                Share your knowledge and inspire others! We are always looking for passionate speakers for workshops,
+                seminars, and panels.
+            </p>
+            <ul style="color: var(--text-muted); margin-bottom: 1.5rem; padding-left: 1.25rem;">
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent-color);"></i>
+                    Build your personal brand</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent-color);"></i>
+                    Share your expertise</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent-color);"></i>
+                    Connect with the community</li>
+            </ul>
+            <a href="{{ url_for('speaker_opportunities') }}" class="btn btn-outline"
+                style="border-color: var(--accent-color); color: var(--accent-color);">
+                <i class="fas fa-search"></i> Find Speaking Styles
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

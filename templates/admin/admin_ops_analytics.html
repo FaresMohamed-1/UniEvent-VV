@@ -1,0 +1,306 @@
+{% extends 'shared/base.html' %}
+{% macro render_multi_pagination(pagination, endpoint, page_arg) %}
+{% if pagination.pages > 1 %}
+<div class="pagination" style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem;">
+    {% if pagination.has_prev %}
+    <a href="{{ url_for(endpoint, **dict(request.args, **{page_arg: pagination.page - 1})) }}"
+        class="btn btn-outline">&laquo; Prev</a>
+    {% else %}
+    <span class="btn btn-outline disabled" style="opacity: 0.5; cursor: default;">&laquo; Prev</span>
+    {% endif %}
+
+    <span style="display: flex; align-items: center; padding: 0 0.5rem;">
+        Page {{ pagination.page }} of {{ pagination.pages }}
+    </span>
+
+    {% if pagination.has_next %}
+    <a href="{{ url_for(endpoint, **dict(request.args, **{page_arg: pagination.page + 1})) }}"
+        class="btn btn-outline">Next &raquo;</a>
+    {% else %}
+    <span class="btn btn-outline disabled" style="opacity: 0.5; cursor: default;">Next &raquo;</span>
+    {% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+{% from 'shared/pagination.html' import render_pagination %}
+
+{% block title %}Operations & Analytics{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">Operations & Analytics</h1>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<!-- Business Intelligence -->
+<div class="card mb-4">
+    <h2><i class="fas fa-chart-line"></i> Business Intelligence</h2>
+
+    <div class="grid" style="margin-top: 1rem; grid-template-columns: repeat(3, 1fr);">
+        <div style="text-align: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+            <div style="font-size: 1.5rem; font-weight: 700;">${{ "%.2f"|format(analytics.merch_aov) }}</div>
+            <small class="text-muted">Avg. Order Value</small>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+            <div style="font-size: 1.5rem; font-weight: 700;">{{ analytics.payment_failures }}</div>
+            <small class="text-muted">Payment Failures</small>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+            <div style="font-size: 1.5rem; font-weight: 700;">{{ analytics.online_vs_physical|length }}</div>
+            <small class="text-muted">Event Channels</small>
+        </div>
+    </div>
+
+    <h4 style="margin-top: 2rem;">Monthly Trends</h4>
+    <table class="table">
+        <tr>
+            <th>Month</th>
+            <th>Bookings</th>
+            <th>Revenue</th>
+        </tr>
+        {% for month in analytics.monthly_trends %}
+        <tr>
+            <td>{{ month.Month }}</td>
+            <td>{{ month.Bookings }}</td>
+            <td>${{ "%.2f"|format(month.Revenue) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h4 style="margin-top: 2rem;">Online vs Physical</h4>
+    <div style="display: flex; gap: 1rem;">
+        {% for channel in analytics.online_vs_physical %}
+        <div
+            style="padding: 1rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px; flex: 1;">
+            <strong>{{ channel.Venue_Type }}</strong><br>
+            Total: {{ channel.Event_Count }} | Completed: {{ channel.Completed }}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- E-commerce & Merchandising -->
+<div class="grid mb-4">
+    <div class="card">
+        <h3><i class="fas fa-shopping-bag"></i> Merchandise</h3>
+        <table class="table" style="margin-top: 1rem;">
+            <tr>
+                <th>Item</th>
+                <th>Stock</th>
+                <th>Price</th>
+            </tr>
+            {% for item in analytics.merch_categories %}
+            <tr>
+                <td>{{ item.Name }}</td>
+                <td>{{ item.Total_Stock }}</td>
+                <td>${{ "%.2f"|format(item.Price) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-gift"></i> Cross-Selling</h3>
+        <p class="text-muted">Users who booked events but no merch</p>
+        <ul style="margin-top: 1rem; max-height: 300px; overflow-y: auto;">
+            {% for opp in analytics.cross_sell %}
+            <li>{{ opp.User }} - {{ opp.Events_Booked }} events</li>
+            {% else %}
+            <li>No opportunities found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<!-- Sponsors & Partners -->
+<div class="card mb-4">
+    <h3><i class="fas fa-handshake"></i> Top Sponsors</h3>
+    <table class="table">
+        <tr>
+            <th>Sponsor</th>
+            <th>Events</th>
+            <th>Levels</th>
+        </tr>
+        {% for sponsor in analytics.top_sponsors %}
+        <tr style="border-bottom: 1px solid var(--glass-border);">
+            <td style="padding: 1rem;">{{ sponsor.Name }}</td>
+            <td style="padding: 1rem;">{{ sponsor.Events_Sponsored }}</td>
+            <td style="padding: 1rem;">{{ sponsor.Levels }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- Operations -->
+<div class="grid mb-4">
+    <div class="card">
+        <h3><i class="fas fa-bus"></i> Bus Utilization</h3>
+        <table class="table">
+            <tr>
+                <th>Vehicle</th>
+                <th>Driver</th>
+                <th>Capacity</th>
+                <th>Booked</th>
+                <th>%</th>
+            </tr>
+            {% for bus in analytics.bus_utilization.rows %}
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <td style="padding: 1rem;">{{ bus.Vehicle_Number }}</td>
+                <td style="padding: 1rem;">{{ bus.Driver_Name }}</td>
+                <td style="padding: 1rem;">{{ bus.Capacity }}</td>
+                <td style="padding: 1rem;">{{ bus.Booked }}</td>
+                <td style="padding: 1rem;"><strong>{{ bus.Utilization_Pct }}%</strong></td>
+            </tr>
+            {% endfor %}
+        </table>
+        {{ render_multi_pagination(analytics.bus_utilization, 'admin_ops_analytics', 'page_bus') }}
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-exclamation-triangle"></i> Nearing Capacity</h3>
+        <ul style="max-height: 300px; overflow-y: auto;">
+            {% for evt in analytics.nearing_capacity %}
+            <li>
+                <strong>{{ evt.Event_Name }}</strong><br>
+                <span class="badge badge-error">{{ evt.Fill_Rate }}% Full</span>
+                ({{ evt.Booked }}/{{ evt.Total_Capacity }})
+            </li>
+            {% else %}
+            <li>No events near capacity.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<!-- Seat Heatmap -->
+<div class="card mb-4">
+    <h3><i class="fas fa-th"></i> Seat Availability</h3>
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        {% for seat in analytics.seat_heatmap %}
+        <div class="{% if seat.Remaining < 10 %}seat-critical{% elif seat.Remaining < 50 %}seat-warning{% else %}seat-available{% endif %}"
+            style="padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+            <strong>{{ seat.Event_Name }}</strong><br>
+            <small>{{ seat.Type_Name }}: {{ seat.Remaining }}/{{ seat.Quantity_Available }} left</small>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Bookings & Scanning -->
+<div class="grid mb-4">
+    <div class="card">
+        <h3><i class="fas fa-users"></i> Bulk Bookings</h3>
+        <table class="table">
+            <tr>
+                <th>User</th>
+                <th>Event</th>
+                <th>Tickets</th>
+            </tr>
+            {% for bulk in analytics.bulk_bookings %}
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <td style="padding: 1rem;">{{ bulk.User }}</td>
+                <td style="padding: 1rem;">{{ bulk.Event_Name }}</td>
+                <td style="padding: 1rem;"><strong>{{ bulk.Ticket_Count }}</strong></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3" style="padding: 1rem;">No bulk bookings.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-qrcode"></i> Ticket Scanning</h3>
+        <table class="table">
+            <tr>
+                <th>Event</th>
+                <th>Scanned</th>
+                <th>Total</th>
+            </tr>
+            {% for scan in analytics.scanning_velocity %}
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <td style="padding: 1rem;">{{ scan.Event_Name }}</td>
+                <td style="padding: 1rem;">{{ scan.Scanned }}</td>
+                <td style="padding: 1rem;">{{ scan.Total_Tickets }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<!-- Ticket Scan Log (Paginated) -->
+<div class="card mb-4">
+    <h3><i class="fas fa-barcode"></i> Recent Scanning Activity</h3>
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Event</th>
+            <th>User</th>
+            <th>Scan Time</th>
+        </tr>
+        {% for scan in analytics.ticket_scanning.rows %}
+        <tr style="border-bottom: 1px solid var(--glass-border);">
+            <td style="padding: 1rem;">#{{ scan.Booking_ID }}</td>
+            <td style="padding: 1rem;">{{ scan.Event_Name }}</td>
+            <td style="padding: 1rem;">{{ scan.Email }}</td>
+            <td style="padding: 1rem;">{{ scan.Scan_Time }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {{ render_multi_pagination(analytics.ticket_scanning, 'admin_ops_analytics', 'page_scan') }}
+</div>
+
+<!-- User & Content -->
+<div class="grid mb-4">
+    <div class="card">
+        <h3><i class="fas fa-user-tag"></i> User Roles</h3>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            {% for role in analytics.role_distribution %}
+            <div style="flex: 1; text-align: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                <div style="font-size: 2rem; font-weight: 700;">{{ role.Count }}</div>
+                <small>{{ role.Role_Name }}</small>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-comment-dots"></i> Top Comments</h3>
+        <ul>
+            {% for comment in analytics.top_comments %}
+            <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                <strong>{{ comment.User }}</strong> on {{ comment.Event_Name }}<br>
+                <small>"{{ comment.Comment_Text[:100] }}..."</small>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<!-- Data Quality -->
+<div class="card">
+    <h3><i class="fas fa-bug"></i> Data Quality</h3>
+    <p class="text-muted">Users with conflicting event bookings</p>
+    <table class="table">
+        <tr>
+            <th>User</th>
+            <th>Event 1</th>
+            <th>Event 2</th>
+        </tr>
+        {% for conflict in analytics.double_bookings %}
+        <tr>
+            <td>{{ conflict.User }}</td>
+            <td>{{ conflict.Event1 }}</td>
+            <td>{{ conflict.Event2 }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No double-booking conflicts detected.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

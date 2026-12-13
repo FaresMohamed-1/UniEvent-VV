@@ -1,0 +1,49 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Order Details{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline mb-4">&larr; Back to Dashboard</a>
+
+    <div class="card">
+        <div style="display: flex; justify-content: variable; align-items: center; margin-bottom: 2rem;">
+            <h1>Order #{{ order.Order_ID }}</h1>
+            <span class="badge" style="background: var(--accent-color); color: white; margin-left: 1rem;">{{
+                order.Status }}</span>
+        </div>
+
+        <p><strong>Date:</strong> {{ order.Order_Date }}</p>
+
+        <h3 class="mt-4 mb-2">Items</h3>
+        <table class="table" style="width: 100%;">
+            <thead>
+                <tr style="border-bottom: 2px solid #eee;">
+                    <th style="padding: 0.5rem; text-align: left;">Item</th>
+                    <th style="padding: 0.5rem; text-align: center;">Qty</th>
+                    <th style="padding: 0.5rem; text-align: right;">Price</th>
+                    <th style="padding: 0.5rem; text-align: right;">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 1rem 0.5rem;">{{ item.Name }}</td>
+                    <td style="padding: 1rem 0.5rem; text-align: center;">{{ item.Quantity }}</td>
+                    <td style="padding: 1rem 0.5rem; text-align: right;">${{ "%.2f"|format(item.Price_At_Time) }}</td>
+                    <td style="padding: 1rem 0.5rem; text-align: right;">${{ "%.2f"|format(item.Price_At_Time *
+                        item.Quantity) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" style="padding: 1rem 0.5rem; text-align: right; font-weight: bold;">Total:</td>
+                    <td style="padding: 1rem 0.5rem; text-align: right; font-weight: bold;">${{
+                        "%.2f"|format(order.Total_Amount) }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% endblock %}

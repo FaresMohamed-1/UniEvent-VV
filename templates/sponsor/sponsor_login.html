@@ -1,0 +1,30 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Sponsor Login{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 500px; padding-top: 4rem;">
+    <div class="card" style="border: 1px solid var(--glass-border); background: var(--glass-bg);">
+        <h2 class="text-center mb-4">Partner With Us</h2>
+        <p class="text-center mb-4" style="color: var(--text-muted);">
+            Sign in to manage your sponsorships and support university events.
+        </p>
+
+        <form method="POST" action="{{ url_for('sponsor_login') }}">
+            <div class="form-group">
+                <label for="name">Company Name</label>
+                <input type="text" id="name" name="name" required placeholder="e.g. TechCorp Inc.">
+            </div>
+
+            <div class="form-group">
+                <label for="website">Website URL (Optional)</label>
+                <input type="url" id="website" name="website" placeholder="https://example.com">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-sign-in-alt"></i> Continue as Sponsor
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

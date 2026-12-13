@@ -1,0 +1,47 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Select Payment Method{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; padding-top: 2rem;">
+    <div class="card fade-in">
+        <h2 class="text-center mb-4">Choose Payment Method</h2>
+        <p class="text-center text-muted mb-4">How would you like to pay for your booking?</p>
+
+        <div class="row" style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+            <!-- Pay Online Option -->
+            <div class="col-md-5" style="flex: 1; min-width: 250px;">
+                <div class="card text-center h-100"
+                    style="border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05);">
+                    <div class="card-body">
+                        <i class="fas fa-credit-card fa-3x mb-3" style="color: var(--primary-color);"></i>
+                        <h3>Pay Online</h3>
+                        <p>Pay now securely with your credit/debit card.</p>
+                        <a href="{{ url_for('payment_online') }}" class="btn btn-primary d-block mt-3">Pay Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pay at Event Option -->
+            <div class="col-md-5" style="flex: 1; min-width: 250px;">
+                <div class="card text-center h-100"
+                    style="border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05);">
+                    <div class="card-body">
+                        <i class="fas fa-money-bill-wave fa-3x mb-3" style="color: var(--secondary-color);"></i>
+                        <h3>Pay at Event</h3>
+                        <p>Reserve your tickets now and pay pending amount at the venue.</p>
+                        <form action="{{ url_for('payment_at_event') }}" method="POST">
+                            <button type="submit" class="btn btn-outline d-block mt-3 w-100">Pay Later</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{{ url_for('view_cart') }}" class="btn"
+                style="background-color: var(--error-color); color: white;">Back to Cart</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

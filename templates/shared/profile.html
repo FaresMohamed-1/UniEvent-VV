@@ -1,0 +1,97 @@
+{% extends "shared/base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 2rem;">
+    <h2 class="mb-4">Account Management</h2>
+
+    <div style="display: grid; grid-template-columns: 300px 1fr; gap: 2rem;">
+        <!-- Left Column: Profile Card -->
+        <div class="card" style="text-align: center; height: fit-content;">
+            <div
+                style="position: relative; width: 150px; height: 150px; margin: 0 auto 1.5rem; border-radius: 50%; overflow: hidden; border: 4px solid var(--accent-color);">
+                {% if user.Profile_Picture %}
+                <img src="{{ url_for('static', filename=user.Profile_Picture) }}" alt="Profile"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+                {% else %}
+                <div
+                    style="width: 100%; height: 100%; background: var(--text-color); display: flex; align-items: center; justify-content: center; color: var(--bg-color); font-size: 3rem;">
+                    {{ user.First_Name[0] }}{{ user.Last_Name[0] }}
+                </div>
+                {% endif %}
+            </div>
+
+            <h3>{{ user.First_Name }} {{ user.Last_Name }}</h3>
+            <span class="badge"
+                style="background: var(--primary-color); color: white; margin-top: 0.5rem; display: inline-block;">
+                {% if user.Role_ID == 1 %}Student{% elif user.Role_ID == 2 %}Organizer{% else %}Admin{% endif %}
+            </span>
+            <p style="margin-top: 1rem; color: var(--text-muted);">{{ user.Email }}</p>
+        </div>
+
+        <!-- Right Column: Settings -->
+        <div class="card">
+            <!-- Tabs logic can be simple JS or CSS, using sections for now -->
+            <h3 class="mb-4" style="border-bottom: 2px solid var(--glass-border); padding-bottom: 0.5rem;">Edit Profile
+            </h3>
+
+            <form action="{{ url_for('profile') }}" method="POST" enctype="multipart/form-data">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" value="{{ user.First_Name }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" value="{{ user.Last_Name }}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" value="{{ user.Email }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone_number" value="{{ user.Phone_Number or '' }}"
+                        placeholder="+1234567890">
+                </div>
+
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea name="bio" rows="4"
+                        placeholder="Tell us about yourself...">{{ user.Bio or '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Update Profile Picture</label>
+                    <input type="file" name="profile_picture" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Save Changes</button>
+            </form>
+
+            <h3 class="mb-4"
+                style="border-bottom: 2px solid var(--glass-border); padding-bottom: 0.5rem; margin-top: 3rem;">Change
+                Password</h3>
+            <form action="{{ url_for('change_password') }}" method="POST">
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" name="current_password" required>
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" name="new_password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" name="confirm_password" required>
+                </div>
+                <button type="submit" class="btn btn-outline" style="margin-top: 1rem;">Update Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Speaker Opportunities{% endblock %}
+
+{% block content %}
+<div class="mb-5 text-center">
+    <h1 class="text-gradient">Speaker Opportunities</h1>
+    <p class="text-muted" style="max-width: 600px; margin: 0 auto;">
+        Share your voice with the university community. Browse upcoming events and submit your proposal to speak.
+    </p>
+</div>
+
+{% if events %}
+<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem;">
+    {% for event in events %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+            <div>
+                <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--primary-color);">
+                    {{ event.Venue_Type }}
+                </span>
+            </div>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">
+                <i class="fas fa-calendar-alt"></i> {{ event.Event_Date }}
+            </span>
+        </div>
+
+        <h3>{{ event.Event_Name }}</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">{{ event.Description[:150] }}...</p>
+
+        <div style="display: flex; gap: 1rem;">
+            <a href="{{ url_for('event_details', event_id=event.Event_ID) }}" class="btn btn-outline" style="flex: 1;">
+                Details
+            </a>
+            <a href="{{ url_for('speaker_apply_page', event_id=event.Event_ID) }}" class="btn btn-primary"
+                style="flex: 1;">
+                Apply to Speak
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card text-center" style="padding: 3rem;">
+    <i class="fas fa-microphone-slash fa-3x mb-3" style="color: var(--text-muted);"></i>
+    <h3>No Opportunities Available</h3>
+    <p class="text-muted">There are currently no events accepting speaker applications. Please check back later.</p>
+</div>
+{% endif %}
+
+<div style="margin-top: 3rem; text-align: center;">
+    <a href="{{ url_for('index') }}" class="btn btn-outline">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+</div>
+{% endblock %}

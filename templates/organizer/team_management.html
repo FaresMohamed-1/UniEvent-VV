@@ -1,0 +1,103 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Team Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <a href="{{ url_for('manage_event', event_id=event.Event_ID) }}"
+        style="color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Event Manager
+    </a>
+
+    <h1 class="mb-4">Team Management: {{ event.Event_Name }}</h1>
+
+    <div class="grid mb-4" style="grid-template-columns: 2fr 1fr; gap: 2rem;">
+        <!-- Volunteer List -->
+        <div class="card">
+            <h3>Assigned Volunteers</h3>
+
+            {% if team %}
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Volunteer</th>
+                            <th>Role / Task</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in team %}
+                        <tr>
+                            <td style="display: flex; align-items: center; gap: 0.5rem;">
+                                {% if member.Profile_Picture %}
+                                <img src="{{ url_for('static', filename=member.Profile_Picture) }}"
+                                    style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                                {% else %}
+                                <div
+                                    style="width: 30px; height: 30px; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-user" style="color: #999; font-size: 0.8rem;"></i>
+                                </div>
+                                {% endif %}
+                                <div>
+                                    <div style="font-weight: bold;">{{ member.First_Name }} {{ member.Last_Name }}</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">{{ member.Email }}</div>
+                                </div>
+                            </td>
+                            <td>{{ member.Task_Name }}</td>
+                            <td><span class="badge"
+                                    style="background: var(--success-bg); color: var(--success-color);">{{
+                                    member.Task_Status }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p style="color: var(--text-muted); padding: 2rem; text-align: center;">No volunteers assigned yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Add Volunteer -->
+        <div class="card">
+            <h3>Recruit Volunteer</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Search for a user by email/name and assign them a task.
+            </p>
+
+            <form action="{{ url_for('event_team', event_id=event.Event_ID) }}" method="GET"
+                style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                <input type="text" name="q" value="{{ query or '' }}" placeholder="Search name or email..."
+                    class="form-control">
+                <button type="submit" class="btn btn-outline"><i class="fas fa-search"></i></button>
+            </form>
+
+            {% if search_results %}
+            <div
+                style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px; padding: 0.5rem; max-height: 300px; overflow-y: auto;">
+                {% for user in search_results %}
+                <div
+                    style="padding: 0.5rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>{{ user.First_Name }} {{ user.Last_Name }}</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">{{ user.Email }}</div>
+                    </div>
+                </div>
+                <form action="{{ url_for('assign_task', event_id=event.Event_ID) }}" method="POST"
+                    style="margin-bottom: 0.5rem; padding: 0 0.5rem;">
+                    <input type="hidden" name="user_email" value="{{ user.Email }}">
+                    <input type="text" name="task_name" placeholder="Task (e.g. Check-in)" class="form-control"
+                        style="margin-bottom: 0.25rem; font-size: 0.9rem;" required>
+                    <input type="text" name="description" placeholder="Description (Optional)" class="form-control"
+                        style="margin-bottom: 0.25rem; font-size: 0.9rem;">
+                    <button type="submit" class="btn btn-primary btn-sm w-100">Assign</button>
+                </form>
+                {% endfor %}
+            </div>
+            {% elif query %}
+            <p style="font-size: 0.9rem;">No users found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

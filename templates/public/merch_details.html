@@ -1,0 +1,72 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}{{ item.Name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1000px; padding-top: 2rem;">
+    <a href="{{ url_for('shop') }}"
+        style="color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Merch
+    </a>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+        <!-- Image Section -->
+        <div
+            style="background: #f1f5f9; border-radius: 12px; height: 500px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--glass-border);">
+            {% if item.Image_Path %}
+            <img src="{{ url_for('static', filename=item.Image_Path) }}" alt="{{ item.Name }}"
+                style="width: 100%; height: 100%; object-fit: contain;">
+            {% else %}
+            <i class="fas fa-tshirt fa-5x" style="color: #cbd5e1;"></i>
+            {% endif %}
+        </div>
+
+        <!-- Details Section -->
+        <div>
+            <span class="badge"
+                style="background: rgba(220, 38, 38, 0.1); color: var(--primary-color); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 600; font-size: 0.875rem; margin-bottom: 1rem; display: inline-block;">{{
+                item.Category }}</span>
+
+            <h1 style="font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem;">{{ item.Name }}</h1>
+
+            <p style="font-size: 1.5rem; color: var(--text-color); font-weight: 600; margin-bottom: 2rem;">
+                ${{ "%.2f"|format(item.Price) }}
+            </p>
+
+            <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 3rem;">
+                {{ item.Description }}
+                {% if not item.Description %}
+                High-quality official university merchandise. Perfect for showing your school spirit!
+                {% endif %}
+            </p>
+
+            <div
+                style="background: white; padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: var(--glass-shadow);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <span style="font-weight: 600;">Availability</span>
+                    {% if item.Stock_Quantity > 0 %}
+                    <span style="color: var(--success-color); font-weight: 600;"><i class="fas fa-check-circle"></i> In
+                        Stock ({{ item.Stock_Quantity }})</span>
+                    {% else %}
+                    <span style="color: var(--error-color); font-weight: 600;"><i class="fas fa-times-circle"></i> Out
+                        of Stock</span>
+                    {% endif %}
+                </div>
+
+                {% if item.Stock_Quantity > 0 %}
+                <form action="{{ url_for('add_merch_to_cart', merch_id=item.Merch_ID) }}" method="POST">
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                        Add to Cart <i class="fas fa-shopping-cart" style="margin-left: 0.5rem;"></i>
+                    </button>
+                    <!-- Potential future improvement: Quantity selector -->
+                </form>
+                {% else %}
+                <button class="btn btn-outline" disabled
+                    style="width: 100%; cursor: not-allowed; opacity: 0.6;">Unavailable</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

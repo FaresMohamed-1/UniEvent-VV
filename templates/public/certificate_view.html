@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Attendance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:wght@400;700&family=Russo+One&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #1a202c;
+        }
+
+        .certificate-container {
+            width: 1000px;
+            height: 700px;
+            background: #fff;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            display: flex;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .content {
+            flex: 1;
+            padding: 3rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* DEFAULT / MODERN */
+        .template-modern {
+            background-image: url("{{ url_for('static', filename='assets/certificates/modern_bg.png') }}");
+        }
+
+        .template-modern .header-logo {
+            color: #5b21b6;
+        }
+
+        .template-modern h1 {
+            font-family: 'Outfit', sans-serif;
+            color: #171717;
+        }
+
+        /* ABSTRACT */
+        .template-abstract {
+            background-image: url("{{ url_for('static', filename='assets/certificates/abstract_bg.png') }}");
+        }
+
+        .template-abstract .header-logo {
+            color: #0284c7;
+        }
+
+        .template-abstract h1 {
+            letter-spacing: 2px;
+        }
+
+        /* SPORTS */
+        .template-sports {
+            background-image: url("{{ url_for('static', filename='assets/certificates/sports_bg.png') }}");
+        }
+
+        .template-sports h1 {
+            font-family: 'Russo One', sans-serif;
+            text-transform: uppercase;
+            font-style: italic;
+        }
+
+        .template-sports .recipient {
+            font-family: 'Russo One', sans-serif;
+        }
+
+        /* CLASSICAL */
+        .template-classical {
+            background-image: url("{{ url_for('static', filename='assets/certificates/classical_bg.png') }}");
+            background-size: 100% 100%;
+        }
+
+        .template-classical h1 {
+            font-family: 'Playfair Display', serif;
+            color: #854d0e;
+        }
+
+        .template-classical .recipient {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #1a202c;
+        }
+
+        .template-classical .sub-header {
+            border-color: #ca8a04;
+            color: #854d0e;
+        }
+
+        .template-classical .seal-icon {
+            border-color: #ca8a04;
+            color: #ca8a04;
+        }
+
+        /* Common Elements */
+        .header-logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .sub-header {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .recipient {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .meta-grid {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sig-line {
+            border-top: 2px solid #171717;
+            width: 200px;
+            margin-top: 3rem;
+            padding-top: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        @media print {
+            body {
+                background: none;
+                margin: 0;
+            }
+
+            .certificate-container {
+                width: 100%;
+                height: 100vh;
+                position: absolute;
+                top: 0;
+                left: 0;
+                box-shadow: none;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Apply theme class -->
+    <div class="certificate-container template-{{ theme_style|lower|default('modern') }}">
+
+        <!-- Content -->
+        <div class="content">
+            <div class="header-logo"><i class="fas fa-award"></i></div>
+            <h1>Certificate</h1>
+            <div class="sub-header">Of Appreciation</div>
+
+            <p class="certify-text">This certificate is proudly presented to</p>
+
+            <div class="recipient">{{ user_name }}</div>
+
+            <div class="description-text">
+                {% if task_name %}
+                For their outstanding contribution as a <strong>{{ task_name }}</strong>.
+                {% else %}
+                For successfully attending and participating in the event.
+                {% endif %}
+            </div>
+
+            <div class="event-highlight">{{ event_name }}</div>
+
+            <div class="meta-grid">
+                <div class="issue-date">
+                    <p style="text-transform: uppercase; font-size: 0.8rem; color: #718096; margin: 0;">Date</p>
+                    <p style="font-weight: 600; font-size: 1.1rem; margin: 0.2rem 0;">{{ event_date }}</p>
+                    <p style="font-size: 0.8rem; color: #a0aec0; margin: 0;">ID: {{ cert_id }}</p>
+                </div>
+
+                <div class="seal-area">
+                    <div class="seal-icon">
+                        <i class="fas fa-certificate" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+
+                <div class="signature-area">
+                    <div class="sig-line">Organizer Signature</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="no-print" style="position: fixed; bottom: 30px; right: 30px; z-index: 100;">
+        <button onclick="window.location.href='{{ url_for('download_certificate', cert_id=cert_id) }}';"
+            style="padding: 12px 24px; background: #dc2626; color: white; border: none; cursor: pointer; border-radius: 50px; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4); font-weight: 600; font-size: 1rem; transition: transform 0.2s;">
+            <i class="fas fa-file-pdf" style="margin-right: 8px;"></i> Download PDF
+        </button>
+    </div>
+
+    {% if theme_color %}
+    <style>
+        :root {
+            --cert-color: {
+                    {
+                    theme_color
+                }
+            }
+
+            ;
+        }
+
+        .header-logo,
+        .sub-header,
+        .recipient,
+        .seal-area,
+        .seal-icon {
+            color: var(--cert-color) !important;
+        }
+
+        .seal-icon,
+        button {
+            border-color: var(--cert-color) !important;
+        }
+
+        /* Update pattern color approximations if possible, or just accents */
+        /* For simplicity, we override the shape colors and backgrounds where applicable */
+        .shape {
+            background-color: var(--cert-color) !important;
+        }
+
+        /* Sidebars are complex geometric patterns in CSS. Hard to override gradient stops dynamically without many vars. */
+        /* We will simpler overlay a blend mode or just accept red base for now, but user asked to change color settings. */
+        /* Let's try to override the pattern gradients if possible using the var, but older browsers might struggle. */
+        /* Instead, we can apply a hue-rotate filter to the sidebar if we want to cheap-shift it? No, specific color needed. */
+
+        /* Re-defining pattern for theme color if we want to be thorough */
+        /* Or, simplified: */
+        .pattern {
+            background-image:
+                linear-gradient(30deg, var(--cert-color) 12%, transparent 12.5%, transparent 87%, var(--cert-color) 87.5%),
+                linear-gradient(150deg, var(--cert-color) 12%, transparent 12.5%, transparent 87%, var(--cert-color) 87.5%),
+                linear-gradient(30deg, var(--cert-color) 12%, transparent 12.5%, transparent 87%, var(--cert-color) 87.5%),
+                linear-gradient(150deg, var(--cert-color) 12%, transparent 12.5%, transparent 87%, var(--cert-color) 87.5%),
+                linear-gradient(60deg, var(--cert-color) 25%, transparent 25.5%, transparent 75%, var(--cert-color) 75%, var(--cert-color)),
+                linear-gradient(60deg, var(--cert-color) 25%, transparent 25.5%, transparent 75%, var(--cert-color) 75%, var(--cert-color)) !important;
+        }
+
+        button {
+            background-color: var(--cert-color) !important;
+        }
+    </style>
+    {% endif %}
+</body>
+
+</html>

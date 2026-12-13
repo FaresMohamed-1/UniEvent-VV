@@ -1,0 +1,60 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Admin - Refunds{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Refund Requests</h1>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+
+    <div class="card">
+        {% if refunds %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>User</th>
+                        <th>Event</th>
+                        <th>Amount</th>
+                        <th>Reason</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in refunds %}
+                    <tr>
+                        <td>{{ req.Request_Date }}</td>
+                        <td>{{ req.First_Name }} {{ req.Last_Name }}</td>
+                        <td>{{ req.Event_Name }}</td>
+                        <td>${{ "%.2f"|format(req.Total_Amount) }}</td>
+                        <td style="max-width: 300px; font-size: 0.9rem;">{{ req.Reason }}</td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <a href="{{ url_for('process_refund_request', request_id=req.Request_ID, status='Approved') }}"
+                                    class="btn btn-sm btn-primary"
+                                    style="background: var(--success-bg); color: var(--success-color); border: none;">
+                                    Approve
+                                </a>
+                                <a href="{{ url_for('process_refund_request', request_id=req.Request_ID, status='Rejected') }}"
+                                    class="btn btn-sm btn-outline"
+                                    style="color: var(--danger-color); border-color: var(--danger-color);">
+                                    Reject
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="text-align: center; color: var(--text-muted); padding: 2rem;">
+            No pending refund requests.
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

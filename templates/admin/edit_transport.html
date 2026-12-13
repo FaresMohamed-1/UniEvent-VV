@@ -1,0 +1,69 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Edit Transport{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-gradient">Edit Bus Transport</h1>
+    <a href="{{ url_for('admin_transport') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to
+        Transport List</a>
+</div>
+
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h3><i class="fas fa-bus"></i> Edit Transport Details</h3>
+
+    <form action="{{ url_for('edit_transport', transport_id=transport.Transport_ID) }}" method="POST"
+        style="margin-top: 1.5rem;">
+        <div style="display: grid; gap: 1.5rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Event</label>
+                <select name="event_id" required
+                    style="width: 100%; padding: 0.75rem; border: 1px solid var(--glass-border); border-radius: 8px;">
+                    {% for event in events %}
+                    <option value="{{ event.Event_ID }}" {% if event.Event_ID==transport.Event_ID %}selected{% endif %}>
+                        {{ event.Event_Name }} ({{ event.Event_Date }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Driver Name</label>
+                    <input type="text" name="driver_name" value="{{ transport.Driver_Name }}" required
+                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--glass-border); border-radius: 8px;">
+                </div>
+
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Vehicle Number</label>
+                    <input type="text" name="vehicle_number" value="{{ transport.Vehicle_Number }}" required
+                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--glass-border); border-radius: 8px;">
+                </div>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Capacity</label>
+                <input type="number" name="capacity" value="{{ transport.Capacity }}" required min="1"
+                    style="width: 100%; padding: 0.75rem; border: 1px solid var(--glass-border); border-radius: 8px;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Route Information</label>
+                <input type="text" name="route_info" value="{{ transport.Route_Info }}" required
+                    placeholder="e.g., Campus Main Gate → Event Venue"
+                    style="width: 100%; padding: 0.75rem; border: 1px solid var(--glass-border); border-radius: 8px;">
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a href="{{ url_for('admin_transport') }}" class="btn btn-outline" style="flex: 1; text-align: center;">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

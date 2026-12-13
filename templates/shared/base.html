@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniEvent - {% block title %}Manage University Events{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .notif-badge {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 5px;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -5px;
+            right: -10px;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        /* Floating Alert CSS (iOS 25 Style) */
+        .floating-alert.success,
+        .floating-alert.payment {
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-alert.error {
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-alert.info,
+        .floating-alert.event_create {
+            background: rgba(59, 130, 246, 0.9);
+            color: white;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-alert.certificate {
+            background: rgba(147, 51, 234, 0.9);
+            /* Purple */
+            color: white;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-alert.ticket {
+            background: rgba(0, 0, 0, 0.85);
+            /* Black */
+            color: white;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-alert.volunteer,
+        .floating-alert.application {
+            background: rgba(220, 38, 38, 0.9);
+            /* Red */
+            color: white;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-alert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            width: 380px;
+            max-width: 90%;
+            padding: 12px 18px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.75);
+            /* Light Glass */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideDown 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            color: white;
+            /* Force white text */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Override inner text colors to be white explicitly */
+        .floating-alert .alert-title {
+            color: white !important;
+        }
+
+        .floating-alert .alert-body {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .floating-alert .alert-time {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+
+        .floating-alert .close-alert {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .floating-alert .close-alert:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+        }
+
+        .alert-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.2);
+            /* Generic translucent background for icon */
+        }
+
+        /* Remove specific icon bg colors since the whole alert is colored now */
+        .floating-alert.success .alert-icon-box,
+        .floating-alert.error .alert-icon-box,
+        .floating-alert.info .alert-icon-box {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .alert-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            line-height: 1.2;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .alert-body {
+            font-size: 0.85rem;
+            color: white;
+        }
+
+        .alert-time {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+            align-self: flex-start;
+            margin-top: 2px;
+        }
+
+        @keyframes slideDown {
+            from {
+                top: -80px;
+                opacity: 0;
+                transform: translateX(-50%) scale(0.95);
+            }
+
+            to {
+                top: 20px;
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        .close-alert {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            margin-left: auto;
+            /* Push to right if flex container allows, though we have absolute/flex gap */
+        }
+
+        .close-alert:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- Floating Notifications -->
+    <div id="notification-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        {% if category != 'login_error' %}
+        <div class="floating-alert {{ category }}" onclick="goToNotifications()" style="cursor: pointer;">
+            <!-- Icon -->
+            <div class="alert-icon-box">
+                {% if category == 'success' %} <i class="fas fa-check"></i>
+                {% elif category == 'error' %} <i class="fas fa-exclamation"></i>
+                {% elif category == 'volunteer' or category == 'application' %} <i
+                    class="fas fa-hand-holding-heart"></i>
+                {% elif category == 'ticket' %} <i class="fas fa-ticket-alt"></i>
+                {% elif category == 'certificate' %} <i class="fas fa-award"></i>
+                {% elif category == 'payment' %} <i class="fas fa-credit-card"></i>
+                {% elif category == 'event_create' %} <i class="fas fa-calendar-plus"></i>
+                {% else %} <i class="fas fa-info"></i> {% endif %}
+            </div>
+
+            <!-- Content -->
+            <div class="alert-content">
+                <div class="alert-title">
+                    {% if category == 'success' %}Success
+                    {% elif category == 'error' %}Error
+                    {% elif category == 'volunteer' or category == 'application' %}Volunteer/Speaker
+                    {% elif category == 'ticket' %}Ticket
+                    {% elif category == 'certificate' %}Certificate
+                    {% elif category == 'payment' %}Payment
+                    {% elif category == 'event_create' %}Event Created
+                    {% else %}Info{% endif %}
+                </div>
+                <div class="alert-body">{{ message | safe }}</div>
+            </div>
+
+            <!-- Time -->
+            <div class="alert-time">now</div>
+
+            <!-- Close Button (stops redirect) -->
+            <button class="close-alert" onclick="event.stopPropagation(); this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="{{ url_for('index') }}" class="logo">
+                    <img src="{{ url_for('static', filename='logo_new.png') }}" alt="UniEvent" style="height: 70px;">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('index') }}">Events</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    {% if session.get('role_id') != 3 %}
+                    <li><a href="{{ url_for('shop') }}">Merch</a></li>
+                    {% endif %}
+                    <li>
+                        <a href="{{ url_for('notifications') }}">
+                            <i class="fas fa-bell"></i>
+                            {% if unread_notifs > 0 %}
+                            <span class="notif-badge">{{ unread_notifs }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    {% if session.get('role_id') != 3 %}
+                    <li><a href="{{ url_for('view_cart') }}" title="Cart"><i class="fas fa-shopping-cart"></i></a></li>
+                    {% endif %}
+
+                    {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('dashboard') }}" class="active">Dashboard</a></li>
+                    <li><a href="{{ url_for('profile') }}" title="My Profile"><i class="fas fa-user"></i></a></li>
+                    <li><a href="{{ url_for('logout') }}" class="btn btn-outline"
+                            style="padding: 0.5rem 1rem;">Logout</a></li>
+                    {% else %}
+                    <li><a href="{{ url_for('login') }}">Login</a></li>
+                    <li><a href="{{ url_for('register') }}" class="btn btn-primary">Sign Up</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mt-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="container mt-4"
+        style="text-align: center; padding: 2rem 0; color: var(--text-muted); border-top: 1px solid var(--glass-border);">
+        <p>&copy; 2025 UniEvent. All rights reserved.</p>
+    </footer>
+
+    <!-- Global Confirmation Modal -->
+    <div id="confirmModal"
+        style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(5px);">
+        <div
+            style="background-color: white; margin: 15% auto; padding: 2rem; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+            <div style="margin-bottom: 1.5rem;">
+                <i class="fas fa-exclamation-circle" style="font-size: 3rem; color: var(--primary-color);"></i>
+            </div>
+            <h3 id="confirmTitle" style="margin-bottom: 0.5rem; color: #1f2937;">Confirm Action</h3>
+            <p id="confirmMessage" style="color: #6b7280; margin-bottom: 2rem;">Are you sure you want to proceed?</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button onclick="closeConfirmModal()" class="btn btn-outline" style="flex: 1;">No, Cancel</button>
+                <button id="confirmBtn" class="btn btn-primary" style="flex: 1;">Yes, Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        let targetFormId = null;
+
+        function confirmAction(event, formId, message) {
+            event.preventDefault();
+            targetFormId = formId;
+            if (message) {
+                document.getElementById('confirmMessage').textContent = message;
+            } else {
+                document.getElementById('confirmMessage').textContent = "Are you sure you want to proceed?";
+            }
+            document.getElementById('confirmModal').style.display = 'block';
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            targetFormId = null;
+        }
+
+        document.getElementById('confirmBtn').onclick = function () {
+            if (targetFormId) {
+                document.getElementById(targetFormId).submit();
+            }
+            closeConfirmModal();
+        };
+
+        // Close on outside click
+        window.onclick = function (event) {
+            const modal = document.getElementById('confirmModal');
+            if (event.target == modal) {
+                closeConfirmModal();
+            }
+        }
+
+        // Auto-dismiss notifications
+        document.addEventListener('DOMContentLoaded', () => {
+            const alerts = document.querySelectorAll('.floating-alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => alert.remove(), 500);
+                }, 6000); // 6 seconds
+            });
+        });
+
+        function goToNotifications() {
+            window.location.href = "{{ url_for('notifications') }}";
+        }
+    </script>
+</body>
+
+</html>

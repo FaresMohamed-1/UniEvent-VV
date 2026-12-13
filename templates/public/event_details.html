@@ -1,0 +1,245 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}{{ event.Event_Name }}{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            <div
+                style="height: 300px; background: #eee; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                {% if event.Poster_Image %}
+                <img src="{{ url_for('static', filename=event.Poster_Image) }}" alt="{{ event.Event_Name }}"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+                {% else %}
+                <i class="fas fa-image fa-3x" style="color: #ccc;"></i>
+                {% endif %}
+            </div>
+        </div>
+        <div style="flex: 1; min-width: 300px;">
+            <span style="color: var(--primary-color); font-weight: 600; text-transform: uppercase;">{{ event.Venue_Type
+                }} Event</span>
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; line-height: 1.2;">{{ event.Event_Name }}</h1>
+
+            <div style="margin: 1.5rem 0; color: var(--text-muted);">
+                <p><i class="fas fa-calendar"></i> {{ event.Event_Date }} | {{ event.Start_Time }} - {{ event.End_Time
+                    }}</p>
+                <p><i class="fas fa-map-marker-alt"></i> {{ event.Location_Address if event.Venue_Type == 'Physical'
+                    else 'Online' }}</p>
+            </div>
+
+            <hr style="border-top: 1px solid #eee; margin: 1rem 0;">
+
+            <!-- Booking Section - Hidden for Admins -->
+            {% if session.get('role_id') != 3 %}
+            <h3>Book Tickets</h3>
+            {% if seats %}
+
+            {% if event.Venue_Type == 'Physical' %}
+            <div class="alert alert-info">
+                <i class="fas fa-chair"></i> This event has reserved seating.
+            </div>
+            <a href="{{ url_for('select_seats_page', event_id=event.Event_ID) }}" class="btn btn-primary w-100"
+                style="font-size: 1.25rem; padding: 1rem;">
+                <i class="fas fa-map-marked-alt"></i> Select Seats
+            </a>
+            {% else %}
+            <!-- Traditional Quantity Booking -->
+            <form id="bookingForm" action="{{ url_for('add_to_cart', event_id=event.Event_ID) }}" method="POST">
+                <div style="margin-bottom: 1rem; border: 1px solid #ddd; padding: 1rem; border-radius: 8px;">
+                    {% for seat_type in seats %}
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; border-bottom: 1px solid #eee;">
+                        <div>
+                            <strong>{{ seat_type.Type_Name }}</strong><br>
+                            <small style="color: var(--text-muted);">
+                                ${{ "%.2f"|format(seat_type.Price) }} per ticket |
+                                {{ seat_type.Quantity_Available - seat_type.Quantity_Sold }} available
+                            </small>
+                        </div>
+                        <div>
+                            <input type="number" name="quantity_{{ seat_type.Type_ID }}"
+                                id="qty_{{ seat_type.Type_ID }}" min="0"
+                                max="{{ seat_type.Quantity_Available - seat_type.Quantity_Sold }}" value="0"
+                                data-price="{{ seat_type.Price }}" data-type-id="{{ seat_type.Type_ID }}"
+                                onchange="calculateTotal()"
+                                style="width: 80px; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Transport Selection -->
+                {% if transport %}
+                <div
+                    style="margin-bottom: 1rem; border: 1px solid #ddd; padding: 1rem; border-radius: 8px; background: #fafafa;">
+                    <h4 style="margin-bottom: 0.5rem;"><i class="fas fa-bus"></i> Transport Options</h4>
+                    <select name="transport_id"
+                        style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                        <option value="">-- No Transport Needed --</option>
+                        {% for bus in transport %}
+                        <option value="{{ bus.Transport_ID }}">
+                            {{ bus.Route_Info }} ({{ bus.Vehicle_Number }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <input type="text" id="promo_code" name="promo_code" placeholder="Promo Code?"
+                        style="width: auto; display: inline-block;">
+                    <button type="button" class="btn btn-outline" onclick="applyPromo()">Apply</button>
+                    <span id="promo_msg" style="margin-left: 0.5rem; font-weight: 600;"></span>
+                </div>
+
+                <div style="margin-bottom: 1rem; font-size: 1.25rem; font-weight: 700;">
+                    Total: $<span id="total_price">0.00</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-cart-plus"></i> Add
+                    to Cart</button>
+            </form>
+            {% endif %}
+
+            {% else %}
+            <p style="color: var(--error-color);">Sold Out or No Seats Available.</p>
+            {% endif %}
+            {% else %}
+            <!-- Admin View: Show event info only -->
+            <div style="padding: 1rem; background: rgba(220, 38, 38, 0.1); border-radius: 8px; text-align: center;">
+                <i class="fas fa-info-circle"></i> Admin View - Booking disabled
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Info Grid -->
+<div class="grid">
+    <div class="card" style="grid-column: span 2;">
+        <h2>About & Speakers</h2>
+        <p style="margin-top: 1rem;">{{ event.Description }}</p>
+
+        {% if speakers %}
+        <h3 class="mt-4">Speakers</h3>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            {% for speaker in speakers %}
+            <div style="padding: 1rem; background: #f9f9f9; border-radius: 8px;">
+                <strong>{{ speaker.First_Name }} {{ speaker.Last_Name }}</strong>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">{{ speaker.Bio }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if materials %}
+        <h3 class="mt-4">Event Materials</h3>
+        <ul style="margin-top: 0.5rem;">
+            {% for mat in materials %}
+            <li><a href="{{ mat.File_Path }}" download style="color: var(--primary-color);">{{ mat.Title }}</a></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Sponsors</h2>
+        {% if sponsors %}
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+            {% for sponsor in sponsors %}
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <!-- Placeholder Logo -->
+                <div style="width: 50px; height: 50px; background: #eee; border-radius: 4px;"></div>
+                <div>
+                    <strong>{{ sponsor.Name }}</strong><br>
+                    {% if sponsor.Website_Link %}
+                    <a href="{{ sponsor.Website_Link }}" target="_blank" rel="noopener noreferrer"
+                        style="font-size: 0.9rem;">Visit Website</a>
+                    {% else %}
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">No website available</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p style="color: var(--text-muted); margin-top: 1rem;">No sponsors yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Comments Section -->
+<div class="card" style="grid-column: span 2;">
+    <h3>Comments</h3>
+    <div id="comments-section" style="max-height: 300px; overflow-y: auto; margin-bottom: 1rem;">
+        {% if comments %}
+        {% for comment in comments %}
+        <div style="border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+            <strong>{{ comment.First_Name }} {{ comment.Last_Name }}</strong> <small style="color: #aaa;">{{
+                comment.Created_At }}</small>
+            <p style="margin: 0.25rem 0;">{{ comment.Comment_Text }}</p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p style="color: var(--text-muted);">No comments yet. Be the first!</p>
+        {% endif %}
+    </div>
+
+    {% if session.get('user_id') %}
+    <form action="{{ url_for('post_comment', event_id=event.Event_ID) }}" method="POST">
+        <div class="form-group">
+            <textarea name="comment" placeholder="Leave a comment..." rows="3"
+                style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-outline btn-sm" style="margin-top: 0.5rem;">Post Comment</button>
+    </form>
+    {% else %}
+    <p><a href="{{ url_for('login') }}">Login</a> to comment.</p>
+    {% endif %}
+</div>
+</div>
+
+<script>
+    let currentDiscount = 0;
+
+    function calculateTotal() {
+        const quantityInputs = document.querySelectorAll('input[type="number"][name^="quantity_"]');
+        let total = 0;
+        quantityInputs.forEach(input => {
+            const qty = parseInt(input.value) || 0;
+            const price = parseFloat(input.dataset.price) || 0;
+            total += qty * price;
+        });
+
+        // Apply discount
+        total = total * (1 - currentDiscount / 100);
+
+        document.getElementById('total_price').textContent = total.toFixed(2);
+    }
+
+    function applyPromo() {
+        const code = document.getElementById('promo_code').value;
+        fetch('/api/validate_promo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: code })
+        })
+            .then(response => response.json())
+            .then(data => {
+                const msg = document.getElementById('promo_msg');
+                if (data.valid) {
+                    currentDiscount = data.discount;
+                    msg.style.color = 'var(--success-color)';
+                    msg.textContent = `${data.discount}% Off Applied!`;
+                    calculateTotal();
+                } else {
+                    currentDiscount = 0;
+                    msg.style.color = 'var(--error-color)';
+                    msg.textContent = 'Invalid Code';
+                    calculateTotal();
+                }
+            });
+    }
+</script>
+{% endblock %}

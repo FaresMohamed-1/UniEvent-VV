@@ -1,0 +1,77 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Loyalty Program{% endblock %}
+
+{% block content %}
+<div class="container" style="text-align: center; max-width: 800px; padding-top: 3rem;">
+    <a href="{{ url_for('dashboard') }}"
+        style="color: var(--text-muted); text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <h1 class="mb-4"
+        style="font-size: 3rem; background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Loyalty Program</h1>
+    <p class="mb-4" style="font-size: 1.25rem;">Earn rewards and badges by attending more events!</p>
+
+    <div class="card" style="padding: 3rem;">
+        <h2 style="margin-bottom: 1rem;">Your Status</h2>
+        <div style="font-size: 4rem; font-weight: 800; color: var(--primary-color);">{{ loyalty_stats.bookings }}</div>
+        <p style="text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Events Attended</p>
+
+        <div style="margin-top: 1.5rem;">
+            <span class="badge"
+                style="background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: white; padding: 0.8rem 1.5rem; font-size: 1.5rem;">
+                <i class="fas fa-crown"></i> {{ loyalty_stats.level }}
+            </span>
+        </div>
+
+        <div style="margin: 3rem 0;">
+            {% if loyalty_stats.level == 'Legend' %}
+            <div style="animation: bounce 2s infinite;">
+                <i class="fas fa-medal fa-7x"
+                    style="color: #ffd700; filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));"></i>
+                <h3 style="margin-top: 1.5rem; color: #b8860b; font-size: 2rem;">YOU ARE A LEGEND!</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">You have reached the highest tier!</p>
+                <form action="{{ url_for('claim_gift') }}" method="POST" style="margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="font-size: 1.25rem; padding: 1rem 2rem;">
+                        <i class="fas fa-gift"></i> Claim Your Reward
+                    </button>
+                </form>
+            </div>
+            {% else %}
+            <div style="filter: grayscale(0); opacity: 1;">
+                <i class="fas fa-chart-line fa-5x" style="color: var(--primary-color); margin-bottom: 1rem;"></i>
+                <h3 style="margin-top: 0.5rem; color: var(--text-color);">Level Up!</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">
+                    Attend <strong>{{ loyalty_stats.next_threshold - loyalty_stats.bookings }}</strong> more events to
+                    reach
+                    <span style="color: var(--primary-color); font-weight: bold;">{{ loyalty_stats.next_level }}</span>
+                    status!
+                </p>
+                <div
+                    style="background: #eee; border-radius: 10px; height: 20px; width: 60%; margin: 1.5rem auto; overflow: hidden;">
+                    <div
+                        style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); height: 100%; width: {{ loyalty_stats.progress }}%;">
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes bounce {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+</style>
+{% endblock %}
