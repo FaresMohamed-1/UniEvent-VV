@@ -872,6 +872,16 @@ def verify_ticket_code(code):
 
 def check_in_ticket(code, organizer_id):
     conn = get_db_connection()
+    ticket = conn.execute("SELECT Status FROM TICKET WHERE Ticket_Code = ?", (code,)).fetchone()
+    if not ticket:
+        conn.close()
+        return "invalid"
+    if ticket['Status'] == 'Used':
+        conn.close()
+        return "used"
+    if ticket['Status'] == 'Cancelled':
+        conn.close()
+        return "cancelled"
     conn.execute("UPDATE TICKET SET Status = 'Used' WHERE Ticket_Code = ?", (code,))
     conn.commit()
     conn.close()
