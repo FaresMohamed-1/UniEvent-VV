@@ -1,0 +1,36 @@
+
+✓ main CI · 49115787585
+Triggered via push about 3 minutes ago
+
+JOBS
+✓ test in 1m35s (ID 151085619169)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install
+  ✓ Static analysis
+  ✓ Test environment checks
+  ✓ Component tests
+  ✓ Integration tests
+  ✓ System tests
+  ✓ Acceptance and BDD tests
+  ✓ Keep the test reports
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+test: .github#2
+
+
+
+--- Result lines from the log ---
+Static analysis	2026-12-13T13:32:08.0692774Z 19 findings, 0 new
+Test environment checks	2026-12-13T13:32:09.7710438Z ============================== 6 passed in 0.54s ===============================
+Component tests	2026-12-13T13:32:12.8832756Z ======================== 28 passed, 3 xfailed in 2.18s =========================
+Integration tests	2026-12-13T13:32:32.1310953Z ======================= 82 passed, 16 xfailed in 18.19s ========================
+System tests	2026-12-13T13:32:54.2288206Z ============================= 11 passed in 21.18s ==============================
+Acceptance and BDD tests	2026-12-13T13:32:57.8925792Z ============================== 14 passed in 2.75s ==============================
+
+https://github.com/FaresMohamed-1/UniEvent-VV/actions/runs/49115787585

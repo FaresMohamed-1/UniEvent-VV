@@ -141,10 +141,10 @@ Minimums are from the brief. Aim slightly higher. Each parameterized case counts
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 9.1 | GitHub Actions on every push: install → static analysis → component → integration → system → acceptance. Stop when a required stage fails. | MA | Pipeline runs |
-| 9.2 | Mark tests for defects you will not fix as expected failures (`xfail(strict=True)`) with the defect ID. | MA | Pipeline can pass without hiding anything |
-| 9.3 | Capture one successful run. | MA | Screenshot or link saved |
-| 9.4 | Break something on a separate branch, push, and capture the failing run. | MA | Screenshot or link saved |
+| ✅ 9.1 | GitHub Actions on every push: install → static analysis → component → integration → system → acceptance. Stop when a required stage fails. | MA | Pipeline runs |
+| ✅ 9.2 | Mark tests for defects you will not fix as expected failures (`xfail(strict=True)`) with the defect ID. | MA | Pipeline can pass without hiding anything |
+| ✅ 9.3 | Capture one successful run. | MA | Screenshot or link saved |
+| ✅ 9.4 | Break something on a separate branch, push, and capture the failing run. | MA | Screenshot or link saved |
 
 Set up a basic version of 9.1 right after 5.5 so every later push is checked.
 

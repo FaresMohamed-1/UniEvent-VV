@@ -72,4 +72,5 @@ Tests are grouped by level in `tests/`. Tests for the open Medium and Low defect
 | White-box coverage | [docs/coverage.md](docs/coverage.md) |
 | Defect summary and root causes | [docs/defect-analysis.md](docs/defect-analysis.md) |
 | TDD cycles | [docs/tdd.md](docs/tdd.md) |
+| Continuous integration and run evidence | [docs/ci.md](docs/ci.md) |
 | Task plan | [TASKS.md](Verfication%20and%20Validation%20Project/TASKS.md) |
