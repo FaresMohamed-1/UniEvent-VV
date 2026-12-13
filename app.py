@@ -132,6 +132,12 @@ def login():
 def register():
     if request.method == 'POST':
         password = request.form['password']
+        role = request.form.get('role', '1')
+
+        # Only students and organizers can sign themselves up
+        if role not in ('1', '2'):
+            flash('Please choose Student or Organizer.', 'error')
+            return render_template('public/register.html')
         
         # Password Validation
         if len(password) < 8:
@@ -145,7 +151,7 @@ def register():
         elif not re.search(r"[\W_]", password): # \W matches anything not a letter/digit/underscore. Underscore included for safety.
             flash('Password must contain at least one special character.', 'error')
         
-        elif register_user(request.form['first_name'], request.form['last_name'], request.form['email'], generate_password_hash(password), request.form.get('role', 1)):
+        elif register_user(request.form['first_name'], request.form['last_name'], request.form['email'], generate_password_hash(password), int(role)):
             flash('Registration successful!', 'success')
             return redirect(url_for('login'))
         flash('Email already registered.', 'error')

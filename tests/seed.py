@@ -2,10 +2,11 @@
 
 Reset a database by hand with:  python -m tests.seed path/to/test.db
 """
-from werkzeug.security import generate_password_hash
 import os
 import sys
 from datetime import date, timedelta
+
+from werkzeug.security import generate_password_hash
 
 import database
 
