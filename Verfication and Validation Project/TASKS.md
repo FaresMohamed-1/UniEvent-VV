@@ -52,12 +52,12 @@ Requirement numbers are the ones in your *UniEvent System Description*.
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 1.1 | Rewrite FR1–FR9 and FR11–FR19 so each is testable, with exact expected behaviour. | All | Every in-scope requirement has a pass/fail rule |
+| ✅ 1.1 | Rewrite FR1–FR9 and FR11–FR19 so each is testable, with exact expected behaviour. | All | Every in-scope requirement has a pass/fail rule |
 | 1.2 | Decide the bounded values and rules (proposals below) and record them. | All | Agreed and written down |
-| 1.3 | Draw the architecture diagram showing the data passed between modules. | JZ | Diagram committed |
-| 1.4 | Write the system description and README (version, setup, test command, members, contributions). | JZ | A teammate can set up from the README alone |
-| 1.5 | Write the test plan: objectives, scope, exclusions, environment, tools, responsibilities, schedule, entry and exit criteria. | FM | All nine headings filled |
-| 1.6 | Write the risk register: at least 10 risks with likelihood, impact, priority and testing response. | All | 10+ rows, each linked to a planned test |
+| ✅ 1.3 | Draw the architecture diagram showing the data passed between modules. | JZ | Diagram committed |
+| ✅ 1.4 | Write the system description and README (version, setup, test command, members, contributions). | JZ | A teammate can set up from the README alone |
+| ✅ 1.5 | Write the test plan: objectives, scope, exclusions, environment, tools, responsibilities, schedule, entry and exit criteria. | FM | All nine headings filled |
+| ✅ 1.6 | Write the risk register: at least 10 risks with likelihood, impact, priority and testing response. | All | 10+ rows, each linked to a planned test |
 
 **Proposed expected behaviour for 1.2** (your requirements do not state these numbers):
 
