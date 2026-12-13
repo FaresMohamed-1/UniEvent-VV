@@ -1,0 +1,20 @@
+"""Every test gets its own fresh database; the real unievent.db is never used."""
+import pytest
+
+import database
+from app import app as flask_app
+from tests import seed
+
+
+@pytest.fixture(autouse=True)
+def db_path(tmp_path, monkeypatch):
+    path = str(tmp_path / "test.db")
+    seed.build_database(path)
+    monkeypatch.setattr(database, "DB_NAME", path)
+    return path
+
+
+@pytest.fixture
+def client():
+    flask_app.config.update(TESTING=True)
+    return flask_app.test_client()

@@ -1,0 +1,10 @@
+# Needed to test UniEvent. After installing, run once: python -m playwright install chromium
+-r requirements.txt
+pytest==9.1.1
+pytest-cov==7.1.0
+coverage==7.18.0
+pytest-bdd==9.0.1
+playwright==1.63.0
+ruff==0.17.7
+bandit==1.9.4
+locust==2.48.0

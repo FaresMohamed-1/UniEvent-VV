@@ -1,0 +1,6 @@
+# Needed to run UniEvent (tested with Python 3.14.2)
+Flask==3.1.2
+Werkzeug==3.1.5
+fpdf2==2.8.5
+qrcode==8.2
+pillow==13.0.0

@@ -41,12 +41,12 @@ Requirement numbers are the ones in your *UniEvent System Description*.
 | # | Task | Owner | Done when |
 |---|---|---|---|
 | 0.1 | Confirm the instructor approved the system, scope and requirements. Send the narrowed scope above if not. | FM | Approval received |
-| 0.2 | Create one Git repository for the project folder and push it to GitHub. Add all three members. | FM | Everyone can clone and push |
-| 0.3 | Before the first commit, ignore `unievent.db`, `__pycache__/`, `tmp/`, and uploaded CVs and profile pictures in `static/uploads/`. | FM | No personal data or database in history |
-| 0.4 | Add `requirements.txt` with pinned versions. | MA | A fresh virtual environment installs and runs the app |
-| 0.5 | Install the tools: pytest, pytest-cov, pytest-bdd, Playwright, Ruff, Bandit, Locust. | All | Each tool prints its version |
-| 0.6 | Make test data resettable: tests use a temporary database (override `database.DB_NAME`) seeded with known users, events, seats and promo codes. | MA | Two runs in a row give the same result and `unievent.db` is unchanged |
-| 0.7 | Tag the untouched version `baseline-v1.0`. | FM | Tag is on GitHub |
+| ✅ 0.2 | Create one Git repository for the project folder and push it to GitHub. Add all three members. | FM | Everyone can clone and push |
+| ✅ 0.3 | Before the first commit, ignore `unievent.db`, `__pycache__/`, `tmp/`, and uploaded CVs and profile pictures in `static/uploads/`. | FM | No personal data or database in history |
+| ✅ 0.4 | Add `requirements.txt` with pinned versions. | MA | A fresh virtual environment installs and runs the app |
+| ✅ 0.5 | Install the tools: pytest, pytest-cov, pytest-bdd, Playwright, Ruff, Bandit, Locust. | All | Each tool prints its version |
+| ✅ 0.6 | Make test data resettable: tests use a temporary database (override `database.DB_NAME`) seeded with known users, events, seats and promo codes. | MA | Two runs in a row give the same result and `unievent.db` is unchanged |
+| ✅ 0.7 | Tag the untouched version `baseline-v1.0`. | FM | Tag is on GitHub |
 
 ## Phase 1: Requirements and planning
 
