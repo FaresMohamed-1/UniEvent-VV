@@ -157,6 +157,10 @@ def register():
         flash('Email already registered.', 'error')
     return render_template('public/register.html')
 
+def send_reset_link(email, link):
+    """Stands in for email: the link goes to the server console, never to the page."""
+    app.logger.warning("SIMULATED EMAIL to %s: reset your password at %s", email, link)
+
 @app.route('/forgot-password', methods=['GET', 'POST'])
 def forgot_password():
     if request.method == 'POST':
@@ -171,10 +175,9 @@ def forgot_password():
         if user:
             set_reset_token(email, token)
             reset_link = url_for('reset_password', token=token, _external=True)
-            # SIMULATION: In a real app, send email. Here, flash the link.
-            flash(f"Password reset link (SIMULATED): <a href='{reset_link}' style='font-weight:bold; text-decoration:underline;'>Click here to reset</a>", 'success')
-        else:
-            flash('If that email exists, a reset link has been sent.', 'success')
+            send_reset_link(email, reset_link)
+        # The same answer either way, so the page does not reveal who is registered.
+        flash('If that email exists, a reset link has been sent.', 'success')
             
         return redirect(url_for('login'))
         
