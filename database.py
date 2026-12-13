@@ -871,21 +871,20 @@ def verify_ticket_code(code):
     return ticket
 
 def check_in_ticket(code, organizer_id):
+    """Use a Valid ticket once. Returns accepted, used, cancelled or invalid."""
     conn = get_db_connection()
-    ticket = conn.execute("SELECT Status FROM TICKET WHERE Ticket_Code = ?", (code,)).fetchone()
-    if not ticket:
+    try:
+        # One statement, so two doors scanning the same ticket cannot both accept it.
+        accepted = conn.execute(
+            "UPDATE TICKET SET Status = 'Used' WHERE Ticket_Code = ? AND Status = 'Valid'",
+            (code,)).rowcount
+        conn.commit()
+        if accepted:
+            return "accepted"
+        ticket = conn.execute("SELECT Status FROM TICKET WHERE Ticket_Code = ?", (code,)).fetchone()
+        return ticket['Status'].lower() if ticket else "invalid"
+    finally:
         conn.close()
-        return "invalid"
-    if ticket['Status'] == 'Used':
-        conn.close()
-        return "used"
-    if ticket['Status'] == 'Cancelled':
-        conn.close()
-        return "cancelled"
-    conn.execute("UPDATE TICKET SET Status = 'Used' WHERE Ticket_Code = ?", (code,))
-    conn.commit()
-    conn.close()
-    return "accepted"
 
 def get_tickets_by_booking(booking_id):
     conn = get_db_connection()
