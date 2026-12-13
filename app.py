@@ -118,7 +118,7 @@ def login():
         email = request.form['email']
         password = request.form['password']
         user = check_login(email)
-        if user and user['Password'] == password:
+        if user and check_password_hash(user['Password'], password):
             session['user_id'] = user['User_ID']
             session['role_id'] = user['Role_ID']
             session['user_name'] = f"{user['First_Name']} {user['Last_Name']}"
@@ -145,7 +145,7 @@ def register():
         elif not re.search(r"[\W_]", password): # \W matches anything not a letter/digit/underscore. Underscore included for safety.
             flash('Password must contain at least one special character.', 'error')
         
-        elif register_user(request.form['first_name'], request.form['last_name'], request.form['email'], password, request.form.get('role', 1)):
+        elif register_user(request.form['first_name'], request.form['last_name'], request.form['email'], generate_password_hash(password), request.form.get('role', 1)):
             flash('Registration successful!', 'success')
             return redirect(url_for('login'))
         flash('Email already registered.', 'error')
@@ -188,7 +188,7 @@ def reset_password(token):
              flash('Password must be at least 8 characters.', 'error')
              return render_template('public/reset_password.html', token=token)
              
-        update_password(user['User_ID'], password)
+        update_password(user['User_ID'], generate_password_hash(password))
         flash('Your password has been reset. Please login.', 'success')
         return redirect(url_for('login'))
         

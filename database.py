@@ -3,6 +3,7 @@ import os
 from datetime import datetime
 import random
 import string
+from werkzeug.security import generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_NAME = os.path.join(BASE_DIR, 'unievent.db')
@@ -73,6 +74,14 @@ def get_db_connection():
     conn.execute("PRAGMA foreign_keys = ON")
     conn.row_factory = sqlite3.Row
     return conn
+
+def _hash_readable_passwords(conn):
+    """Replace passwords saved as plain text by their hash. Users keep the same password."""
+    rows = conn.execute("SELECT User_ID, Password FROM USER WHERE Password NOT LIKE 'scrypt:%' "
+                        "AND Password NOT LIKE 'pbkdf2:%'").fetchall()
+    for row in rows:
+        conn.execute("UPDATE USER SET Password = ? WHERE User_ID = ?",
+                     (generate_password_hash(row['Password']), row['User_ID']))
 
 def init_db():
 
@@ -230,6 +239,7 @@ def init_db():
                 )
             """)
 
+        _hash_readable_passwords(conn)
         conn.commit()
         conn.close()
 
@@ -322,6 +332,7 @@ def generate_seats_for_event(conn, event_id, venue_name):
 def seed_db():
     conn = get_db_connection()
     cursor = conn.cursor()
+    demo_password = generate_password_hash('pass')
     
     # Check if we have enough users. If so, skip to avoid duplicates/errors
     # Ideally for development we might want to wipe and re-seed, but let's be additive or safe
@@ -348,7 +359,7 @@ def seed_db():
             ('admin3@uni.edu', 'Content', 'Moderator')
         ]
         for email, first, last in admins:
-            cursor.execute("INSERT OR IGNORE INTO USER (Role_ID, Email, Password, First_Name, Last_Name) VALUES (3, ?, 'pass', ?, ?)", (email, first, last))
+            cursor.execute("INSERT OR IGNORE INTO USER (Role_ID, Email, Password, First_Name, Last_Name) VALUES (3, ?, ?, ?, ?)", (email, demo_password, first, last))
 
         # 10 Organizers
         organizers = []
@@ -356,7 +367,7 @@ def seed_db():
             email = f'organizer{i}@uni.edu'
             first = f'Organizer{i}'
             last = 'Doe'
-            cursor.execute("INSERT OR IGNORE INTO USER (Role_ID, Email, Password, First_Name, Last_Name) VALUES (2, ?, 'pass', ?, ?)", (email, first, last))
+            cursor.execute("INSERT OR IGNORE INTO USER (Role_ID, Email, Password, First_Name, Last_Name) VALUES (2, ?, ?, ?, ?)", (email, demo_password, first, last))
             # Get ID (if ignored, we need to fetch it)
             cursor.execute("SELECT User_ID FROM USER WHERE Email = ?", (email,))
             organizers.append(cursor.fetchone()[0])
@@ -367,7 +378,7 @@ def seed_db():
             email = f'student{i}@uni.edu'
             first = f'Student{i}'
             last = 'User'
-            cursor.execute("INSERT OR IGNORE INTO USER (Role_ID, Email, Password, First_Name, Last_Name) VALUES (1, ?, 'pass', ?, ?)", (email, first, last))
+            cursor.execute("INSERT OR IGNORE INTO USER (Role_ID, Email, Password, First_Name, Last_Name) VALUES (1, ?, ?, ?, ?)", (email, demo_password, first, last))
             cursor.execute("SELECT User_ID FROM USER WHERE Email = ?", (email,))
             students.append(cursor.fetchone()[0])
 

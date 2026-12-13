@@ -2,6 +2,7 @@
 
 Reset a database by hand with:  python -m tests.seed path/to/test.db
 """
+from werkzeug.security import generate_password_hash
 import os
 import sys
 from datetime import date, timedelta
@@ -9,6 +10,7 @@ from datetime import date, timedelta
 import database
 
 PASSWORD = "Passw0rd!"
+PASSWORD_HASH = generate_password_hash(PASSWORD)
 
 ADMIN, ORGANIZER, STUDENT, STUDENT_2, ORGANIZER_2 = 1, 2, 3, 4, 5
 EMAILS = {
@@ -59,7 +61,7 @@ def _insert(conn):
     conn.executemany(
         "INSERT INTO USER (User_ID, Role_ID, Email, Password, First_Name, Last_Name) "
         "VALUES (?, ?, ?, ?, ?, ?)",
-        [(user_id, role, EMAILS[user_id], PASSWORD, first, "Tester")
+        [(user_id, role, EMAILS[user_id], PASSWORD_HASH, first, "Tester")
          for user_id, role, first in [(ADMIN, 3, "Ada"), (ORGANIZER, 2, "Omar"),
                                       (STUDENT, 1, "Sara"), (STUDENT_2, 1, "Sami"),
                                       (ORGANIZER_2, 2, "Nada")]])

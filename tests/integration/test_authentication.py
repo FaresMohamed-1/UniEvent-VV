@@ -1,4 +1,5 @@
 import pytest
+from werkzeug.security import check_password_hash
 
 from tests import seed
 from tests.helpers import execute, flashes, clear_flashes, logged_in, login, value
@@ -81,11 +82,16 @@ def stored_password():
     return value("SELECT Password FROM USER WHERE User_ID = ?", seed.STUDENT)
 
 
+def password_is(password):
+    stored = stored_password()
+    return stored == password or check_password_hash(stored, password)
+
+
 @pytest.mark.case("TC-AU-10")
 def test_change_password(client):
     login(client, seed.STUDENT)
     messages = change_password(client)
-    assert stored_password() != seed.PASSWORD, f"Not changed: {messages}"
+    assert not password_is(seed.PASSWORD), f"Not changed: {messages}"
 
 
 @pytest.mark.parametrize("change", [
@@ -95,7 +101,7 @@ def test_change_password(client):
 def test_change_password_refused(client, change):
     login(client, seed.STUDENT)
     change_password(client, **change)
-    assert stored_password() == seed.PASSWORD, "Password was changed"
+    assert password_is(seed.PASSWORD), "Password was changed"
 
 
 def reset_token(client, email=STUDENT):
@@ -117,12 +123,14 @@ def test_reset_with_valid_token(client):
 
 @pytest.mark.case("TC-AU-15")
 def test_reset_rejects_weak_password(client):
-    assert reset(client, reset_token(client), "password") == seed.PASSWORD, "Weak password accepted"
+    reset(client, reset_token(client), "password")
+    assert password_is(seed.PASSWORD), "Weak password accepted"
 
 
 @pytest.mark.case("TC-AU-16")
 def test_unknown_token(client):
-    assert reset(client, "not-a-token", "Newpass1!") == seed.PASSWORD, "Unknown token accepted"
+    reset(client, "not-a-token", "Newpass1!")
+    assert password_is(seed.PASSWORD), "Unknown token accepted"
 
 
 @pytest.mark.case("TC-AU-17")
@@ -140,7 +148,8 @@ def test_token_lifetime(client, minutes, accepted):
     token = reset_token(client)
     execute("UPDATE USER SET Token_Expiry = datetime(Token_Expiry, ?) WHERE User_ID = ?",
             f"-{minutes} minutes", seed.STUDENT)
-    changed = reset(client, token, "Newpass1!") != seed.PASSWORD
+    reset(client, token, "Newpass1!")
+    changed = not password_is(seed.PASSWORD)
     assert changed is accepted, f"Token used after {minutes} minutes: {'accepted' if changed else 'rejected'}"
 
 
