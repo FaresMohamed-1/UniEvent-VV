@@ -712,16 +712,18 @@ def shop():
     return render_template('public/merch_catalog.html', items=merch_data['rows'])
 
 # --- Invoice Route ---
+def may_view_booking(booking_id):
+    """A booking belongs to the student who made it; admins may also see it."""
+    conn = get_db_connection()
+    booking = conn.execute("SELECT User_ID FROM BOOKING WHERE Booking_ID=?", (booking_id,)).fetchone()
+    conn.close()
+    return bool(booking) and (booking['User_ID'] == session['user_id'] or session['role_id'] == 3)
+
 @app.route('/invoice/<int:booking_id>')
 @login_required
 def view_invoice(booking_id):
     
-    # Verify ownership
-    conn = get_db_connection()
-    booking = conn.execute("SELECT User_ID FROM BOOKING WHERE Booking_ID=?", (booking_id,)).fetchone()
-    conn.close()
-    
-    if not booking or (booking['User_ID'] != session['user_id'] and session['role_id'] != 3):
+    if not may_view_booking(booking_id):
         return "Access denied", 403
         
     data = get_invoice_details(booking_id)
@@ -823,7 +825,8 @@ def merch_details(merch_id):
 @app.route('/tickets/booking/<int:booking_id>')
 @login_required
 def view_booking_tickets(booking_id):
-        
+    if not may_view_booking(booking_id):
+        return "Access denied", 403
 
     tickets = get_tickets_by_booking(booking_id)
     if not tickets:
