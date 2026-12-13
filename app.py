@@ -667,24 +667,13 @@ def process_checkout(payment_method, payment_data=None):
             seat_data, 
             session.get('promo_code') or item.get('promo_code'), 
             item.get('transport_id'),
-            item.get('seat_ids', [])  # Pass seat_ids for specific seat selections
+            item.get('seat_ids', []),  # Pass seat_ids for specific seat selections
+            payment_status=booking_payment_status,
+            card=payment_data
         )
         
         if booking_id:
             success_count += 1
-            # Update Payment Status if needed (create_booking defaults to Pending usually)
-            if booking_payment_status == 'Successful':
-                conn.execute("UPDATE BOOKING SET Payment_Status='Successful' WHERE Booking_ID=?", (booking_id,))
-                conn.commit()
-                
-                # Save Payment Details if Online
-                if payment_data:
-                    conn.execute("""
-                        INSERT INTO ONLINE_PAYMENT_LOG (Booking_ID, User_ID, Card_Number, CSV, Pin_Code, Card_Name)
-                        VALUES (?, ?, ?, ?, ?, ?)
-                    """, (booking_id, session['user_id'], payment_data['card_number'][-4:], '', '', payment_data['card_name']))
-                    conn.commit()
-
             # Notification
             link = url_for('view_booking_tickets', booking_id=booking_id)
             status_msg = "Paid Online" if payment_method == 'Online' else "Pay at Event"

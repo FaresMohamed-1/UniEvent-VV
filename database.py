@@ -753,7 +753,8 @@ def apply_promo_to_total(total_amount, promo_code_obj):
     new_total = total_amount - discount
     return max(0, new_total)
 
-def create_booking_with_details(user_id, event_id, seat_types, promo_code=None, transport_id=None, seat_ids=None):
+def create_booking_with_details(user_id, event_id, seat_types, promo_code=None, transport_id=None, seat_ids=None,
+                                payment_status='Pending', card=None):
     conn = get_db_connection()
     try:
         # Calculate Total
@@ -804,8 +805,8 @@ def create_booking_with_details(user_id, event_id, seat_types, promo_code=None, 
         # Create Booking
         cursor = conn.execute("""
             INSERT INTO BOOKING (User_ID, Event_ID, Booking_Date, Total_Amount, Booking_Status, Payment_Status)
-            VALUES (?, ?, ?, ?, 'Confirmed', 'Pending')
-        """, (user_id, event_id, booking_date, final_amount))
+            VALUES (?, ?, ?, ?, 'Confirmed', ?)
+        """, (user_id, event_id, booking_date, final_amount, payment_status))
         booking_id = cursor.lastrowid
         
         # Create Tickets & Assign Seats
@@ -873,6 +874,13 @@ def create_booking_with_details(user_id, event_id, seat_types, promo_code=None, 
         if transport_id:
             conn.execute("INSERT INTO TRANSPORT_BOOKING (Booking_ID, Transport_ID) VALUES (?, ?)", (booking_id, transport_id))
             
+        # The payment record is saved in the same transaction as the booking.
+        if card:
+            conn.execute("""
+                INSERT INTO ONLINE_PAYMENT_LOG (Booking_ID, User_ID, Card_Number, CSV, Pin_Code, Card_Name)
+                VALUES (?, ?, ?, '', '', ?)
+            """, (booking_id, user_id, card['card_number'][-4:], card['card_name']))
+
         conn.commit()
         return booking_id
     except Exception as e:
