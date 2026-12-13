@@ -91,12 +91,12 @@ Requirement numbers are the ones in your *UniEvent System Description*.
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 4.1 | Equivalence partitioning on two or more inputs: password, promo code (and email). | FM | Every partition has a test case and expected result |
-| 4.2 | Boundary value analysis on two bounded inputs: password length (7, 8, 9) and refund days before event (2, 3, 4). Add ticket quantity (0, 1, available, available + 1). | MA | Every boundary value justified |
-| 4.3 | Decision table for refund eligibility (ownership, booking status, days left, open request). | FM | Every feasible rule has a test |
-| 4.4 | State model for refunds: No request → Pending → Approved or Rejected. Cover valid and invalid transitions (for example Approved → Rejected). | FM | Diagram plus one test per transition |
-| 4.5 | Write the test case sheet: ID, requirement, technique, inputs, expected, actual, status. | All | Actual and status left blank until run |
-| 4.6 | Start the traceability matrix: requirement → test IDs. | JZ | No in-scope requirement without a test |
+| ✅ 4.1 | Equivalence partitioning on two or more inputs: password, promo code (and email). | FM | Every partition has a test case and expected result |
+| ✅ 4.2 | Boundary value analysis on two bounded inputs: password length (7, 8, 9) and refund days before event (2, 3, 4). Add ticket quantity (0, 1, available, available + 1). | MA | Every boundary value justified |
+| ✅ 4.3 | Decision table for refund eligibility (ownership, booking status, days left, open request). | FM | Every feasible rule has a test |
+| ✅ 4.4 | State model for refunds: No request → Pending → Approved or Rejected. Cover valid and invalid transitions (for example Approved → Rejected). | FM | Diagram plus one test per transition |
+| ✅ 4.5 | Write the test case sheet: ID, requirement, technique, inputs, expected, actual, status. | All | Actual and status left blank until run |
+| ✅ 4.6 | Start the traceability matrix: requirement → test IDs. | JZ | No in-scope requirement without a test |
 
 ## Phase 5: Automate and run the baseline
 

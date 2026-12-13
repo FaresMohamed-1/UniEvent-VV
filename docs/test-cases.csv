@@ -1,0 +1,126 @@
+ID,Requirement,Technique,Level,Precondition,Input or action,Expected result,Actual result,Status
+TC-PW-01,FR2.1; FR2.2,Equivalence partitioning,Component,Email not yet registered,Passw0rd!,Accepted,,Not run
+TC-PW-02,FR2.1,Equivalence partitioning,Component,Email not yet registered,Pa1!,Rejected: too short,,Not run
+TC-PW-03,FR2.2,Equivalence partitioning,Component,Email not yet registered,passw0rd!,Rejected: no uppercase letter,,Not run
+TC-PW-04,FR2.2,Equivalence partitioning,Component,Email not yet registered,PASSW0RD!,Rejected: no lowercase letter,,Not run
+TC-PW-05,FR2.2,Equivalence partitioning,Component,Email not yet registered,Password!,Rejected: no digit,,Not run
+TC-PW-06,FR2.2,Equivalence partitioning,Component,Email not yet registered,Passw0rdd,Rejected: no special character,,Not run
+TC-PW-07,FR2.1,Equivalence partitioning,Component,Email not yet registered,(empty),Rejected,,Not run
+TC-PW-08,FR2.1,Boundary value analysis,Component,Email not yet registered,Aa1!xyz (7),Rejected: too short,,Not run
+TC-PW-09,FR2.1,Boundary value analysis,Component,Email not yet registered,Aa1!wxyz (8),Accepted,,Not run
+TC-PW-10,FR2.1,Boundary value analysis,Component,Email not yet registered,Aa1!vwxyz (9),Accepted,,Not run
+TC-PW-11,FR2.4,Requirement-based,Integration,Email not yet registered,Register with Aa1!xyz,Only the length message; nothing about the email,,Not run
+TC-EM-01,FR1.1,Equivalence partitioning,Integration,Email not yet registered,new.user@test.local,Account created,,Not run
+TC-EM-02,FR1.2,Equivalence partitioning,Integration,Email not yet registered,new.user.test.local,Rejected; no account,,Not run
+TC-EM-03,FR1.2,Equivalence partitioning,Integration,Email not yet registered,new.user@,Rejected; no account,,Not run
+TC-EM-04,FR1.2,Equivalence partitioning,Integration,Email not yet registered,(empty),Rejected; no account,,Not run
+TC-EM-05,FR2.3,Equivalence partitioning,Integration,student@test.local exists,student@test.local,Rejected: already registered,,Not run
+TC-EM-06,FR2.3,Equivalence partitioning,Integration,student@test.local exists,STUDENT@TEST.LOCAL,Rejected: already registered,,Not run
+TC-AU-01,FR1.2,Requirement-based,Integration,Email not yet registered,First and last name empty,Rejected; no account,,Not run
+TC-AU-02,FR1.3,Requirement-based,Integration,Email not yet registered,Registration sent with role = Admin,Refused; no Admin account,,Not run
+TC-AU-03,FR3.1,Requirement-based,Integration,Seeded student,Correct email and password,Logged in; session has user identity and role,,Not run
+TC-AU-04,FR3.2,Requirement-based,Integration,Seeded student,Wrong password,Generic error; no session,,Not run
+TC-AU-05,FR3.2,Requirement-based,Integration,-,Unknown email,Same error as TC-AU-04; no session,,Not run
+TC-AU-06,FR3.3,Requirement-based,System,Logged in,"Log out, then open the dashboard",Sent to login,,Not run
+TC-AU-07,FR4.1,Requirement-based,Integration,Each role logged in in turn,Open every role page,Only the matching role gets in,,Not run
+TC-AU-08,FR4.2,Requirement-based,Integration,Not logged in,"Open dashboard, profile, admin pages",Sent to login,,Not run
+TC-AU-09,FR5.1,Requirement-based,Integration,Logged in student,Change first name and phone,New values shown after reload,,Not run
+TC-AU-10,FR5.2,Requirement-based,Integration,Logged in student,"Correct current password, new Newpass1!",Password changed,,Not run
+TC-AU-11,FR5.2,Requirement-based,Integration,Logged in student,Wrong current password,Refused,,Not run
+TC-AU-12,FR5.2,Requirement-based,Integration,Logged in student,Confirmation differs,Refused,,Not run
+TC-AU-13,FR5.3,Requirement-based,System,After TC-AU-10,"Log in with old, then new password","Old refused, new accepted",,Not run
+TC-AU-14,FR6.1,Requirement-based,Integration,Valid reset token,Newpass1!,Password set; login works,,Not run
+TC-AU-15,FR6.1,Requirement-based,Integration,Valid reset token,"password (no upper, digit, special)",Rejected,,Not run
+TC-AU-16,FR6.2,Requirement-based,Integration,-,Unknown token,Rejected,,Not run
+TC-AU-17,FR6.2,Requirement-based,Integration,Token already used,Same link again,Rejected,,Not run
+TC-AU-18,FR6.2,Boundary value analysis,Integration,Token issued,Used after 59 minutes,Accepted,,Not run
+TC-AU-19,FR6.2,Boundary value analysis,Integration,Token issued,Used after 61 minutes,Rejected,,Not run
+TC-AU-20,FR6.3,Requirement-based,Integration,Seeded student,Request a reset for their email,Link is not shown to the requester,,Not run
+TC-AU-21,FR6.3,Requirement-based,Integration,Email not yet registered,"Register, then read the stored password",Stored value is not the password,,Not run
+TC-EV-01,FR7.1,Requirement-based,Integration,"Upcoming, Pending, Cancelled and past events",Open the landing page,Only Upcoming events dated today or later,,Not run
+TC-EV-02,FR8.1,Requirement-based,Integration,Seeded events,"Search: summit (name, lower case)",Future Tech Summit found,,Not run
+TC-EV-03,FR8.1,Requirement-based,Integration,Event with a unique word in its description,Search that word,Event found,,Not run
+TC-EV-04,FR8.1,Requirement-based,Integration,Seeded events,Search: zzzz,No events; no error,,Not run
+TC-EV-05,FR8.2,Requirement-based,Integration,Events in two categories,Filter by one category,Only that category,,Not run
+TC-EV-06,FR8.3,Boundary value analysis,Integration,15 upcoming events,Page 1,15 events on one page,,Not run
+TC-EV-07,FR8.3,Boundary value analysis,Integration,16 upcoming events,Pages 1 and 2,15 then 1,,Not run
+TC-EV-08,FR8.3,Boundary value analysis,Integration,16 upcoming events,Page 3,No events; no error,,Not run
+TC-EV-09,FR9.1,Requirement-based,System,Seeded event,Open event details,"Description, date, time, venue type, location shown",,Not run
+TC-EV-10,FR9.2,Requirement-based,Integration,Some seats booked,Open event details,Available count is correct,,Not run
+TC-EV-11,FR9.3,Requirement-based,Integration,-,Open event 9999,Not found; no crash,,Not run
+TC-BK-01,FR12.1,Boundary value analysis,Component,Student logged in; 5 General seats available,Quantity 0,Refused,,Not run
+TC-BK-02,FR12.1,Boundary value analysis,Component,Student logged in; 5 General seats available,Quantity 1,Accepted,,Not run
+TC-BK-03,FR12.1,Boundary value analysis,Component,Student logged in; 5 General seats available,Quantity 5,Accepted,,Not run
+TC-BK-04,FR12.1,Boundary value analysis,Component,Student logged in; 5 General seats available,Quantity 6,Refused,,Not run
+TC-BK-05,FR12.1,Equivalence partitioning,Integration,Student logged in; 5 General seats available,Quantity -1,Refused,,Not run
+TC-BK-06,FR12.1,Equivalence partitioning,Integration,Student logged in; 5 General seats available,Quantity 'two',Refused; no crash,,Not run
+TC-BK-07,FR11.1,Requirement-based,System,Student logged in,Book 2 General by quantity,Booking made,,Not run
+TC-BK-08,FR11.1,Requirement-based,System,Student logged in,Book one chosen VIP seat,Booking made for that seat,,Not run
+TC-BK-09,FR11.2,Requirement-based,Integration,"Visitor, organizer, admin in turn",Try to book,Refused,,Not run
+TC-BK-10,FR11.3,Requirement-based,Integration,Past event,Try to book,Refused,,Not run
+TC-BK-11,FR11.3,Requirement-based,Integration,Pending event,Send a booking request,Refused,,Not run
+TC-BK-12,FR11.3,Requirement-based,Integration,Cancelled event,Send a booking request,Refused,,Not run
+TC-BK-13,FR11.3,Boundary value analysis,Integration,Upcoming event dated today,Book 1 seat,Accepted,,Not run
+TC-BK-14,FR12.2,Requirement-based,Integration,Seat already booked,Request the same seat ID,Refused,,Not run
+TC-BK-15,FR12.2,Requirement-based,Integration,Two events,Request a seat ID from the other event,Refused,,Not run
+TC-BK-16,FR12.2,Requirement-based,Integration,Seat available,Same seat ID twice in one request,Refused,,Not run
+TC-BK-17,FR12.2,Requirement-based,System,One seat left; two students,Both check out at the same time,Exactly one succeeds,,Not run
+TC-BK-18,FR12.3,Requirement-based,Integration,Quantity above availability,Check out,"No booking, ticket or seat change",,Not run
+TC-BK-19,FR16.1,Requirement-based,Integration,Student logged in; 5 General seats available,Check out 2 seats,1 booking and 2 tickets,,Not run
+TC-BK-20,FR16.2,Requirement-based,Integration,Several bookings,Compare all ticket codes,All differ,,Not run
+TC-BK-21,FR16.3,Requirement-based,Integration,Student logged in; 5 General seats available,Check out 2 seats,2 seats unavailable; sold count up by 2,,Not run
+TC-BK-22,FR16.4,Requirement-based,Component,Force a failure after the booking row is written,Check out,Nothing saved,,Not run
+TC-BK-23,FR16.5,Requirement-based,Integration,Cart with 1 seat,Submit checkout twice,One booking,,Not run
+TC-CT-01,FR13.1,Requirement-based,System,Student logged in,"Add tickets, then remove them",Cart updates correctly,,Not run
+TC-CT-02,FR13.2,Requirement-based,Component,-,1 VIP (150) + 2 General (50),Total 250,,Not run
+TC-PR-01,FR14.1,Equivalence partitioning,Component,Total 250,SAVE10 (expires in 30 days),Total 225,,Not run
+TC-PR-02,FR14.3,Equivalence partitioning,Component,Total 250,OLD20 (expired),Refused; total 250,,Not run
+TC-PR-03,FR14.3,Equivalence partitioning,Component,Total 250,NOPE (unknown),Refused; total 250,,Not run
+TC-PR-04,FR14.3,Equivalence partitioning,Component,Total 250,(empty),No discount; total 250,,Not run
+TC-PR-05,FR14.2,Boundary value analysis,Component,Total 100,Code expiring yesterday,Refused,,Not run
+TC-PR-06,FR14.2,Boundary value analysis,Component,Total 100,TODAY15 (expires today),Total 85,,Not run
+TC-PR-07,FR14.2,Boundary value analysis,Component,Total 100,Code expiring tomorrow,Accepted,,Not run
+TC-PR-08,FR14.3,Requirement-based,Integration,Expired code typed on the event page,Add to cart and check out,No discount,,Not run
+TC-PR-09,FR14.4; FR13.2,Requirement-based,Integration,Code on the event page and another in the cart,Compare cart total with booked amount,One discount; both amounts equal,,Not run
+TC-PR-10,FR14.4,Boundary value analysis,Component,Total 100,100 percent code,"Total 0, never below",,Not run
+TC-PY-01,FR15.1,Requirement-based,Integration,Cart with 1 seat,Pay at event,"Booking Confirmed, payment Pending",,Not run
+TC-PY-02,FR15.2,Requirement-based,Integration,Cart with 1 seat,Valid online payment,Payment Successful,,Not run
+TC-PY-03,FR15.3,Boundary value analysis,Integration,Cart with 1 seat; other fields valid,Card number 15 digits,Refused; nothing booked,,Not run
+TC-PY-04,FR15.3,Boundary value analysis,Integration,Cart with 1 seat; other fields valid,Card number 16 digits,Accepted,,Not run
+TC-PY-05,FR15.3,Boundary value analysis,Integration,Cart with 1 seat; other fields valid,Card number 17 digits,Refused; nothing booked,,Not run
+TC-PY-06,FR15.3,Boundary value analysis,Integration,Cart with 1 seat; other fields valid,Security code 2 digits,Refused; nothing booked,,Not run
+TC-PY-07,FR15.3,Boundary value analysis,Integration,Cart with 1 seat; other fields valid,Security code 4 digits,Refused; nothing booked,,Not run
+TC-PY-08,FR15.3,Boundary value analysis,Integration,Cart with 1 seat; other fields valid,PIN 3 digits,Refused; nothing booked,,Not run
+TC-PY-09,FR15.3,Boundary value analysis,Integration,Cart with 1 seat; other fields valid,PIN 5 digits,Refused; nothing booked,,Not run
+TC-PY-10,FR15.3,Equivalence partitioning,Integration,Cart with 1 seat; other fields valid,Card holder name missing,Refused; nothing booked,,Not run
+TC-PY-11,FR15.4,Requirement-based,Integration,After a valid online payment,Read the payment record,No security code or PIN; at most 4 card digits,,Not run
+TC-TK-01,FR17.1,Requirement-based,System,Booking owner,"Open details, invoice, tickets, QR",All shown,,Not run
+TC-TK-02,FR17.2,Requirement-based,Integration,Another student logged in,Open the owner's tickets and invoice,Refused,,Not run
+TC-TK-03,FR17.2,Requirement-based,Integration,Not logged in,Open the owner's tickets and invoice,Sent to login,,Not run
+AT-01,FR18.2,Acceptance (ATDD),Acceptance,Valid ticket,Event's organizer checks it,Ticket accepted; status Used,,Not run
+AT-02,FR18.3,Acceptance (ATDD),Acceptance,Used ticket,Check again,Ticket already used; status Used,,Not run
+AT-03,FR18.3,Acceptance (ATDD),Acceptance,Cancelled ticket,Check it,Ticket cancelled; status Cancelled,,Not run
+AT-04,FR18.3,Acceptance (ATDD),Acceptance,-,Unknown code,Invalid ticket; nothing changes,,Not run
+AT-05,FR18.1,Acceptance (ATDD),Acceptance,Valid ticket,"Student, admin, other organizer check it",Access denied; status Valid,,Not run
+TC-RF-01,FR19.3,Boundary value analysis,Component,"Own confirmed booking, no open request",Event in 2 days,Refused,,Not run
+TC-RF-02,FR19.3,Boundary value analysis,Component,"Own confirmed booking, no open request",Event in 3 days,Accepted,,Not run
+TC-RF-03,FR19.3,Boundary value analysis,Component,"Own confirmed booking, no open request",Event in 4 days,Accepted,,Not run
+TC-DT-01,FR19.1,Decision table,Component,Rule R1,Not the owner,Refused,,Not run
+TC-DT-02,FR19.2,Decision table,Component,Rule R2,Owner; booking Cancelled,Refused,,Not run
+TC-DT-03,FR19.3,Decision table,Component,Rule R3,Owner; active; event in 1 day,Refused,,Not run
+TC-DT-04,FR19.4,Decision table,Component,Rule R4,Owner; active; 30 days; request already Pending,Refused,,Not run
+TC-DT-05,FR19.1; FR19.2; FR19.3; FR19.4,Decision table,Component,Rule R5,Owner; active; 30 days; no open request,Accepted,,Not run
+TC-ST-01,FR19.1,State transition,Integration,No request,Submit,Pending,,Not run
+TC-ST-02,FR19.5,State transition,Integration,"Pending, paid booking",Approve,Approved; booking and tickets cancelled; seats free; payment Refunded,,Not run
+TC-ST-03,FR19.6,State transition,Integration,Pending,Reject,"Rejected; booking, tickets, seats, payment unchanged",,Not run
+TC-ST-04,FR19.4,State transition,Integration,"Rejected, event still 30 days away",Submit,New Pending request,,Not run
+TC-ST-05,FR19.7,State transition,Integration,No request,Approve,Refused; nothing changes,,Not run
+TC-ST-06,FR19.7,State transition,Integration,No request,Reject,Refused; nothing changes,,Not run
+TC-ST-07,FR19.4,State transition,Integration,Pending,Submit,Refused; still one request,,Not run
+TC-ST-08,FR19.2,State transition,Integration,Approved,Submit,Refused,,Not run
+TC-ST-09,FR19.7,State transition,Integration,Approved,Approve,Refused; nothing changes,,Not run
+TC-ST-10,FR19.7,State transition,Integration,Approved,Reject,Refused; stays Approved,,Not run
+TC-ST-11,FR19.7,State transition,Integration,Rejected,Approve,Refused; stays Rejected,,Not run
+TC-ST-12,FR19.7,State transition,Integration,Rejected,Reject,Refused; nothing changes,,Not run
+TC-RF-04,FR19.5,Requirement-based,Integration,Pending request on a pay-at-event booking,Approve,"Payment stays Pending, not Refunded",,Not run
+TC-RF-05,FR19.7,Requirement-based,Integration,Student logged in,Send an approve request,Refused,,Not run

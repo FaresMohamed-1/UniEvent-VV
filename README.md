@@ -60,4 +60,7 @@ At present the suite holds only checks of the test setup.
 | Risk register | [docs/risk-register.md](docs/risk-register.md) |
 | Static testing findings | [docs/static-review.md](docs/static-review.md) |
 | Ticket check-in acceptance criteria | [docs/acceptance-ticket-checkin.md](docs/acceptance-ticket-checkin.md) |
+| Black-box test design | [docs/test-design.md](docs/test-design.md) |
+| Test cases | [docs/test-cases.csv](docs/test-cases.csv) |
+| Traceability matrix | [docs/traceability.md](docs/traceability.md) |
 | Task plan | [TASKS.md](Verfication%20and%20Validation%20Project/TASKS.md) |
