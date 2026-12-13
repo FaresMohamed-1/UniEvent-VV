@@ -1,0 +1,69 @@
+.FFF                                                                     [100%]
+================================== FAILURES ===================================
+_____________ test_ticket_that_is_not_valid_is_refused[Used-used] _____________
+
+code = 'MFMHQ7O30I', before = 'Used', outcome = 'used'
+
+    @pytest.mark.parametrize("before, outcome", [
+        pytest.param("Used", "used", marks=pytest.mark.case("TC-CI-02")),
+        pytest.param("Cancelled", "cancelled", marks=pytest.mark.case("TC-CI-03")),
+    ])
+    def test_ticket_that_is_not_valid_is_refused(code, before, outcome):
+        mark(code, before)
+>       assert database.check_in_ticket(code, seed.ORGANIZER) == outcome
+E       AssertionError: assert 'accepted' == 'used'
+E         
+E         - used
+E         + accepted
+
+tests\component\test_checkin.py:34: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________ test_ticket_that_is_not_valid_is_refused[Cancelled-cancelled] ________
+
+code = '2H5NB6SRK4', before = 'Cancelled', outcome = 'cancelled'
+
+    @pytest.mark.parametrize("before, outcome", [
+        pytest.param("Used", "used", marks=pytest.mark.case("TC-CI-02")),
+        pytest.param("Cancelled", "cancelled", marks=pytest.mark.case("TC-CI-03")),
+    ])
+    def test_ticket_that_is_not_valid_is_refused(code, before, outcome):
+        mark(code, before)
+>       assert database.check_in_ticket(code, seed.ORGANIZER) == outcome
+E       AssertionError: assert 'accepted' == 'cancelled'
+E         
+E         - cancelled
+E         + accepted
+
+tests\component\test_checkin.py:34: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+________________________ test_unknown_code_is_invalid _________________________
+
+code = 'K6CBGMV9DN'
+
+    @pytest.mark.case("TC-CI-04")
+    def test_unknown_code_is_invalid(code):
+>       assert database.check_in_ticket("NOSUCHCODE", seed.ORGANIZER) == "invalid"
+E       AssertionError: assert 'accepted' == 'invalid'
+E         
+E         - invalid
+E         + accepted
+
+tests\component\test_checkin.py:40: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
+=========================== short test summary info ===========================
+FAILED tests/component/test_checkin.py::test_ticket_that_is_not_valid_is_refused[Used-used]
+FAILED tests/component/test_checkin.py::test_ticket_that_is_not_valid_is_refused[Cancelled-cancelled]
+FAILED tests/component/test_checkin.py::test_unknown_code_is_invalid - Assert...
+3 failed, 1 passed in 0.81s
