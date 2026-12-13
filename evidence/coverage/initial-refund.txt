@@ -1,0 +1,4 @@
+Statements: 17/20 (85%)
+Branches: 6/6 (100%)
+Missing lines: [2601, 2602, 2603]
+Missing branches: []

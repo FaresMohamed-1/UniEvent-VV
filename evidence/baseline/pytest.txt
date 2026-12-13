@@ -4,27 +4,28 @@ rootdir: C:\Users\fm255\OneDrive\Desktop\UniEvent- VV Project\code base
 configfile: pytest.ini
 testpaths: tests
 plugins: locust-2.48.0, bdd-9.0.1, cov-7.1.0
-collected 138 items
+collected 146 items
 
 tests\acceptance\test_checkin.py FFF.F                                   [  3%]
-tests\acceptance\test_journeys.py .F                                     [  5%]
+tests\acceptance\test_journeys.py .F                                     [  4%]
 tests\component\test_booking_rollback.py .                               [  5%]
-tests\component\test_promo.py ....F...                                   [ 11%]
-tests\component\test_refund_request.py .F....F.                          [ 17%]
-tests\integration\test_authentication.py ......F...F....F                [ 28%]
-tests\integration\test_booking.py .....F.FFFFF.FFF....F                  [ 44%]
-tests\integration\test_cart_payment.py .FF..F.FFFFFFF                    [ 54%]
-tests\integration\test_events.py F.F....F.F                              [ 61%]
-tests\integration\test_refund_states.py .F....F..FF.F.                   [ 71%]
+tests\component\test_promo.py ....F...                                   [ 10%]
+tests\component\test_refund_request.py .F....F.                          [ 16%]
+tests\component\test_whitebox.py .....F..                                [ 21%]
+tests\integration\test_authentication.py ......F...F....F                [ 32%]
+tests\integration\test_booking.py .....F.FFFFF.FFF....F                  [ 47%]
+tests\integration\test_cart_payment.py .FF..F.FFFFFFF                    [ 56%]
+tests\integration\test_events.py F.F....F.F                              [ 63%]
+tests\integration\test_refund_states.py .F....F..FF.F.                   [ 73%]
 tests\integration\test_registration.py ..........F.FFF.FFFF              [ 86%]
-tests\integration\test_ticket_access.py F.                               [ 87%]
+tests\integration\test_ticket_access.py F.                               [ 88%]
 tests\system\test_journeys.py ........F..                                [ 95%]
 tests\test_environment.py ......                                         [100%]
 
 ================================== FAILURES ===================================
 ___________________ test_organizer_checks_in_a_valid_ticket ___________________
 
-client = <FlaskClient <Flask 'app'>>, code = 'KE5XGXZ4LT'
+client = <FlaskClient <Flask 'app'>>, code = 'LXTMN15G0D'
 
     @pytest.mark.case("AT-01")
     def test_organizer_checks_in_a_valid_ticket(client, code):
@@ -34,7 +35,7 @@ client = <FlaskClient <Flask 'app'>>, code = 'KE5XGXZ4LT'
 tests\acceptance\test_checkin.py:28: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-client = <FlaskClient <Flask 'app'>>, code = 'KE5XGXZ4LT'
+client = <FlaskClient <Flask 'app'>>, code = 'LXTMN15G0D'
 expected_message = 'Ticket accepted', expected_status = 'Used'
 
     def check(client, code, expected_message, expected_status):
@@ -54,7 +55,7 @@ Adding Allow_Speaker_Applications to EVENT...
 Cleaning up file paths...
 ______________________ test_ticket_cannot_be_used_twice _______________________
 
-client = <FlaskClient <Flask 'app'>>, code = 'U444DL9V37'
+client = <FlaskClient <Flask 'app'>>, code = 'T4QRXYC26C'
 
     @pytest.mark.case("AT-02")
     def test_ticket_cannot_be_used_twice(client, code):
@@ -65,7 +66,7 @@ client = <FlaskClient <Flask 'app'>>, code = 'U444DL9V37'
 tests\acceptance\test_checkin.py:35: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-client = <FlaskClient <Flask 'app'>>, code = 'U444DL9V37'
+client = <FlaskClient <Flask 'app'>>, code = 'T4QRXYC26C'
 expected_message = 'Ticket already used', expected_status = 'Used'
 
     def check(client, code, expected_message, expected_status):
@@ -85,7 +86,7 @@ Adding Allow_Speaker_Applications to EVENT...
 Cleaning up file paths...
 ______________________ test_cancelled_ticket_is_rejected ______________________
 
-client = <FlaskClient <Flask 'app'>>, code = 'MYSIV60FGP'
+client = <FlaskClient <Flask 'app'>>, code = 'FLSBVB6O08'
 
     @pytest.mark.case("AT-03")
     def test_cancelled_ticket_is_rejected(client, code):
@@ -96,7 +97,7 @@ client = <FlaskClient <Flask 'app'>>, code = 'MYSIV60FGP'
 tests\acceptance\test_checkin.py:42: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-client = <FlaskClient <Flask 'app'>>, code = 'MYSIV60FGP'
+client = <FlaskClient <Flask 'app'>>, code = 'FLSBVB6O08'
 expected_message = 'Ticket cancelled', expected_status = 'Cancelled'
 
     def check(client, code, expected_message, expected_status):
@@ -116,7 +117,7 @@ Adding Allow_Speaker_Applications to EVENT...
 Cleaning up file paths...
 __________________ test_only_the_events_organizer_can_check ___________________
 
-client = <FlaskClient <Flask 'app'>>, code = 'AQRZZAA40E'
+client = <FlaskClient <Flask 'app'>>, code = 'QWFD46L3R1'
 
     @pytest.mark.case("AT-05")
     def test_only_the_events_organizer_can_check(client, code):
@@ -229,6 +230,21 @@ Migrating database...
 Adding Reset Token columns...
 Adding Allow_Speaker_Applications to EVENT...
 Cleaning up file paths...
+_______________________ test_empty_selection_is_refused _______________________
+
+    @pytest.mark.case("TC-WB-06")
+    def test_empty_selection_is_refused():
+        booking = book()
+>       assert booking is None, f"Booking created with total {total(booking)} and no seat"
+E       AssertionError: Booking created with total 0.0 and no seat
+E       assert 1 is None
+
+tests\component\test_whitebox.py:46: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+Migrating database...
+Adding Reset Token columns...
+Adding Allow_Speaker_Applications to EVENT...
+Cleaning up file paths...
 ____________________________ test_change_password _____________________________
 
 client = <FlaskClient <Flask 'app'>>
@@ -282,7 +298,7 @@ E       AssertionError: The reset link is shown to whoever typed the email
 E       assert '/reset-password/' not in '<!DOCTYPE h...>\n\n</html>'
 E         
 E         '/reset-password/' is contained here:
-E           /localhost/reset-password/6bb73aac-9c69-4c01-976c-5868f0a40a08' style='font-weight:bold; text-decoration:underline;'>Click here to reset</a></div>
+E           /localhost/reset-password/426328c4-5d5e-40b8-a404-cfb589d805fa' style='font-weight:bold; text-decoration:underline;'>Click here to reset</a></div>
 E         ?           ++++++++++++++++
 E                       </div>
 E           
@@ -942,8 +958,8 @@ E       assert {'request': '... 'Valid', ...} == {'request': '...ncelled', ...}
 E         
 E         Omitting 3 identical items, use -vv to show
 E         Differing items:
-E         {'sold': 1} != {'sold': 0}
 E         {'booked seats': 1} != {'booked seats': 0}
+E         {'sold': 1} != {'sold': 0}
 E         {'ticket': 'Valid'} != {'ticket': 'Cancelled'}
 E         Use -v to get more diff
 
@@ -1238,8 +1254,8 @@ Adding Allow_Speaker_Applications to EVENT...
 Cleaning up file paths...
 ___________________ test_new_password_replaces_the_old_one ____________________
 
-page = <Page url='http://127.0.0.1:54336/login'>
-sign_in = <function sign_in.<locals>._sign_in at 0x000002CD3E0356F0>
+page = <Page url='http://127.0.0.1:63401/login'>
+sign_in = <function sign_in.<locals>._sign_in at 0x000001E33C3209E0>
 
     @pytest.mark.case("TC-AU-13")
     def test_new_password_replaces_the_old_one(page, sign_in):
@@ -1280,6 +1296,7 @@ FAILED tests/acceptance/test_journeys.py::test_admin_processes_a_students_refund
 FAILED tests/component/test_promo.py::test_promo_total[TODAY15-100-85] - Asse...
 FAILED tests/component/test_refund_request.py::test_days_before_event[3-True]
 FAILED tests/component/test_refund_request.py::test_request_already_pending
+FAILED tests/component/test_whitebox.py::test_empty_selection_is_refused - As...
 FAILED tests/integration/test_authentication.py::test_change_password - Asser...
 FAILED tests/integration/test_authentication.py::test_reset_rejects_weak_password
 FAILED tests/integration/test_authentication.py::test_reset_link_is_not_shown_to_requester
@@ -1322,4 +1339,4 @@ FAILED tests/integration/test_registration.py::test_cannot_register_as_admin
 FAILED tests/integration/test_registration.py::test_password_is_not_stored_readable
 FAILED tests/integration/test_ticket_access.py::test_other_student_is_refused
 FAILED tests/system/test_journeys.py::test_new_password_replaces_the_old_one
-======================= 50 failed, 88 passed in 39.69s ========================
+======================= 51 failed, 95 passed in 35.36s ========================

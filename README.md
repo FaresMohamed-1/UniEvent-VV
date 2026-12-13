@@ -48,7 +48,7 @@ Tests use their own temporary database and do not change `unievent.db`. To build
 .venv\Scripts\python -m tests.seed test.db
 ```
 
-Tests are grouped by level in `tests/`. Many fail on the baseline: they record real faults. See [evidence/baseline](evidence/baseline) and the status column in [docs/test-cases.csv](docs/test-cases.csv).
+Tests are grouped by level in `tests/`. Many fail on the baseline: they record real faults. See [evidence/baseline](evidence/baseline), the status column in [docs/test-cases.csv](docs/test-cases.csv), the [defect summary](docs/defect-analysis.md) and the [coverage report](docs/coverage.md).
 
 ## Documents
 

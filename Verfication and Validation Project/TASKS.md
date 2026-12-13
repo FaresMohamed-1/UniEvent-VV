@@ -115,17 +115,17 @@ Minimums are from the brief. Aim slightly higher. Each parameterized case counts
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 6.1 | Select two functions: `create_booking_with_details` and `create_refund_request` (both in `database.py`). | MA, FM | Choice recorded with reason |
-| 6.2 | Measure initial statement and branch coverage (`--cov-branch`) using only the tests for those functions. | MA, FM | Initial report saved |
-| 6.3 | Identify uncovered branches and add tests. | MA, FM | New tests committed |
-| 6.4 | Measure again and explain every remaining gap. | MA, FM | Before and after reports plus explanation |
+| ✅ 6.1 | Select two functions: `create_booking_with_details` and `create_refund_request` (both in `database.py`). | MA, FM | Choice recorded with reason |
+| ✅ 6.2 | Measure initial statement and branch coverage (`--cov-branch`) using only the tests for those functions. | MA, FM | Initial report saved |
+| ✅ 6.3 | Identify uncovered branches and add tests. | MA, FM | New tests committed |
+| ✅ 6.4 | Measure again and explain every remaining gap. | MA, FM | Before and after reports plus explanation |
 
 ## Phase 7: Defects (start logging at 5.6)
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 7.1 | Log every genuine defect: ID, requirement or test, environment, steps, expected, actual, severity, status, evidence. | Finder | Every failing test is linked to a defect or a test error |
-| 7.2 | Root-cause analysis for up to 3 serious defects. | FM | Cause and prevention written |
+| ✅ 7.1 | Log every genuine defect: ID, requirement or test, environment, steps, expected, actual, severity, status, evidence. | Finder | Every failing test is linked to a defect or a test error |
+| ✅ 7.2 | Root-cause analysis for up to 3 serious defects. | FM | Cause and prevention written |
 
 ## Phase 8: TDD feature, then fixes
 

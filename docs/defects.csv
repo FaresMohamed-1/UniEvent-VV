@@ -1,0 +1,144 @@
+Bug Report ID,Test Case ID,Requirement ID,Title,Test Steps,Description,Preconditions,Test Data,Environment,Severity,Priority,Date Opened,Created By,Expected Result,Actual Result,Status,Attachments,Browser
+BR_SeatSelection_Booking_001,TC-BK-14; TC-BK-15; TC-BK-16,FR12.2,Validate that chosen seats are checked before booking,"1. Student A books seat V1
+2. Sign in as student2@test.local
+3. POST /cart/add_event/1 with seat_ids[] = the ID of V1
+4. Choose Pay Later","A booked seat, a seat of another event, or one seat listed twice is accepted.",A seat already booked by another student,"seat_ids of the booked seat, a foreign seat, or a repeated seat","Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Critical,High,2026-12-13,Automated baseline run,The booking is refused and nothing changes,"TC-BK-14: 2 tickets now exist for one seat
+TC-BK-15: Booked a seat that belongs to another event
+TC-BK-16: Accepted; 2 tickets for one seat",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_ViewTickets_Ticketing_002,TC-TK-02,FR17.2,Validate that a student can only open their own tickets,"1. Open /login
+2. Sign in as student2@test.local
+3. Open /tickets/booking/1 (student A's booking)",Changing the booking number in the address shows another user's tickets and codes.,Student A has a booking,/tickets/booking/1,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Critical,High,2026-12-13,Automated baseline run,Access is refused,TC-TK-02: Another student can see the ticket code on ['/tickets/booking/1'],Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_Register_Auth_003,TC-AU-02,FR1.3,Validate that public registration cannot create an Admin,"1. Open /register
+2. Fill first name, last name, email and password
+3. Change the submitted role value to 3
+4. Submit",A registration request with role 3 creates an Admin account.,None,role=3,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Critical,High,2026-12-13,Automated baseline run,No Admin account is created,TC-AU-02: An Admin account was created from public registration,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_ForgotPassword_Auth_004,TC-AU-20,FR6.3,Validate that the reset link reaches only the account owner,"1. Sign out
+2. Open /forgot-password
+3. Enter another user's email
+4. Submit",The reset link is printed on the page for whoever typed the email.,An account exists,student@test.local,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Critical,High,2026-12-13,Automated baseline run,The link is not shown to the requester,TC-AU-20: The reset link is shown to whoever typed the email,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_PasswordStorage_Auth_005,TC-AU-21,FR6.3,Validate that passwords are not stored readable,"1. Open /register
+2. Fill first name, last name, email and password
+3. Submit
+4. Read USER.Password for the new email",The database holds each password exactly as typed.,Access to the database file,Passw0rd!,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Critical,High,2026-12-13,Automated baseline run,A salted hash is stored,TC-AU-21: Password is stored as plain text,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_CardData_Payment_006,TC-PY-11,FR15.4,Validate that card secrets are not stored,"1. Open /login
+2. Sign in as student@test.local
+3. Put one General ticket for Future Tech Summit in the cart
+4. Proceed to checkout and choose Pay Now
+5. Enter the test card data and submit
+6. Read ONLINE_PAYMENT_LOG","Full card number, security code and PIN are saved as readable text.",A ticket in the cart,"Test card 4111111111111111, code 123, PIN 1234","Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Critical,High,2026-12-13,Automated baseline run,At most the last 4 card digits are stored,"TC-PY-11: Full card number, security code and PIN are stored",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_CheckIn_Ticketing_007,AT-01; AT-02; AT-03,FR18.2; FR18.3,Verify that a ticket can be checked in once,"1. Open /login
+2. Sign in as organizer@test.local
+3. Open /verify_ticket
+4. Enter the code and submit
+5. Submit the same code again",Check-in is missing: a valid ticket is never marked Used and status is ignored. Feature planned for the TDD phase.,A confirmed booking,The ticket code of the booking,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,First: Ticket accepted and status Used. Second: Ticket already used,"AT-01: Message 'Ticket accepted' not shown; ticket status Valid
+AT-02: Message 'Ticket already used' not shown; ticket status Valid
+AT-03: Message 'Ticket cancelled' not shown; ticket status Cancelled",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_VerifyAccess_Ticketing_008,AT-05,FR18.1,Validate that only the event's organizer can verify tickets,"1. Open /login
+2. Sign in as student2@test.local
+3. Open /verify_ticket
+4. Enter another student's ticket code and submit","Another student, an admin and another organizer all see the ticket holder.",A confirmed booking,"The ticket code; student2, admin and organizer2 accounts","Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,Access denied; holder details not shown,"AT-05: Not refused, holder shown to: student2, admin, organizer2",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_EventStatus_Booking_009,TC-BK-10; TC-BK-11; TC-BK-12,FR11.3,Verify that only open future events can be booked,"1. Open /login
+2. Sign in as student@test.local
+3. POST /cart/add_event/<id of a cancelled event> with one seat
+4. Choose Pay Later","Past, Pending and Cancelled events accept bookings.",An event with that state and a free seat,A seat of the event,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,The booking is refused,"TC-BK-10: Booked a Completed event (-5 days from today)
+TC-BK-11: Booked a Pending event (30 days from today)
+TC-BK-12: Booked a Cancelled event (30 days from today)",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_CardFields_Payment_010,TC-PY-03; TC-PY-05; TC-PY-06; TC-PY-07; TC-PY-08; TC-PY-09,FR15.3,Verify that card fields are checked,"1. Open /login
+2. Sign in as student@test.local
+3. Put one General ticket for Future Tech Summit in the cart
+4. Proceed to checkout and choose Pay Now
+5. Enter a 15-digit card number, fill the other fields and submit","Card number, security code and PIN of the wrong length are accepted and recorded as paid.",A ticket in the cart,Card number of 15 digits,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,Payment is refused and no booking is saved,"TC-PY-03: 1 booking(s) saved
+TC-PY-05: 1 booking(s) saved
+TC-PY-06: 1 booking(s) saved
+TC-PY-07: 1 booking(s) saved
+TC-PY-08: 1 booking(s) saved
+TC-PY-09: 1 booking(s) saved",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_AtomicPayment_Payment_011,TC-PY-10,FR16.4,Verify that a failed payment leaves no booking,"1. Open /login
+2. Sign in as student@test.local
+3. Put one General ticket for Future Tech Summit in the cart
+4. POST /payment/process_online without card_name
+5. Read BOOKING",A request without the card name crashes after the booking was saved as paid.,A ticket in the cart,card_name left out,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,No booking is saved,TC-PY-10: 1 booking(s) saved; the application crashed,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_ExpiredPromo_Cart_012,TC-PR-08,FR14.3,Verify that an expired code gives no discount,"1. Open /login
+2. Sign in as student@test.local
+3. POST /cart/add_event/1 with one General ticket and promo_code=OLD20
+4. Choose Pay Later",A code typed on the event page is applied without any check.,Code OLD20 expired 30 days ago,"OLD20, one ticket at 50","Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,The full 50 is charged,TC-PR-08: Charged 40.0 instead of 50,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_TwoPromos_Cart_013,TC-PR-09,FR13.2; FR14.4,Verify that the cart total equals the amount charged,"1. Open /login
+2. Sign in as student@test.local
+3. Put one General ticket for Future Tech Summit in the cart with code SAVE10
+4. On /cart apply HALF50
+5. Note the total
+6. Choose Pay Later","With a code from the event page and one from the cart, the cart and the booking differ.",Codes SAVE10 and HALF50 are valid,One ticket at 50,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,One discount; cart total equals the booking total,"TC-PR-09: Cart showed 22.5, booking charged 25",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_Approval_Refunds_014,TC-ST-02; AT-07,FR19.5,Verify that approving a refund cancels tickets and frees seats,"1. Book one seat as student@test.local
+2. From the dashboard, request a refund with a reason
+3. Sign in as admin@test.local and open /admin/refunds
+4. Click approve
+5. Read the ticket and seat status",The booking is cancelled but the ticket stays Valid and the seat stays Booked.,A pending refund request,One booked seat,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,Ticket Cancelled and seat Available,"TC-ST-02: {'request': 'Approved', 'booking': 'Cancelled', 'payment': 'Refunded', 'ticket': 'Valid', ...}
+AT-07: Booking Cancelled, seat Booked after approval",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_UnpaidRefund_Refunds_015,TC-RF-04,FR19.5,Verify that an unpaid booking is not marked Refunded,"1. Book one seat as student@test.local
+2. From the dashboard, request a refund with a reason
+3. Sign in as admin@test.local and open /admin/refunds
+4. Click approve
+5. Read the payment status",Approving a pay-at-event booking records money as returned.,A booking with payment Pending,Pay Later booking,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,Payment stays Pending,TC-RF-04: Unpaid booking marked Refunded,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_DecidedRequest_Refunds_016,TC-ST-10; TC-ST-11,FR19.7,Verify that a decided refund request cannot change,"1. Book one seat as student@test.local
+2. From the dashboard, request a refund with a reason
+3. Sign in as admin@test.local and open /admin/refunds
+4. Click reject
+5. Open /admin/refund/process/1/Approved",Opening the other decision link changes a decided request.,An approved or rejected request,/admin/refund/process/1/Approved,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",High,High,2026-12-13,Automated baseline run,The request keeps its first decision,"TC-ST-10: Approved request after 'Rejected': now Rejected
+TC-ST-11: Rejected request after 'Approved': now Approved",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_ChangePassword_Auth_017,TC-AU-10; TC-AU-13,FR5.2,Verify that a user can change their password,"1. Open /login
+2. Sign in as student@test.local
+3. Open /profile
+4. Fill the change password form correctly
+5. Submit","The correct current password is reported as incorrect, so it can never be changed. Workaround: forgot-password reset.",A registered account,"Current Passw0rd!, new Newpass1!","Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,The new password works and the old one does not,"TC-AU-10: Not changed: ['Incorrect current password.']
+TC-AU-13: Old password works: True; new password works: False",Open,evidence/baseline/results.xml; evidence/baseline/screenshots/TC-AU-13.png,Chromium 153 (Playwright)
+BR_ResetRules_Auth_018,TC-AU-15,FR6.1,Verify that password reset applies the password rules,"1. Request a reset link
+2. Open it
+3. Enter the password 'password'
+4. Submit","A password without uppercase, digit or special character is accepted on reset.",A valid reset token,password,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,The password is refused,TC-AU-15: Weak password accepted,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_InputChecks_Auth_019,TC-EM-02; TC-EM-03; TC-EM-04; TC-AU-01,FR1.2,Verify that registration checks email and names on the server,"1. Open /register
+2. Fill first name, last name, email and password
+3. Send the request with a malformed email
+4. Look for the account in USER",Malformed or empty email and empty names create accounts.,None,new.user.test.local; new.user@; empty values,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,The account is not created,"TC-EM-02: Account created for 'new.user.test.local'
+TC-EM-03: Account created for 'new.user@'
+TC-EM-04: Account created for ''
+TC-AU-01: Account created with empty names",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_DuplicateEmail_Auth_020,TC-EM-06,FR2.3,Verify that a duplicate email is rejected in any letter case,"1. Open /register
+2. Fill first name, last name, email and password
+3. Use an existing address in capitals
+4. Submit",The same address in capitals creates a second account.,student@test.local exists,STUDENT@TEST.LOCAL,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,Registration is refused,TC-EM-06: 2 accounts now use this address,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_Roles_Booking_021,TC-BK-09,FR11.2,Verify that only students can book,"1. Open /login
+2. Sign in as organizer@test.local
+3. Add a ticket to the cart
+4. Check out with Pay Later",Organizers and admins can complete a booking.,An open event,One General ticket,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,The booking is refused,TC-BK-09: User 2 made a booking | User 1 made a booking,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_DoubleSubmit_Booking_022,TC-BK-23,FR16.5,Verify that submitting checkout twice makes one booking,"1. Open /login
+2. Sign in as student@test.local
+3. Put one General ticket for Future Tech Summit in the cart
+4. Send the checkout request
+5. Send it again before the first response is processed",A second submission carrying the same cart makes a second booking.,A ticket in the cart,The same cart sent twice,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,One booking,TC-BK-23: 2 bookings created,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_ExpiryDay_Cart_023,TC-PR-06,FR14.2,Verify that a code works on its expiry date,"1. Open /login
+2. Sign in as student@test.local
+3. Put one General ticket for Future Tech Summit in the cart
+4. On /cart apply TODAY15",A code is treated as expired from the start of its last day.,Code TODAY15 expires today,TODAY15 on 100,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,15% discount,TC-PR-06: Total was 100,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_ThreeDayRule_Refunds_024,TC-RF-02,FR19.3,Verify the three-day refund boundary,"1. Book the event as a student
+2. Request a refund",An event exactly 3 days away is refused a refund request.,A booking for an event 3 days from today,Event date = today + 3,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,The request is accepted,TC-RF-02: Refused: Refunds only allowed 3 days before event.,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_OnePending_Refunds_025,TC-DT-04; TC-ST-07,FR19.4,Verify that a booking has one open refund request,"1. Request a refund
+2. Request a refund for the same booking again",A second request is accepted while one is pending.,A pending request,The same booking,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Automated baseline run,The second request is refused,"TC-DT-04: 2 pending requests for one booking
+TC-ST-07: 2 requests exist",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_QrImage_Ticketing_026,None,FR17.1,Validate that ticket codes are not sent to outside services,"1. Open /login
+2. Sign in as student@test.local
+3. Open the booking's tickets
+4. Inspect the address of the QR image",The QR image is loaded from api.qrserver.com with the ticket code in the address. Found by inspection (SR-37).,A confirmed booking,Any ticket code,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Medium,Medium,2026-12-13,Static inspection,The image comes from the application's own /qrcode_img route,The image address is https://api.qrserver.com/... followed by the ticket code,Open,templates/student/view_tickets.html,Not browser-based (Flask test client)
+BR_Messages_Auth_027,TC-PW-11,FR2.4,Verify that only the applicable rejection reason is shown,"1. Open /register
+2. Fill first name, last name, email and password
+3. Use a 7-character password
+4. Submit",A weak password also shows 'Email already registered'.,None,Aa1!xyz with a new email,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Low,Low,2026-12-13,Automated baseline run,Only the length message,"TC-PW-11: Messages: ['Password must be at least 8 characters long.', 'Email already registered.']",Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_Search_Discovery_028,TC-EV-03,FR8.1,Verify that search covers the event description,"1. Open the home page
+2. Search for quokkas",A word found only in a description returns nothing.,An event with 'quokkas' in its description,quokkas,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Low,Low,2026-12-13,Automated baseline run,The event is listed,TC-EV-03: Found [],Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_Pagination_Discovery_029,TC-EV-08,FR8.3,Verify that a page past the end is empty,1. Open /?page=3,Asking for page 3 of 2 repeats the last page.,16 upcoming events,?page=3,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Low,Low,2026-12-13,Automated baseline run,No events listed,TC-EV-08: Page 3 showed 1 events,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_MissingEvent_Discovery_030,TC-EV-11,FR9.3,Verify that an unknown event returns not found,1. Open /event/9999,An unknown event redirects to the home page.,No event 9999,/event/9999,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Low,Low,2026-12-13,Automated baseline run,A 404 page,TC-EV-11: Status 302 instead of 404,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_Trending_Discovery_031,TC-EV-01,FR7.1,Verify that past events are not promoted,1. Open the home page,The Trending Now panel lists a past event.,A past event still marked Upcoming,Event date 10 days ago,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Low,Low,2026-12-13,Automated baseline run,Only events dated today or later,TC-EV-01: Landing page shows ['Hidden Past'] in the Trending Now panel,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_Quantity_Booking_032,TC-BK-06,FR12.1,Verify that a non-numeric quantity is refused cleanly,"1. Open /login
+2. Sign in as student@test.local
+3. POST /cart/add_event/1 with quantity_2=two",The request crashes with a server error.,An open event,quantity=two,"Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Low,Low,2026-12-13,Automated baseline run,A validation message,TC-BK-06: The application crashed,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)
+BR_EmptySelection_Booking_033,TC-WB-06,FR12.1,Verify that the booking function refuses an empty selection,"1. Call create_booking_with_details(student, event, {})
+2. Read BOOKING","Called with no seats, the function creates a booking of 0. Not reachable through the tested web routes.",Direct call to create_booking_with_details,"No seat types, no seat IDs","Windows 11, Python 3.14.2, Flask 3.1.2, SQLite, seeded test database, baseline-v1.0",Low,Low,2026-12-13,Automated baseline run,No booking,TC-WB-06: Booking created with total 0.0 and no seat,Open,evidence/baseline/results.xml,Not browser-based (Flask test client)

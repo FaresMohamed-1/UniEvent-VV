@@ -129,3 +129,11 @@ TC-SY-02,FR1.1; FR3.1,Requirement-based,System,Visitor,"Register, then log in",D
 TC-SY-03,FR19.1; FR19.5,Requirement-based,System,Confirmed booking,Student requests a refund; admin approves,Booking Cancelled,As expected,Pass
 AT-06,FR11.1; FR16.1; FR17.1,Acceptance,Acceptance,Student,Book a chosen seat and open the ticket,One ticket for that seat with QR code,As expected,Pass
 AT-07,FR19.1; FR19.5,Acceptance,Acceptance,Student with a booking,Request a refund; admin approves,Booking Cancelled and seat free,"Booking Cancelled, seat Booked after approval",Fail
+TC-WB-01,FR14.1; FR16.1; FR16.3,White-box (branch coverage),Component,-,Book two chosen seats with SAVE10,Total 180; 2 tickets; 2 seats booked,As expected,Pass
+TC-WB-02,FR14.3,White-box (branch coverage),Component,-,Book 1 seat with an unknown code,Full price,As expected,Pass
+TC-WB-03,FR12.3,White-box (branch coverage),Component,-,Book a seat ID that does not exist,Nothing saved,As expected,Pass
+TC-WB-04,FR12.3,White-box (branch coverage),Component,-,Book an unknown seat type,Nothing saved,As expected,Pass
+TC-WB-05,FR12.1; FR12.3,White-box (branch coverage),Component,5 seats free,Book 6 by direct call,Nothing saved,As expected,Pass
+TC-WB-06,FR12.1,White-box (branch coverage),Component,-,Book with no seats selected,Refused,Booking created with total 0.0 and no seat,Fail
+TC-WB-07,FR16.1,White-box (branch coverage),Component,Event has a bus,Book 1 seat with transport,Transport linked to the booking,As expected,Pass
+TC-WB-08,FR19.3,White-box (branch coverage),Component,Event date unreadable,Request a refund,Refused,As expected,Pass

@@ -64,10 +64,16 @@ def summary(ids):
                      for s in ["Pass", "Fail", "Inconclusive", "Not run"] if s in results)
 
 
+defects = {}
+with open("docs/defects.csv", newline="", encoding="utf-8") as f:
+    for defect in csv.DictReader(f):
+        for requirement in defect["Requirement ID"].split("; "):
+            defects.setdefault(requirement, []).append(defect["Bug Report ID"])
+
 lines = ["# Traceability matrix", "",
-         "Requirement to test to result. Defect IDs are added when the defect register is written.",
+         "Requirement to test to result to defect. See [defects.csv](defects.csv).",
          "", "| Requirement | Test cases | Results | Defects |", "|---|---|---|---|"]
-lines += [f"| {r} | {', '.join(by_requirement[r])} | {summary(by_requirement[r])} | |"
+lines += [f"| {r} | {', '.join(by_requirement[r])} | {summary(by_requirement[r])} | {', '.join(defects.get(r, []))} |"
           for r in sorted(by_requirement, key=key)]
 with open("docs/traceability.md", "w", encoding="utf-8", newline="\n") as f:
     f.write("\n".join(lines) + "\n")
