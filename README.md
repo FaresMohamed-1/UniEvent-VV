@@ -78,4 +78,4 @@ Tests are grouped by level in `tests/`. Tests for the open Medium and Low defect
 | Performance criteria | [docs/performance-plan.md](docs/performance-plan.md) |
 | Performance report | [docs/performance-report.md](docs/performance-report.md) |
 | Completion report | [docs/completion-report.md](docs/completion-report.md) |
-| Task plan | [TASKS.md](Verfication%20and%20Validation%20Project/TASKS.md) |
+| Task division | [Task-division.md](Verfication%20and%20Validation%20Project/Task-division.md) |

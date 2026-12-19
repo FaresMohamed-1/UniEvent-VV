@@ -67,7 +67,7 @@ Each member writes tests for their own features, logs the defects they find and 
 
 ## 7. Schedule
 
-Phases run in this order. Dates are not yet set. Detailed steps are in [TASKS.md](../Verfication%20and%20Validation%20Project/TASKS.md).
+Phases run in this order. Dates are not yet set. Who did which task is in [Task-division.md](../Verfication%20and%20Validation%20Project/Task-division.md).
 
 | Order | Phase | Needs first |
 |---|---|---|
