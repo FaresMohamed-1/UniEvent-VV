@@ -91,28 +91,3 @@ UniEvent project, CSC 411 Software Verification and Validation.
 | Log the bugs | Done |
 | Fix the serious bugs: seats not freed, unpaid marked refunded, decision changed twice | Done |
 | Smaller bugs: 3-day limit, two open requests | Still open |
-
-## Tasks for the whole project
-
-| Task | Owner | Status |
-|---|---|---|
-| Set up the GitHub repository | Fares Mohamed | Done |
-| Test data and test database | Mohab Ahmed | Done |
-| Write the requirements and risk list | All | Done |
-| System description and README | Judy Zaghloul | Done |
-| Test plan | Fares Mohamed | Done |
-| Run the code checking tools (Ruff and Bandit) | Mohab Ahmed | Done |
-| Table linking requirements, tests and bugs | Judy Zaghloul | Done |
-| Root causes of the worst bugs | Fares Mohamed | Done |
-| Automatic testing on GitHub (CI) | Mohab Ahmed | Done |
-| Speed test (performance) | Fares Mohamed | Done |
-| Final report: No-go | All | Done |
-
-## Still to do
-
-| Task | Owner |
-|---|---|
-| Get the instructor's approval | Fares Mohamed |
-| Add the team to the GitHub repository | Fares Mohamed |
-| Retest the fixed bugs (someone who did not fix them) | All |
-| Write a one-page reflection | Each student |
