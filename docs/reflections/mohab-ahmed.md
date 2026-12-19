@@ -26,17 +26,3 @@ Student ID 320230176. CSC 411, UniEvent project.
 ## How the work was done
 
 Claude Code, an AI coding assistant, wrote and ran the tests, fixes and documents at the team's direction. The commits are under one account and carry a `Co-Authored-By` line.
-
-## In my own words
-
-**What I did myself:**
-
-> _write here_
-
-**What was hardest to understand:**
-
-> _write here_
-
-**What I would do differently:**
-
-> _write here_
