@@ -4,7 +4,7 @@
 
 UniEvent is a university event-management and ticketing web application built with Flask, Jinja2 and SQLite. The version under test is the Git tag `baseline-v1.0`.
 
-The full description is in [the submitted PDF](../Verfication%20and%20Validation%20Project/V%26V%20Project%20Description.pdf). This project tests six core features; the rest are excluded (see the [test plan](test-plan.md)).
+The full description is in [the submitted PDF](../../Verfication%20and%20Validation%20Project/V&V%20Project%20Description.pdf). This project tests six core features; the rest are excluded (see the [test plan](test-plan.md)).
 
 ## Layers
 

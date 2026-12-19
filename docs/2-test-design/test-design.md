@@ -1,6 +1,6 @@
 # Black-box test design
 
-Every case here is derived from [requirements.md](requirements.md). The cases are listed in [test-cases.csv](test-cases.csv).
+Every case here is derived from [requirements.md](../1-planning-and-review/requirements.md). The cases are listed in [test-cases.csv](test-cases.csv).
 
 **Honesty note:** the person who prepared this design had already read the source code (during setup and static testing). Inputs and expected results come from the requirements, but that knowledge may have influenced which cases were chosen, for example the extra cases about how booking requests are sent.
 

@@ -1,4 +1,4 @@
-"""ATDD cases AT-01 to AT-05, written from docs/acceptance-ticket-checkin.md."""
+"""ATDD cases AT-01 to AT-05, written from docs/3-automated-tests/acceptance-ticket-checkin.md."""
 import pytest
 
 from tests import seed

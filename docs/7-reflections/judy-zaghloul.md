@@ -13,7 +13,7 @@ Student ID 320230058. CSC 411, UniEvent project.
 ## Module 5: Tickets (tickets, QR code, check-in)
 
 - **Found:** Any logged-in user could open another student's tickets, and ticket check-in did not work: a ticket was never marked Used.
-- **Fixed:** Ticket access, and check-in was built with TDD ([cycles](../tdd.md), [acceptance criteria](../acceptance-ticket-checkin.md), [BDD scenarios](../../tests/bdd/ticket_checkin.feature)).
+- **Fixed:** Ticket access, and check-in was built with TDD ([cycles](../3-automated-tests/tdd.md), [acceptance criteria](../3-automated-tests/acceptance-ticket-checkin.md), [BDD scenarios](../../tests/bdd/ticket_checkin.feature)).
 - **Still open:** The QR image comes from an outside website.
 - **Tests:** [test_ticket_access.py](../../tests/integration/test_ticket_access.py), [test_checkin.py](../../tests/component/test_checkin.py), [test_checkin.py](../../tests/acceptance/test_checkin.py)
 - **Fix commits:** [`fd4542c`](https://github.com/FaresMohamed-1/UniEvent-VV/commit/fd4542c), [`2fc6c2b`](https://github.com/FaresMohamed-1/UniEvent-VV/commit/2fc6c2b)

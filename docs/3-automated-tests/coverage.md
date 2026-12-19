@@ -32,7 +32,7 @@ The fixes changed both functions' surroundings, so they were measured again with
 
 **Initial** means only the component tests designed from the requirements. Integration tests also call these functions through the routes; they are left out on purpose, so the figures show what the direct tests reach.
 
-Reports are in [evidence/coverage](../evidence/coverage).
+Reports are in [evidence/coverage](../../evidence/coverage).
 
 ## Gaps found and tests added
 

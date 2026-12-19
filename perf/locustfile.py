@@ -1,4 +1,4 @@
-"""Workload from docs/performance-plan.md."""
+"""Workload from docs/4-performance/performance-plan.md."""
 import itertools
 
 from locust import HttpUser, between, task

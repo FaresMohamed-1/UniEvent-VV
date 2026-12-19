@@ -16,7 +16,7 @@ Run from the project root:
 .venv\Scripts\bandit app.py database.py
 ```
 
-Raw output: [ruff.txt](../evidence/static/ruff.txt), [bandit.txt](../evidence/static/bandit.txt).
+Raw output: [ruff.txt](../../evidence/static/ruff.txt), [bandit.txt](../../evidence/static/bandit.txt).
 
 ## 2. Warning classification
 
@@ -154,7 +154,7 @@ Reviewed: the *System Description* requirements in scope and testing scope. "Res
 
 | Result | Findings (test cases) |
 |---|---|
-| Reproduced | SR-01, 03–09, 12, 14–19, 22–33, 37–39. See [test-cases.csv](test-cases.csv); SR-37 was seen in the page source |
+| Reproduced | SR-01, 03–09, 12, 14–19, 22–33, 37–39. See [test-cases.csv](../2-test-design/test-cases.csv); SR-37 was seen in the page source |
 | Not reproduced | SR-13 (TC-BK-17) |
 | No test yet | SR-02, 10, 11, 20, 21, 34, 35, 36. SR-19: only the double submission was tested |
 

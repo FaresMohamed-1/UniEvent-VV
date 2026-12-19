@@ -1,6 +1,6 @@
 # TDD: ticket check-in
 
-The acceptance criteria and scenarios were committed before any check-in code: [acceptance-ticket-checkin.md](acceptance-ticket-checkin.md). Each row below is one commit; the test output at that point is in [evidence/tdd](../evidence/tdd).
+The acceptance criteria and scenarios were committed before any check-in code: [acceptance-ticket-checkin.md](acceptance-ticket-checkin.md). Each row below is one commit; the test output at that point is in [evidence/tdd](../../evidence/tdd).
 
 | Commit | Step |
 |---|---|

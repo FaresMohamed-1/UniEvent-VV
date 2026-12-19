@@ -37,7 +37,7 @@ def read_report(path):
 outcomes = read_report(sys.argv[1])
 retest = read_report(sys.argv[2]) if len(sys.argv) > 2 else {}
 
-with open("docs/test-cases.csv", newline="", encoding="utf-8") as f:
+with open("docs/2-test-design/test-cases.csv", newline="", encoding="utf-8") as f:
     cases = list(csv.DictReader(f))
 
 unknown = (set(outcomes) | set(retest)) - {c["ID"] for c in cases}
@@ -56,7 +56,7 @@ for case in cases:
     after = retest.get(case["ID"])
     case["After fixes"] = "Not run" if after is None else "Fail" if after else "Pass"
 
-with open("docs/test-cases.csv", "w", newline="", encoding="utf-8") as f:
+with open("docs/2-test-design/test-cases.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=list(cases[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(cases)
@@ -80,19 +80,19 @@ def summary(ids, column):
 
 
 defects = {}
-with open("docs/defects.csv", newline="", encoding="utf-8") as f:
+with open("docs/5-defects-and-regression/defects.csv", newline="", encoding="utf-8") as f:
     for defect in csv.DictReader(f):
         for requirement in defect["Requirement ID"].split("; "):
             defects.setdefault(requirement, []).append(defect["Bug Report ID"])
 
 lines = ["# Traceability matrix", "",
-         "Requirement to test to result to defect. See [defects.csv](defects.csv).", "",
+         "Requirement to test to result to defect. See [defects.csv](../5-defects-and-regression/defects.csv).", "",
          "An empty Defects cell means no defect was logged for that requirement. "
          "\"Not run\" in the baseline marks tests added after it.",
          "", "| Requirement | Test cases | Baseline | After fixes | Defects |", "|---|---|---|---|---|"]
 lines += [f"| {r} | {', '.join(by_requirement[r])} | {summary(by_requirement[r], status)} | {summary(by_requirement[r], fixed)} | {', '.join(defects.get(r, []))} |"
           for r in sorted(by_requirement, key=key)]
-with open("docs/traceability.md", "w", encoding="utf-8", newline="\n") as f:
+with open("docs/2-test-design/traceability.md", "w", encoding="utf-8", newline="\n") as f:
     f.write("\n".join(lines) + "\n")
 
 totals = {}

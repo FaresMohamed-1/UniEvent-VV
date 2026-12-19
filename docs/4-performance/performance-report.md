@@ -9,7 +9,7 @@ Run on 2026-12-13 against the criteria in [performance-plan.md](performance-plan
 | p95 response time | under 500 ms | 150, 140, 150 ms | Yes |
 | Error rate | under 1% | 0%, 0%, 0% | Yes |
 
-![95th percentile response time at 1, 10 and 30 users](../evidence/performance/chart.svg)
+![95th percentile response time at 1, 10 and 30 users](../../evidence/performance/chart.svg)
 
 ## All runs
 
@@ -43,7 +43,7 @@ Run on 2026-12-13 against the criteria in [performance-plan.md](performance-plan
 
 ## Same seat at the same moment
 
-30 students tried to book one seat together, 10 rounds. Every round gave exactly one confirmation and one ticket: **passed** ([log](../evidence/performance/same-seat.txt)). No seat was sold twice in any load run either.
+30 students tried to book one seat together, 10 rounds. Every round gave exactly one confirmation and one ticket: **passed** ([log](../../evidence/performance/same-seat.txt)). No seat was sold twice in any load run either.
 
 ## Limits
 
@@ -67,4 +67,4 @@ Run on 2026-12-13 against the criteria in [performance-plan.md](performance-plan
 .venv\Scripts\python perf\same_seat.py
 ```
 
-Raw Locust files for the nine runs are in [evidence/performance](../evidence/performance).
+Raw Locust files for the nine runs are in [evidence/performance](../../evidence/performance).

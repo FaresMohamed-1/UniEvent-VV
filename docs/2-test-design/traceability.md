@@ -1,6 +1,6 @@
 # Traceability matrix
 
-Requirement to test to result to defect. See [defects.csv](defects.csv).
+Requirement to test to result to defect. See [defects.csv](../5-defects-and-regression/defects.csv).
 
 An empty Defects cell means no defect was logged for that requirement. "Not run" in the baseline marks tests added after it.
 

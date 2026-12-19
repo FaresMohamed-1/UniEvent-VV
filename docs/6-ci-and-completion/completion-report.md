@@ -13,7 +13,7 @@ UniEvent, CSC 411. Report date 2026-12-13.
 | SR-21 | High | `app.py` starts in debug mode, which can let an attacker run code |
 | SR-34 | High | Forged requests are not blocked; for example, a link can make an admin approve a refund |
 
-The [test plan](test-plan.md)'s decision table counts defects, and on logged defects alone it would allow "Go". We decided more strictly, because these findings are not safe to release just because no test exercises them.
+The [test plan](../1-planning-and-review/test-plan.md)'s decision table counts defects, and on logged defects alone it would allow "Go". We decided more strictly, because these findings are not safe to release just because no test exercises them.
 
 **For "Go":** fix the four findings, add a test for each, and pass the full suite and CI again.
 
@@ -41,7 +41,7 @@ The 7 cases not run on the baseline were written later, during TDD and the fixes
 | System | 11 | 5 |
 | Acceptance | 7 | 3 |
 
-Some cases run with several inputs, so the runner counts more tests than cases: 160 in the regression run, 141 passed and 19 failed ([log](../evidence/regression/pytest.txt)).
+Some cases run with several inputs, so the runner counts more tests than cases: 160 in the regression run, 141 passed and 19 failed ([log](../../evidence/regression/pytest.txt)).
 
 ## Defects
 
@@ -52,21 +52,21 @@ Some cases run with several inputs, so the runner counts more tests than cases: 
 | Medium | 10 | 2 | 8 |
 | Low | 7 | 0 | 7 |
 
-See the [register](defects.csv) and [root causes](defect-analysis.md). Fixed defects passed their own tests again (confirmation) and the full suite (regression). No second person has retested them yet.
+See the [register](../5-defects-and-regression/defects.csv) and [root causes](../5-defects-and-regression/defect-analysis.md). Fixed defects passed their own tests again (confirmation) and the full suite (regression). No second person has retested them yet.
 
 ## Coverage
 
 | Kind | Result |
 |---|---|
-| Requirements | All 58 have at least one executed test; 13 still have a failing one ([traceability](traceability.md)) |
+| Requirements | All 58 have at least one executed test; 13 still have a failing one ([traceability](../2-test-design/traceability.md)) |
 | `create_booking_with_details` | 52% statements and 34% branches at first, 98% and 95% on the fixed code |
 | `create_refund_request` | 85% statements and 100% branches at first, 100% and 100% on the fixed code |
 
-Details are in [coverage.md](coverage.md).
+Details are in [coverage.md](../3-automated-tests/coverage.md).
 
 ## Performance
 
-Both criteria were met at 30 users: p95 of 140 to 150 ms (limit 500 ms) and 0% errors (limit 1%). The same-seat check passed ([report](performance-report.md)).
+Both criteria were met at 30 users: p95 of 140 to 150 ms (limit 500 ms) and 0% errors (limit 1%). The same-seat check passed ([report](../4-performance/performance-report.md)).
 
 ## Exit criteria
 
@@ -89,11 +89,11 @@ Both criteria were met at 30 users: p95 of 140 to 150 ms (limit 500 ms) and 0% e
 | Certificate download | Static analysis shows it would crash (undefined `make_response`). It is outside the tested scope |
 | Older databases | The first start after upgrading permanently erases stored card secrets and hashes passwords |
 
-The [risk register](risk-register.md) lists the risks estimated before testing. R1 to R7 turned out to be real faults.
+The [risk register](../1-planning-and-review/risk-register.md) lists the risks estimated before testing. R1 to R7 turned out to be real faults.
 
 ## Limitations
 
-- Only the core features in the [test plan](test-plan.md) were tested. Other parts of the application were not.
+- Only the core features in the [test plan](../1-planning-and-review/test-plan.md) were tested. Other parts of the application were not.
 - The black-box cases were designed by someone who had already read the code.
 - Some password tests had to change when passwords became hashed.
 - The QR image defect and the certificate crash have no test.

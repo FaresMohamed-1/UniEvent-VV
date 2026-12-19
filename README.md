@@ -4,7 +4,7 @@ CSC 411 term project. We test UniEvent, a university event and ticketing web app
 
 **Versions tested:** the application as received (Git tag `baseline-v1.0`), then the fixed version on `main`.
 
-**Result:** No-go for release. See the [completion report](docs/completion-report.md).
+**Result:** No-go for release. See the [completion report](docs/6-ci-and-completion/completion-report.md).
 
 ## Task division
 
@@ -134,7 +134,7 @@ Tests use their own temporary database and do not change `unievent.db`. To build
 .venv\Scripts\python -m tests.seed test.db
 ```
 
-Tests are grouped by level in `tests/`. Tests for the open Medium and Low defects still fail. Results before and after the fixes are in [docs/test-cases.csv](docs/test-cases.csv), with logs in [evidence/baseline](evidence/baseline) and [evidence/regression](evidence/regression).
+Tests are grouped by level in `tests/`. Tests for the open Medium and Low defects still fail. Results before and after the fixes are in [docs/2-test-design/test-cases.csv](docs/2-test-design/test-cases.csv), with logs in [evidence/baseline](evidence/baseline) and [evidence/regression](evidence/regression).
 
 ## Behaviour changed by the fixes
 
@@ -142,24 +142,23 @@ Tests are grouped by level in `tests/`. Tests for the open Medium and Low defect
 - **Older databases:** running `app.py` replaces readable passwords with hashes (users keep the same password) and erases stored card numbers (except the last four digits), security codes and PINs. This cannot be undone, so copy `unievent.db` first if you need the old values.
 - **Ticket check-in:** the event's organizer logs in and opens `/verify_ticket`.
 
-## Documents
+## Submission contents
 
-| Document | File |
+| Item | Folder |
 |---|---|
-| System description and architecture | [docs/system-description.md](docs/system-description.md) |
-| Testable requirements | [docs/requirements.md](docs/requirements.md) |
-| Test plan | [docs/test-plan.md](docs/test-plan.md) |
-| Risk register | [docs/risk-register.md](docs/risk-register.md) |
-| Static testing findings | [docs/static-review.md](docs/static-review.md) |
-| Ticket check-in acceptance criteria | [docs/acceptance-ticket-checkin.md](docs/acceptance-ticket-checkin.md) |
-| Black-box test design | [docs/test-design.md](docs/test-design.md) |
-| Test cases | [docs/test-cases.csv](docs/test-cases.csv) |
-| Traceability matrix | [docs/traceability.md](docs/traceability.md) |
-| White-box coverage | [docs/coverage.md](docs/coverage.md) |
-| Defect summary and root causes | [docs/defect-analysis.md](docs/defect-analysis.md) |
-| TDD cycles | [docs/tdd.md](docs/tdd.md) |
-| Continuous integration and run evidence | [docs/ci.md](docs/ci.md) |
-| Performance criteria | [docs/performance-plan.md](docs/performance-plan.md) |
-| Performance report | [docs/performance-report.md](docs/performance-report.md) |
-| Completion report | [docs/completion-report.md](docs/completion-report.md) |
-| Task division | [Task-division.md](Verfication%20and%20Validation%20Project/Task-division.md) |
+| README and source | This file; application code in the repository root |
+| Planning and review | [docs/1-planning-and-review](docs/1-planning-and-review/README.md) |
+| Test design and traceability | [docs/2-test-design](docs/2-test-design/README.md) |
+| Automated tests and evidence | [docs/3-automated-tests](docs/3-automated-tests/README.md) |
+| Performance evidence | [docs/4-performance](docs/4-performance/README.md) |
+| Defect and regression evidence | [docs/5-defects-and-regression](docs/5-defects-and-regression/README.md) |
+| CI and completion | [docs/6-ci-and-completion](docs/6-ci-and-completion/README.md) |
+| Individual reflections | [docs/7-reflections](docs/7-reflections/README.md) |
+
+```text
+docs/       documents, one folder per submission item
+tests/      test source by level
+evidence/   logs and results from our runs
+perf/       load test scripts
+tools/      coverage, results and defect report scripts
+```

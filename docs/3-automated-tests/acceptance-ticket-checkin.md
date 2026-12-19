@@ -37,7 +37,7 @@ All cases start from a confirmed booking with one ticket for the event "Future T
 
 ## Executable scenarios
 
-[tests/bdd/ticket_checkin.feature](../tests/bdd/ticket_checkin.feature). The step code that runs them is written during the TDD phase.
+[tests/bdd/ticket_checkin.feature](../../tests/bdd/ticket_checkin.feature). The step code that runs them is written during the TDD phase.
 
 ## Test data needed
 

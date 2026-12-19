@@ -1,4 +1,4 @@
-"""Tests that fail because of defects the team has left open (see docs/defects.csv).
+"""Tests that fail because of defects the team has left open (see docs/5-defects-and-regression/defects.csv).
 
 They are marked as strict expected failures: the pipeline passes, the failures stay
 visible as "xfail", and a test that starts passing fails the run until its line here

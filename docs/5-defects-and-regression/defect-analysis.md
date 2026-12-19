@@ -10,11 +10,11 @@ The full register is [defects.csv](defects.csv), with a formatted copy in [defec
 | Low | 7 | 0 | 7 |
 | **Total** | **33** | **18** | **15** |
 
-Every failing test case is linked to a defect. Severity uses the scale in the [test plan](test-plan.md). "Fixed" means the tests that found the defect now pass; a second team member has not yet retested.
+Every failing test case is linked to a defect. Severity uses the scale in the [test plan](../1-planning-and-review/test-plan.md). "Fixed" means the tests that found the defect now pass; a second team member has not yet retested.
 
-**Regression run:** 141 tests passed and 19 failed, all for open Medium and Low defects ([log](../evidence/regression/pytest.txt)).
+**Regression run:** 141 tests passed and 19 failed, all for open Medium and Low defects ([log](../../evidence/regression/pytest.txt)).
 
-**Release position: not yet decided.** No logged Critical or High defect is open and the acceptance tests pass. However, [static review](static-review.md) findings that no test has exercised are still in the code, including SR-02 (Critical: hard-coded session key), SR-11 (High: any file type can be uploaded), SR-21 (High: debug mode is on) and SR-34 (High: forged requests are not blocked). The completion report must fix or accept these before a "Go".
+**Release position: not yet decided.** No logged Critical or High defect is open and the acceptance tests pass. However, [static review](../1-planning-and-review/static-review.md) findings that no test has exercised are still in the code, including SR-02 (Critical: hard-coded session key), SR-11 (High: any file type can be uploaded), SR-21 (High: debug mode is on) and SR-34 (High: forged requests are not blocked). The completion report must fix or accept these before a "Go".
 
 ## Test changes made with the fixes
 

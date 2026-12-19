@@ -1,4 +1,4 @@
-"""Build docs/defect-register.xlsx from docs/defects.csv (needs openpyxl)."""
+"""Build docs/5-defects-and-regression/defect-register.xlsx from docs/5-defects-and-regression/defects.csv (needs openpyxl)."""
 import csv
 
 from openpyxl import Workbook
@@ -11,7 +11,7 @@ COLOURS = {
 }
 WIDTHS = [30, 24, 18, 40, 55, 40, 28, 28, 30, 12, 10, 13, 18, 36, 50, 10, 40, 24]
 
-with open("docs/defects.csv", newline="", encoding="utf-8") as f:
+with open("docs/5-defects-and-regression/defects.csv", newline="", encoding="utf-8") as f:
     header, *rows = list(csv.reader(f))
 
 book = Workbook()
@@ -45,5 +45,5 @@ for r, row in enumerate(rows, 4):
 
 sheet.freeze_panes = "B4"
 sheet.auto_filter.ref = f"A3:R{len(rows) + 3}"
-book.save("docs/defect-register.xlsx")
+book.save("docs/5-defects-and-regression/defect-register.xlsx")
 print(len(rows), "rows written")
