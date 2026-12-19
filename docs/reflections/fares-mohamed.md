@@ -22,7 +22,3 @@ Student ID 320230200. CSC 411, UniEvent project.
 
 - Checking what the user can do (log in, keep a seat) is better than checking how the data is stored: some tests broke when passwords became hashed.
 - Full coverage does not prove code is right: the refund function had every line covered and still failed the 3-day limit.
-
-## How the work was done
-
-Claude Code, an AI coding assistant, wrote and ran the tests, fixes and documents at the team's direction. The commits are under one account and carry a `Co-Authored-By` line.

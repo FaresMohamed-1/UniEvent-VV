@@ -22,7 +22,3 @@ Student ID 320230176. CSC 411, UniEvent project.
 
 - Coverage only measures code that exists: the booking function was fully covered and still missed the check for a taken seat.
 - A suspected problem is not a bug until a test shows it: the reviewed booking race did not happen when 30 students tried one seat.
-
-## How the work was done
-
-Claude Code, an AI coding assistant, wrote and ran the tests, fixes and documents at the team's direction. The commits are under one account and carry a `Co-Authored-By` line.

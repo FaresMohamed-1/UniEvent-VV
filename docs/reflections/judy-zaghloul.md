@@ -22,7 +22,3 @@ Student ID 320230058. CSC 411, UniEvent project.
 
 - Writing the acceptance criteria first made it clear when check-in was finished.
 - Testing with a second user finds access problems that normal use never shows.
-
-## How the work was done
-
-Claude Code, an AI coding assistant, wrote and ran the tests, fixes and documents at the team's direction. The commits are under one account and carry a `Co-Authored-By` line.
